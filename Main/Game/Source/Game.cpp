@@ -14,6 +14,8 @@ Game::Game(Framework* pFramework)
 {
     m_pImGuiManager = nullptr;
 
+    m_pPhysicsWorld = nullptr;
+
     m_pShaderTexture = nullptr;
     m_pMeshBox = nullptr;
     m_pTexture = 0;
@@ -37,6 +39,8 @@ Game::~Game()
 
     delete m_pShaderTexture;
 
+    delete m_pPhysicsWorld;
+
     delete m_pImGuiManager;
 }
 
@@ -44,6 +48,8 @@ void Game::Init()
 {
     m_pImGuiManager = new ImGuiManager();
     m_pImGuiManager->Init();
+
+    m_pPhysicsWorld = new PhysicsWorld2D();
 
     // Turn on v-sync.
     wglSwapInterval( 1 );

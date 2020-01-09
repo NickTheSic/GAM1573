@@ -42,6 +42,11 @@
 #include "Events/InputEvent.h"
 #include "Events/GameEvent.h"
 
+#include "Physics/IPhysicsWorld.h"
+#include "Physics/IPhysicsBody.h"
+#include "Physics/PhysicsWorld2D.h"
+#include "Physics/PhysicsBody2D.h"
+
 #include "Framework.h"
 #include "GameCore.h"
 

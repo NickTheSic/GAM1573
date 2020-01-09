@@ -7,5 +7,7 @@ typedef fw::Vector2 vec2;
 typedef fw::Vector3 vec3;
 typedef fw::MyMatrix mat4;
 typedef fw::ColorByte ColorByte;
+typedef fw::IPhysicsBody IPhysicsBody;
+typedef fw::IPhysicsWorld IPhysicsWorld;
 
 #endif //__GamePCH_H__

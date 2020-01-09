@@ -36,7 +36,7 @@ project "Game"
         [""] = {
             "*.*",
         },
-        ["Source"] = {
+        ["Source*"] = {
             "Game/Source",
         },
     }
@@ -60,6 +60,8 @@ project "Framework"
 
     includedirs {
         "Libraries/Framework/Source",
+		"Libraries/Framework/Libraries/Box2D/include",
+		"Libraries/Framework/Libraries/Box2D/src",
     }
 
     files {
@@ -69,6 +71,8 @@ project "Framework"
         "Libraries/Framework/Libraries/imgui/*.h",
         "Libraries/Framework/Libraries/LodePNG/lodepng.cpp",
         "Libraries/Framework/Libraries/LodePNG/lodepng.h",
+	"Libraries/Framework/Libraries/Box2D/**.h",
+	"Libraries/Framework/Libraries/Box2D/**.cpp",
     }
 
    filter "configurations:Debug"

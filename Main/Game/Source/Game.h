@@ -23,6 +23,8 @@ protected:
 
     PlayerController* m_pController;
 
+    IPhysicsWorld* m_pPhysicsWorld;
+
 public:
     Game(fw::Framework* pFramework);
     virtual ~Game();
@@ -31,6 +33,10 @@ public:
     virtual void OnEvent(fw::Event* pEvent) override;
     virtual void Update(float deltaTime) override;
     virtual void Draw() override;
+
+
+    IPhysicsWorld* GetPhysicsWorld() { return m_pPhysicsWorld; }
+
 };
 
 #endif //__Game_H__

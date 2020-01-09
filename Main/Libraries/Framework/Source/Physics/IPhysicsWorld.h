@@ -1,0 +1,13 @@
+#pragma once
+#include "FrameworkPCH.h"
+namespace fw
+{
+    class IPhysicsBody;
+    class IPhysicsWorld
+    {
+    public:
+        virtual ~IPhysicsWorld();
+        virtual void Update(float delta) = 0;
+        virtual IPhysicsBody* CreateBody(Vector3 pos, float angle, bool isDynamic, void* pUserData) = 0;
+    };
+}
