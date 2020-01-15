@@ -5,11 +5,12 @@
 #include "GameObjects/GameObject.h"
 #include "GameObjects/Player.h"
 #include "GameObjects/PlayerController.h"
+#include "Base/BaseScene.h"
 
 using namespace fw;
 
-Player::Player(Game* pGame, Mesh* pMesh, fw::ShaderProgram* pShader, fw::Texture* pTexture, vec2 position, int playerNum, PlayerController* pController)
-: GameObject( pGame, pMesh, pShader, pTexture, position )
+Player::Player(Scene* pScene, Mesh* pMesh, fw::ShaderProgram* pShader, fw::Texture* pTexture, vec2 position, int playerNum, PlayerController* pController)
+: GameObject( pScene, pMesh, pShader, pTexture, position )
 , m_PlayerNumber( playerNum )
 , m_pController( pController )
 {

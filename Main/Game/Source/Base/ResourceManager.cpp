@@ -2,7 +2,7 @@
 #include "ResourceManager.h"
 #include "Mesh.h"
 
-#define MapDelete(map); for (auto p : map){delete p.second;}
+#define MapDelete(map); do { for (auto p : map){delete p.second; p.second = nullptr;} map.clear(); } while(false);
 
 ResourceManager::ResourceManager()
 {
@@ -11,9 +11,29 @@ ResourceManager::ResourceManager()
 
 ResourceManager::~ResourceManager()
 {
-    MapDelete(m_Textures);
-    MapDelete(m_Meshes);
+    ClearAll();
+}
+
+void ResourceManager::ClearAll()
+{
+    ClearTextures();
+    ClearMeshes();
+    ClearShaders();
+}
+
+void ResourceManager::ClearShaders()
+{
     MapDelete(m_Shaders);
+}
+
+void ResourceManager::ClearMeshes()
+{
+    MapDelete(m_Meshes);
+}
+
+void ResourceManager::ClearTextures()
+{
+    MapDelete(m_Textures);
 }
 
 void ResourceManager::AddShader(std::string Name, fw::ShaderProgram* shader)

@@ -17,6 +17,11 @@ public:
     ResourceManager();
     ~ResourceManager();
 
+    void ClearAll();
+    void ClearShaders();
+    void ClearMeshes();
+    void ClearTextures();
+
     void AddShader(std::string Name, fw::ShaderProgram* shader);
     inline fw::ShaderProgram* GetShader(const std::string& key) { return m_Shaders[key]; }
 

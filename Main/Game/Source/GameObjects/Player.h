@@ -5,6 +5,7 @@
 
 class Mesh;
 class PlayerController;
+class Game;
 
 class Player : public GameObject
 {
@@ -15,7 +16,7 @@ protected:
     IPhysicsBody* m_pPhysicsBody;
 
 public:
-    Player(Game* pGame, Mesh* pMesh, fw::ShaderProgram* pShader, fw::Texture* pTexture, vec2 position, int playerNum, PlayerController* pController);
+    Player(Scene* pScene, Mesh* pMesh, fw::ShaderProgram* pShader, fw::Texture* pTexture, vec2 position, int playerNum, PlayerController* pController);
     ~Player();
 
     virtual void Update(float deltaTime);

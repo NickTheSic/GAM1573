@@ -22,7 +22,7 @@ protected:
 
     ResourceManager* m_ResourceManager;
 
-   // IPhysicsWorld* m_pPhysicsWorld;
+    IPhysicsWorld* m_pPhysicsWorld;
 
 public:
     Game(fw::Framework* pFramework);
@@ -34,7 +34,7 @@ public:
     virtual void Draw() override;
 
 
-    //IPhysicsWorld* GetPhysicsWorld() { return m_pPhysicsWorld; }
+    IPhysicsWorld* GetPhysicsWorld() { return m_pPhysicsWorld; }
 
 };
 
