@@ -8,22 +8,21 @@ class ImGuiManager;
 class Mesh;
 class Player;
 class PlayerController;
+class ResourceManager;
 
 class Game : public fw::GameCore
 {
 protected:
     ImGuiManager* m_pImGuiManager;
 
-    fw::ShaderProgram* m_pShaderTexture;
-    Mesh* m_pMeshBox;
-    fw::Texture* m_pTexture;
-
     Player* m_pPlayer;
     Camera* m_pCamera;
 
     PlayerController* m_pController;
 
-    IPhysicsWorld* m_pPhysicsWorld;
+    ResourceManager* m_ResourceManager;
+
+   // IPhysicsWorld* m_pPhysicsWorld;
 
 public:
     Game(fw::Framework* pFramework);
@@ -35,7 +34,7 @@ public:
     virtual void Draw() override;
 
 
-    IPhysicsWorld* GetPhysicsWorld() { return m_pPhysicsWorld; }
+    //IPhysicsWorld* GetPhysicsWorld() { return m_pPhysicsWorld; }
 
 };
 

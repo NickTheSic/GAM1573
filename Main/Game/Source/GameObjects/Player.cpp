@@ -13,7 +13,7 @@ Player::Player(Game* pGame, Mesh* pMesh, fw::ShaderProgram* pShader, fw::Texture
 , m_PlayerNumber( playerNum )
 , m_pController( pController )
 {
-    m_pPhysicsBody = m_pGame->GetPhysicsWorld()->CreateBody(Vector3(position), 0, true, this);
+    //m_pPhysicsBody = m_pGame->GetPhysicsWorld()->CreateBody(Vector3(position), 0, true, this);
 }
     
 Player::~Player()

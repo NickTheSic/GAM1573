@@ -1,6 +1,7 @@
 #include "GamePCH.h"
 
 #include "Game.h"
+#include "Base/ResourceManager.h"
 #include "Base/Mesh.h"
 #include "GameObjects/GameObject.h"
 #include "GameObjects/Camera.h"
@@ -14,7 +15,7 @@ Game::Game(Framework* pFramework)
 {
     m_pImGuiManager = nullptr;
 
-    m_pPhysicsWorld = nullptr;
+   // m_pPhysicsWorld = nullptr;
 
     m_pShaderTexture = nullptr;
     m_pMeshBox = nullptr;
@@ -22,6 +23,8 @@ Game::Game(Framework* pFramework)
 
     m_pPlayer = nullptr;
     m_pCamera = nullptr;
+
+    m_ResourceManager = new ResourceManager();
 
     m_pController = new PlayerController();
 }
@@ -33,13 +36,8 @@ Game::~Game()
     delete m_pPlayer;
     delete m_pCamera;
 
-    delete m_pTexture;
-
-    delete m_pMeshBox;
-
-    delete m_pShaderTexture;
-
-    delete m_pPhysicsWorld;
+    delete m_ResourceManager;
+    //delete m_pPhysicsWorld;
 
     delete m_pImGuiManager;
 }
@@ -49,23 +47,25 @@ void Game::Init()
     m_pImGuiManager = new ImGuiManager();
     m_pImGuiManager->Init();
 
-    m_pPhysicsWorld = new PhysicsWorld2D();
+   // m_pPhysicsWorld = new PhysicsWorld2D();
 
     // Turn on v-sync.
     wglSwapInterval( 1 );
 
     // Create our shaders.
-    m_pShaderTexture = new ShaderProgram( "Data/Shaders/texture.vert", "Data/Shaders/texture.frag" );
+    m_ResourceManager->AddShader("TextureShader", new ShaderProgram("Data/Shaders/texture.vert", "Data/Shaders/texture.frag"););
 
     // Create our meshes.
-    m_pMeshBox = new Mesh();
+    Mesh* m_pMeshBox = new Mesh();
     m_pMeshBox->CreateBox( vec2(1,1), vec2(0,0) );
 
+    m_ResourceManager->AddMesh("Box", m_pMeshBox);
+
     // Load our textures.
-    m_pTexture = new Texture( "Data/Textures/Megaman.png" );
+    m_ResourceManager->AddTexture("MegaMan", new Texture( "Data/Textures/Megaman.png" ));
 
     // Create our GameObjects.
-    m_pPlayer = new Player( this, m_pMeshBox, m_pShaderTexture, m_pTexture, vec2( 0, 0 ), 0, m_pController );
+    m_pPlayer = new Player( this, m_ResourceManager->GetMesh("Box"), m_ResourceManager->GetShader("TextureShader"), m_ResourceManager->GetTexture("MegaMan"), vec2( 0, 0 ), 0, m_pController );
     m_pCamera = new Camera( this, vec2( 0, 0 ), vec2( 1/5.0f, 1/5.0f ) );
 }
 
