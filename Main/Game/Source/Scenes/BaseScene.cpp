@@ -1,5 +1,6 @@
 #include "GamePCH.h"
 #include "BaseScene.h"
+#include "Base/ResourceManager.h"
 #include "..//Game.h"
 #include "GameObjects/GameObject.h"
 
@@ -14,7 +15,7 @@ BaseScene::~BaseScene()
 
 }
 
-void BaseScene::Init(Game* game, bool active)
+void BaseScene::Init(Game* game, ResourceManager* pResourceManager, bool active)
 {
     m_pGame = game;
     bIsActive = active;
@@ -23,6 +24,7 @@ void BaseScene::Init(Game* game, bool active)
 
 void BaseScene::Draw()
 {
+    
 }
 
 void BaseScene::Update(float delta)
@@ -40,11 +42,13 @@ void BaseScene::ActivateScene()
 
 void BaseScene::DeactivateScene()
 {
+
 }
 
 GameObject* BaseScene::AddGameObject(GameObject* NewGameObject)
 {
-    return nullptr;
+    m_pGameObjects.push_back(NewGameObject);
+    return NewGameObject;
 }
 
 void BaseScene::ClearObjects()

@@ -16,18 +16,18 @@ class Game : public fw::GameCore
 protected:
     ImGuiManager* m_pImGuiManager;
 
-    Player* m_pPlayer;
-    Camera* m_pCamera;
+   // Player* m_pPlayer;
+   // Camera* m_pCamera;
+   //
+   // GameObject* Ground;
 
-    GameObject* Ground;
+    PhysicsScene* m_pPhysicsScene;
 
     PlayerController* m_pController;
 
     ResourceManager* m_ResourceManager;
 
     IPhysicsWorld* m_pPhysicsWorld;
-
-    PhysicsScene* m_pPhysicsScene;
 
 public:
     Game(fw::Framework* pFramework);

@@ -3,6 +3,7 @@
 
 class GameObject;
 class Game;
+class ResourceManager;
 
 class BaseScene
 {
@@ -10,7 +11,7 @@ public:
     BaseScene();
     virtual ~BaseScene();
 
-    virtual void Init(Game* game, bool active = true);
+    virtual void Init(Game* game, ResourceManager* pResourceManager, bool active = true);
     void Draw();
     void Update(float delta);
 

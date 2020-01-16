@@ -5,7 +5,7 @@
 #include "GameObjects/GameObject.h"
 #include "GameObjects/Player.h"
 #include "GameObjects/PlayerController.h"
-#include "Base/BaseScene.h"
+#include "Scenes/BaseScene.h"
 
 using namespace fw;
 

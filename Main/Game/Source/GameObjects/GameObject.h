@@ -38,6 +38,9 @@ public:
     void SetActive(bool active) { bIsActive = active; }
     inline bool GetActive() { return bIsActive; }
 
+    void MakeBox() {}
+    void MakeCircle() {}
+
     virtual bool IsColliding(GameObject* pOtherGameObject);
     virtual void OnCollision(GameObject* pOtherGameObject);
 };

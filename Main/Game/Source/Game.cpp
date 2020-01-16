@@ -7,7 +7,7 @@
 #include "GameObjects/Camera.h"
 #include "GameObjects/Player.h"
 #include "GameObjects/PlayerController.h"
-#include "Base/PhysicsScene.h"
+#include "Scenes/PhysicsScene.h"
 
 
 using namespace fw;
@@ -19,8 +19,9 @@ Game::Game(Framework* pFramework)
 
    // m_pPhysicsWorld = nullptr;
 
-    m_pPlayer = nullptr;
-    m_pCamera = nullptr;
+    //m_pPlayer = nullptr;
+    //m_pCamera = nullptr;
+    m_pPhysicsScene = new PhysicsScene();
 
     m_ResourceManager = new ResourceManager();
 
@@ -31,9 +32,9 @@ Game::~Game()
 {
     delete m_pController;
 
-    delete m_pPlayer;
-    delete m_pCamera;
-    SafeDelete(Ground);
+    //delete m_pPlayer;
+    //delete m_pCamera;
+    //SafeDelete(Ground);
 
     delete m_pPhysicsScene;
 
@@ -65,15 +66,17 @@ void Game::Init()
     // Load our textures.
     m_ResourceManager->AddTexture("MegaMan", new Texture( "Data/Textures/Megaman.png" ));
 
-    m_pPhysicsScene = new PhysicsScene();
+
+    m_pPhysicsScene->Init(this, m_ResourceManager);
+
     
     // Create our GameObjects.
-   m_pPlayer = new Player( this, m_ResourceManager->GetMesh("Box"), m_ResourceManager->GetShader("TextureShader"), m_ResourceManager->GetTexture("MegaMan"), vec2( 0, 0 ), 0, m_pController );
-   m_pCamera = new Camera( this, vec2( 0, 0 ), vec2( 1/5.0f, 1/5.0f ) );
-
-   Ground = new GameObject(this,nullptr, nullptr,nullptr, vec3(0,-1) );
-   Ground->SetPhysicsBody(GetPhysicsWorld()->CreateBody(Ground->GetPosition(), 0, false, this));
-   Ground->GetPhysicsBody()->SetBox(Vector3(0, 0, 0));
+   //m_pPlayer = new Player( this, m_ResourceManager->GetMesh("Box"), m_ResourceManager->GetShader("TextureShader"), m_ResourceManager->GetTexture("MegaMan"), vec2( 0, 0 ), 0, m_pController );
+   //m_pCamera = new Camera( this, vec2( 0, 0 ), vec2( 1/5.0f, 1/5.0f ) );
+   //
+   //Ground = new GameObject(this,nullptr, nullptr,nullptr, vec3(0,-1) );
+   //Ground->SetPhysicsBody(GetPhysicsWorld()->CreateBody(Ground->GetPosition(), 0, false, this));
+   //Ground->GetPhysicsBody()->SetBox(Vector3(0, 0, 0));
 }
 
 void Game::OnEvent(Event* pEvent)
@@ -92,8 +95,8 @@ void Game::Update(float deltaTime)
         wglSwapInterval( 1 );
 
     // Update objects.
-    m_pPlayer->Update( deltaTime );
-    m_pCamera->Update( deltaTime );
+   //m_pPlayer->Update( deltaTime );
+   //m_pCamera->Update( deltaTime );
 
     m_pPhysicsWorld->Update(deltaTime);
 
@@ -110,7 +113,7 @@ void Game::Draw()
     glBlendFunc( GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA );
 
     // Draw our game objects.
-    m_pPlayer->Draw( m_pCamera );
+    //m_pPlayer->Draw( m_pCamera );
 
     m_pImGuiManager->EndFrame();
 }
