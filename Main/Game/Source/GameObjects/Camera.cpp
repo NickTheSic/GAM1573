@@ -8,8 +8,8 @@
 
 using namespace fw;
 
-Camera::Camera(Scene* pScene, vec2 position, vec2 projectionScale)
-: GameObject( pScene, nullptr, nullptr, 0, position )
+Camera::Camera(Game* pGame, vec2 position, vec2 projectionScale)
+: GameObject( pGame, nullptr, nullptr, 0, position )
 , m_ProjectionScale( projectionScale )
 {
 }

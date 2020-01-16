@@ -25,13 +25,14 @@ namespace fw
 
     IPhysicsBody* PhysicsWorld2D::CreateBody(Vector3 pos, float angle, bool isDynamic, void* pUserData)
     {
-        //b2BodyDef bodydef;
-        //bodydef.position = b2Vec2(pos.x, pos.y); 
-        //bodydef.angle = angle; 
-        //bodydef.type = b2_dynamicBody; 
-        //bodydef.userData = this; 
-        //m_pWorld->CreateBody(&bodydef);
-        return nullptr;
-        //return nullptr;
+        b2BodyDef bodydef;
+        bodydef.position = b2Vec2(pos.x, pos.y); 
+        bodydef.angle = angle; 
+        bodydef.type = isDynamic ? b2_dynamicBody : b2_staticBody; 
+        bodydef.userData = this; 
+        b2Body* pBody = m_pWorld->CreateBody(&bodydef);
+        PhysicsBody2D* pPhysicsBody = new PhysicsBody2D(pBody);
+
+        return pPhysicsBody;
     }
 }

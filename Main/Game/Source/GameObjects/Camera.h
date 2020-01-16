@@ -3,7 +3,7 @@
 
 #include "GameObject.h"
 
-class Scene;
+class Game;
 
 class Camera : public GameObject
 {
@@ -11,7 +11,7 @@ protected:
     vec2 m_ProjectionScale;
 
 public:
-    Camera(Scene* pScene, vec2 position, vec2 projectionScale);
+    Camera(Game* pGame, vec2 position, vec2 projectionScale);
     ~Camera();
 
     vec2 GetProjectionScale() { return m_ProjectionScale; }

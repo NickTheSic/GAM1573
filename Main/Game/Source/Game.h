@@ -9,6 +9,7 @@ class Mesh;
 class Player;
 class PlayerController;
 class ResourceManager;
+class PhysicsScene;
 
 class Game : public fw::GameCore
 {
@@ -18,11 +19,15 @@ protected:
     Player* m_pPlayer;
     Camera* m_pCamera;
 
+    GameObject* Ground;
+
     PlayerController* m_pController;
 
     ResourceManager* m_ResourceManager;
 
     IPhysicsWorld* m_pPhysicsWorld;
+
+    PhysicsScene* m_pPhysicsScene;
 
 public:
     Game(fw::Framework* pFramework);

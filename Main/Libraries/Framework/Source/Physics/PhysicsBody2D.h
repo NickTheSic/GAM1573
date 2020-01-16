@@ -1,12 +1,25 @@
 #pragma once
 #include "IPhysicsBody.h"
 
+class b2Body;
+
 namespace fw
 {
     class PhysicsBody2D : public IPhysicsBody
     {
     public:
-        PhysicsBody2D();
+        PhysicsBody2D(b2Body* body);
         virtual ~PhysicsBody2D();
+
+        void Update(float delta) override;
+
+        Vector3 GetPosition() override;
+        void SetPosition(Vector3 pos) override;
+
+        void SetBox(Vector3 size) override;
+
+    protected:
+        b2Body* m_pBody;
+        float m_Angle;
     };
 }

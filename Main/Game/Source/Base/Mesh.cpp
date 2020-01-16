@@ -45,7 +45,7 @@ void Mesh::Init(VertexFormat* pVerts, unsigned int numVerts, GLenum primitiveTyp
     Init( pVerts, numVerts, nullptr, 0, primitiveType, GL_STATIC_DRAW );
 }
 
-void Mesh::Draw(Camera* pCamera, ShaderProgram* pShader, vec2 pos, fw::Texture* pTexture)
+void Mesh::Draw(Camera* pCamera, ShaderProgram* pShader, vec3 pos, fw::Texture* pTexture)
 {
     assert( m_PrimitiveType != -1 );
     assert( m_NumVerts != 0 );
@@ -57,7 +57,7 @@ void Mesh::Draw(Camera* pCamera, ShaderProgram* pShader, vec2 pos, fw::Texture* 
     GLint locPosition = glGetAttribLocation( pShader->GetProgram(), "a_Position" );
     if( locPosition != -1 )
     {
-        glVertexAttribPointer( locPosition, 2, GL_FLOAT, GL_FALSE, 20, (void*)0 );
+        glVertexAttribPointer( locPosition, 3, GL_FLOAT, GL_FALSE, 20, (void*)0 );
         glEnableVertexAttribArray( locPosition );
     }
 

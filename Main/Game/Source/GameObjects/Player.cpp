@@ -9,12 +9,13 @@
 
 using namespace fw;
 
-Player::Player(Scene* pScene, Mesh* pMesh, fw::ShaderProgram* pShader, fw::Texture* pTexture, vec2 position, int playerNum, PlayerController* pController)
-: GameObject( pScene, pMesh, pShader, pTexture, position )
+Player::Player(Game* pGame, Mesh* pMesh, fw::ShaderProgram* pShader, fw::Texture* pTexture, vec2 position, int playerNum, PlayerController* pController)
+: GameObject( pGame, pMesh, pShader, pTexture, position )
 , m_PlayerNumber( playerNum )
 , m_pController( pController )
 {
-    //m_pPhysicsBody = m_pGame->GetPhysicsWorld()->CreateBody(Vector3(position), 0, true, this);
+    m_pPhysicsBody = pGame->GetPhysicsWorld()->CreateBody(position, 0, true, this);
+    //SetPhysicsBody(m_pPhysicsBody);
 }
     
 Player::~Player()
@@ -23,7 +24,7 @@ Player::~Player()
 
 void Player::Update(float deltaTime)
 {
-    //GameObject::Update( deltaTime, pFramework );
+    GameObject::Update( deltaTime );
 
     float speed = 30;
     vec2 dir( 0, 0 );
@@ -38,4 +39,10 @@ void Player::Update(float deltaTime)
         dir.x = 1;
 
     m_Position += dir * speed * deltaTime;
+    m_pPhysicsBody->SetPosition(m_Position);
+
+    if (m_pPhysicsBody != nullptr)
+    {
+        //ImGui::Text("%f", m_pPhysicsBody->GetPosition().y);
+    }
 }

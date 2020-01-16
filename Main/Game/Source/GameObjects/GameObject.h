@@ -2,30 +2,35 @@
 #define __GameObject_H__
 
 class Mesh;
-class Scene;
+class Game;
+class Camera;
 
 class GameObject
 {
 protected:
-    Scene* m_pScene;
+    Game* m_pGame;
     Mesh* m_pMesh;
     fw::ShaderProgram* m_pShader;
     fw::Texture* m_pTexture;
+    fw::IPhysicsBody* m_pPhysicsBody;
 
-    vec2 m_Position;
+    vec3 m_Position;
 
     float m_Radius;
 
     bool bIsActive;
 
 public:
-    GameObject(Scene* pGame, Mesh* pMesh, fw::ShaderProgram* pShader, fw::Texture* pTexture, vec2 position);
+    GameObject(Game* pGame, Mesh* pMesh, fw::ShaderProgram* pShader, fw::Texture* pTexture, vec3 position);
     ~GameObject();
 
-    vec2 GetPosition() { return m_Position; }
+    vec3 GetPosition() { return m_Position; }
     float GetRadius() { return m_Radius; }
 
-    void SetPosition(vec2 pos) { m_Position = pos; }
+    void SetPosition(vec3 pos) { m_Position = pos; }
+
+    void SetPhysicsBody(IPhysicsBody* body){ m_pPhysicsBody = body;}
+    IPhysicsBody* GetPhysicsBody() { return m_pPhysicsBody; }
 
     virtual void Update(float deltaTime);
     virtual void Draw(Camera* pCamera);

@@ -10,7 +10,7 @@ public:
     BaseScene();
     virtual ~BaseScene();
 
-    void Init(Game* game, bool active = true);
+    virtual void Init(Game* game, bool active = true);
     void Draw();
     void Update(float delta);
 

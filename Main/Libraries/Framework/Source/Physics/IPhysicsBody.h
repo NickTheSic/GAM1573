@@ -5,6 +5,9 @@ namespace fw
     class IPhysicsBody
     {
     public:
-        //virtual void Update(float delta)
+        virtual void Update(float delta) = 0;
+        virtual Vector3 GetPosition() = 0;
+        virtual void SetPosition(Vector3 pos) = 0;
+        virtual void SetBox(Vector3 size) = 0;
     };
 }

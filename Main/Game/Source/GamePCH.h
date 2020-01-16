@@ -10,4 +10,6 @@ typedef fw::ColorByte ColorByte;
 typedef fw::IPhysicsBody IPhysicsBody;
 typedef fw::IPhysicsWorld IPhysicsWorld;
 
+#define SafeDelete(p) do{ if (p != nullptr){delete p;} p = nullptr;} while(false);
+
 #endif //__GamePCH_H__
