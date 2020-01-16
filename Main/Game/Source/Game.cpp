@@ -3,6 +3,7 @@
 #include "Game.h"
 #include "Base/ResourceManager.h"
 #include "Base/Mesh.h"
+#include "Base/Material.h"
 #include "GameObjects/GameObject.h"
 #include "GameObjects/Camera.h"
 #include "GameObjects/Player.h"
@@ -17,10 +18,6 @@ Game::Game(Framework* pFramework)
 {
     m_pImGuiManager = nullptr;
 
-   // m_pPhysicsWorld = nullptr;
-
-    //m_pPlayer = nullptr;
-    //m_pCamera = nullptr;
     m_pPhysicsScene = new PhysicsScene();
 
     m_ResourceManager = new ResourceManager();
@@ -31,10 +28,6 @@ Game::Game(Framework* pFramework)
 Game::~Game()
 {
     delete m_pController;
-
-    //delete m_pPlayer;
-    //delete m_pCamera;
-    //SafeDelete(Ground);
 
     delete m_pPhysicsScene;
 
@@ -65,7 +58,9 @@ void Game::Init()
 
     // Load our textures.
     m_ResourceManager->AddTexture("MegaMan", new Texture( "Data/Textures/Megaman.png" ));
-
+	Material* MegamanMat = new Material();
+	MegamanMat->Init(m_ResourceManager->GetShader("TextureShader"), m_ResourceManager->GetTexture("MegaMan"));
+	m_ResourceManager->AddMaterial("MegaMan", MegamanMat);
 
     m_pPhysicsScene->Init(this, m_ResourceManager);
 

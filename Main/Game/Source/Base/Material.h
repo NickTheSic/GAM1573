@@ -1,7 +1,7 @@
 #pragma once
 
-class Texture;
-class ShaderProgram;
+class fw::Texture;
+class fw::ShaderProgram;
 
 class Material
 {
@@ -9,14 +9,14 @@ public:
 	Material();
 	~Material();
 
-	void Init(ShaderProgram* shader, Texture* texture);
+	void Init(fw::ShaderProgram* shader, fw::Texture* texture);
 
-	inline ShaderProgram* GetShader();
-	inline Texture* GetTexture();
+	fw::ShaderProgram* GetShader();
+	fw::Texture* GetTexture();
 
 protected:
-	Texture* m_Texture;
-	ShaderProgram* m_pShader;
+	fw::Texture* m_Texture;
+	fw::ShaderProgram* m_pShader;
 
 };
 

@@ -4,6 +4,7 @@
 #include "Base/VertexFormat.h"
 #include "GameObjects/Camera.h"
 #include "GameObjects/GameObject.h"
+#include "Base/Material.h"
 
 using namespace fw;
 
@@ -45,7 +46,7 @@ void Mesh::Init(VertexFormat* pVerts, unsigned int numVerts, GLenum primitiveTyp
     Init( pVerts, numVerts, nullptr, 0, primitiveType, GL_STATIC_DRAW );
 }
 
-void Mesh::Draw(Camera* pCamera, ShaderProgram* pShader, vec3 pos, fw::Texture* pTexture)
+void Mesh::Draw(Camera* pCamera, vec3 pos, Material* pMaterial)
 {
     assert( m_PrimitiveType != -1 );
     assert( m_NumVerts != 0 );
@@ -54,21 +55,23 @@ void Mesh::Draw(Camera* pCamera, ShaderProgram* pShader, vec3 pos, fw::Texture* 
     glBindBuffer( GL_ARRAY_BUFFER, m_VBO );
     glBindBuffer( GL_ELEMENT_ARRAY_BUFFER, m_IBO );
 
-    GLint locPosition = glGetAttribLocation( pShader->GetProgram(), "a_Position" );
+	GLuint Program = pMaterial->GetShader()->GetProgram();
+
+    GLint locPosition = glGetAttribLocation(Program, "a_Position" );
     if( locPosition != -1 )
     {
         glVertexAttribPointer( locPosition, 3, GL_FLOAT, GL_FALSE, 20, (void*)0 );
         glEnableVertexAttribArray( locPosition );
     }
 
-    GLint locColor = glGetAttribLocation( pShader->GetProgram(), "a_Color" );
+    GLint locColor = glGetAttribLocation( Program, "a_Color" );
     if( locColor != -1 )
     {
         glVertexAttribPointer( locColor, 4, GL_UNSIGNED_BYTE, GL_TRUE, 20, (void*)8 );
         glEnableVertexAttribArray( locColor );
     }
 
-    GLint locUV = glGetAttribLocation( pShader->GetProgram(), "a_UV" );
+    GLint locUV = glGetAttribLocation( Program, "a_UV" );
     if( locUV != -1 )
     {
         glVertexAttribPointer( locUV, 2, GL_FLOAT, GL_FALSE, 20, (void*)12 );
@@ -76,9 +79,9 @@ void Mesh::Draw(Camera* pCamera, ShaderProgram* pShader, vec3 pos, fw::Texture* 
     }
 
     // Enable shader and setup uniforms.
-    glUseProgram( pShader->GetProgram() );
+    glUseProgram( Program );
 
-    GLint uWorldMatrix = glGetUniformLocation( pShader->GetProgram(), "u_WorldMatrix" );
+    GLint uWorldMatrix = glGetUniformLocation(Program, "u_WorldMatrix" );
     if(uWorldMatrix != -1 )
     {
         mat4 mat;
@@ -86,13 +89,13 @@ void Mesh::Draw(Camera* pCamera, ShaderProgram* pShader, vec3 pos, fw::Texture* 
         glUniformMatrix4fv(uWorldMatrix, 1, false, &mat.m11);
     }
 
-    GLint uCameraTranslation = glGetUniformLocation( pShader->GetProgram(), "u_CameraTranslation" );
+    GLint uCameraTranslation = glGetUniformLocation( Program, "u_CameraTranslation" );
     if( uCameraTranslation != -1 )
     {
         glUniform2f( uCameraTranslation, -pCamera->GetPosition().x, -pCamera->GetPosition().y );
     }
 
-    GLint uProjectionScale = glGetUniformLocation( pShader->GetProgram(), "u_ProjectionScale" );
+    GLint uProjectionScale = glGetUniformLocation(Program, "u_ProjectionScale" );
     if( uProjectionScale != -1 )
     {
         glUniform2f( uProjectionScale, pCamera->GetProjectionScale().x, pCamera->GetProjectionScale().y );
@@ -101,8 +104,8 @@ void Mesh::Draw(Camera* pCamera, ShaderProgram* pShader, vec3 pos, fw::Texture* 
     // Setup the texture.
     int textureUnit = 0;
     glActiveTexture( GL_TEXTURE0 + textureUnit );
-    glBindTexture( GL_TEXTURE_2D, pTexture->GetTextureID() );
-    GLint uTexture = glGetUniformLocation( pShader->GetProgram(), "u_Texture" );
+    glBindTexture( GL_TEXTURE_2D, pMaterial->GetTexture()->GetTextureID() );
+    GLint uTexture = glGetUniformLocation( Program, "u_Texture" );
     if( uTexture != -1 )
     {
         glUniform1i( uTexture, textureUnit );

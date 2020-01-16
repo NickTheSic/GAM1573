@@ -2,6 +2,7 @@
 
 #include "Game.h"
 #include "Base/Mesh.h"
+#include "Base/Material.h"
 #include "GameObjects/GameObject.h"
 #include "GameObjects/Player.h"
 #include "GameObjects/PlayerController.h"
@@ -9,12 +10,12 @@
 
 using namespace fw;
 
-Player::Player(Game* pGame, Mesh* pMesh, fw::ShaderProgram* pShader, fw::Texture* pTexture, vec2 position, int playerNum, PlayerController* pController)
-: GameObject( pGame, pMesh, pShader, pTexture, position )
+Player::Player(BaseScene* pScene, Mesh* pMesh, Material* pMaterial, vec2 position, int playerNum, PlayerController* pController)
+: GameObject( pScene, pMesh, pMaterial, position )
 , m_PlayerNumber( playerNum )
 , m_pController( pController )
 {
-    m_pPhysicsBody = pGame->GetPhysicsWorld()->CreateBody(position, 0, true, this);
+    m_pPhysicsBody = m_pScene->GetGame()->GetPhysicsWorld()->CreateBody(position, 0, true, this);
     //SetPhysicsBody(m_pPhysicsBody);
 }
     

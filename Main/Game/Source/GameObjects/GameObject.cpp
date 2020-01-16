@@ -2,16 +2,16 @@
 
 #include "Game.h"
 #include "Base/Mesh.h"
+#include "Base/Material.h"
 #include "GameObjects/Camera.h"
 #include "GameObjects/GameObject.h"
 
 using namespace fw;
 
-GameObject::GameObject(Game* pGame, Mesh* pMesh, ShaderProgram* pShader, fw::Texture* pTexture, vec3 position)
-: m_pGame( pGame )
+GameObject::GameObject(BaseScene* pScene, Mesh* pMesh, Material* pMaterial, vec3 position)
+: m_pScene( pScene )
 , m_pMesh( pMesh )
-, m_pShader( pShader )
-, m_pTexture( pTexture )
+, m_pMaterial ( pMaterial )
 , m_Position( position )
 , m_Radius( 2 )
 , m_pPhysicsBody (nullptr)
@@ -35,7 +35,7 @@ void GameObject::Update(float deltaTime)
 void GameObject::Draw(Camera* pCamera)
 {
 	if( m_pMesh != 0 )
-        m_pMesh->Draw( pCamera, m_pShader, m_Position, m_pTexture );
+        m_pMesh->Draw( pCamera, m_Position, m_pMaterial );
 }
 
 bool GameObject::IsColliding(GameObject* pOtherGameObject)

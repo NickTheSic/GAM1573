@@ -1,6 +1,7 @@
 #include "GamePCH.h"
 #include "ResourceManager.h"
 #include "Mesh.h"
+#include "Material.h"
 
 #define MapDelete(map); do { for (auto p : map){delete p.second; p.second = nullptr;} map.clear(); } while(false);
 
@@ -19,6 +20,7 @@ void ResourceManager::ClearAll()
     ClearTextures();
     ClearMeshes();
     ClearShaders();
+	ClearMaterials();
 }
 
 void ResourceManager::ClearShaders()
@@ -34,6 +36,16 @@ void ResourceManager::ClearMeshes()
 void ResourceManager::ClearTextures()
 {
     MapDelete(m_Textures);
+}
+
+void ResourceManager::ClearMaterials()
+{
+	MapDelete(m_Materials);
+}
+
+void ResourceManager::AddMaterial(std::string Name, Material* material)
+{
+	m_Materials[Name] = material;
 }
 
 void ResourceManager::AddShader(std::string Name, fw::ShaderProgram* shader)

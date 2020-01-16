@@ -2,16 +2,16 @@
 #define __GameObject_H__
 
 class Mesh;
-class Game;
+class BaseScene;
 class Camera;
+class Material;
 
 class GameObject
 {
 protected:
-    Game* m_pGame;
+    BaseScene* m_pScene;
     Mesh* m_pMesh;
-    fw::ShaderProgram* m_pShader;
-    fw::Texture* m_pTexture;
+	Material* m_pMaterial;
     fw::IPhysicsBody* m_pPhysicsBody;
 
     vec3 m_Position;
@@ -21,7 +21,7 @@ protected:
     bool bIsActive;
 
 public:
-    GameObject(Game* pGame, Mesh* pMesh, fw::ShaderProgram* pShader, fw::Texture* pTexture, vec3 position);
+    GameObject(BaseScene* pScene, Mesh* pMesh, Material* pMaterial, vec3 position);
     ~GameObject();
 
     vec3 GetPosition() { return m_Position; }

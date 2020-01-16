@@ -60,3 +60,8 @@ void BaseScene::ClearObjects()
     }
     m_pGameObjects.clear();
 }
+
+Game* BaseScene::GetGame()
+{
+	return m_pGame;
+}

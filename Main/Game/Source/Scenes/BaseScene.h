@@ -20,10 +20,12 @@ public:
 
     void ClearObjects();
 
+	Game* GetGame();
+
     GameObject* AddGameObject(GameObject* NewGameObject);
 
 protected:
-    class Game* m_pGame;
+    Game* m_pGame;
     std::vector<GameObject*> m_pGameObjects;
 
     bool bIsActive;
