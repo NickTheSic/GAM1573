@@ -9,6 +9,8 @@ typedef fw::MyMatrix mat4;
 typedef fw::ColorByte ColorByte;
 typedef fw::IPhysicsBody IPhysicsBody;
 typedef fw::IPhysicsWorld IPhysicsWorld;
+typedef fw::ShaderProgram ShaderProgram;
+typedef fw::Texture Texture;
 
 #define SafeDelete(p) do{ if (p != nullptr){delete p;} p = nullptr;} while(false);
 

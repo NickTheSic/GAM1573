@@ -6,7 +6,8 @@ Make the scenes work
 
 Add functions to gameobject to create body and fixture
 
-Make a material
+Make a material:
+	Interface with Mesh
 
 //CreateBody pass in true or false for is dynamic,  it knows it's own position and pointer
 
