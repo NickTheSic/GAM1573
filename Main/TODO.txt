@@ -1,0 +1,13 @@
+TODO:
+
+Make ground to land on
+
+Make the scenes work
+
+Add functions to gameobject to create body and fixture
+
+Make a material
+
+//CreateBody pass in true or false for is dynamic,  it knows it's own position and pointer
+
+Make a cube rotate in 3D

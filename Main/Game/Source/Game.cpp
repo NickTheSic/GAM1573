@@ -73,7 +73,7 @@ void Game::Init()
 
    Ground = new GameObject(this,nullptr, nullptr,nullptr, vec3(0,-1) );
    Ground->SetPhysicsBody(GetPhysicsWorld()->CreateBody(Ground->GetPosition(), 0, false, this));
-   
+   Ground->GetPhysicsBody()->SetBox(Vector3(0, 0, 0));
 }
 
 void Game::OnEvent(Event* pEvent)

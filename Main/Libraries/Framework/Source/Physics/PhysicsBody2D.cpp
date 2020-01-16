@@ -33,6 +33,12 @@ namespace fw
 
     void PhysicsBody2D::SetBox(Vector3 size)
     {
-        
+        b2EdgeShape edge;
+        edge.Set(b2Vec2(-1, -1), b2Vec2(1, -1));
+
+        b2FixtureDef fix;
+        fix.shape = &edge;
+
+        m_pBody->CreateFixture(&fix);
     }
 }
