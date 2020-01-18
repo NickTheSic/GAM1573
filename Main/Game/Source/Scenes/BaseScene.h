@@ -3,6 +3,8 @@
 
 class GameObject;
 class Game;
+class Camera;
+class fw::Event;
 class ResourceManager;
 
 class BaseScene
@@ -13,7 +15,9 @@ public:
 
     virtual void Init(Game* game, ResourceManager* pResourceManager, bool active = true);
     void Draw();
-    void Update(float delta);
+    virtual void Update(float delta);
+
+	virtual void OnEvent(fw::Event* pEvent) = 0;
 
     void ActivateScene();
     void DeactivateScene();
@@ -27,6 +31,8 @@ public:
 protected:
     Game* m_pGame;
     std::vector<GameObject*> m_pGameObjects;
+
+	Camera* ActiveCamera;
 
     bool bIsActive;
 };

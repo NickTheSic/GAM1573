@@ -12,10 +12,16 @@ BaseScene::BaseScene()
 
 BaseScene::~BaseScene()
 {
+	for (GameObject* go : m_pGameObjects)
+	{
+		SafeDelete(go);
+	}
+	m_pGameObjects.clear();
 
+	SafeDelete(ActiveCamera);
 }
 
-void BaseScene::Init(Game* game, ResourceManager* pResourceManager, bool active)
+void BaseScene::Init(Game* game, ResourceManager* pResourceManager,bool active)
 {
     m_pGame = game;
     bIsActive = active;
@@ -24,11 +30,20 @@ void BaseScene::Init(Game* game, ResourceManager* pResourceManager, bool active)
 
 void BaseScene::Draw()
 {
-    
+	for (GameObject* go : m_pGameObjects)
+	{
+		if (go->GetActive())
+			go->Draw(ActiveCamera);
+	}
 }
 
 void BaseScene::Update(float delta)
 {
+	for (GameObject* go : m_pGameObjects)
+	{
+		if (go->GetActive())
+			go->Update(delta);
+	}
 }
 
 void BaseScene::ActivateScene()
@@ -42,7 +57,11 @@ void BaseScene::ActivateScene()
 
 void BaseScene::DeactivateScene()
 {
-
+	bIsActive = false;
+	for (GameObject* go : m_pGameObjects)
+	{
+		go->SetActive(bIsActive);
+	}
 }
 
 GameObject* BaseScene::AddGameObject(GameObject* NewGameObject)

@@ -23,7 +23,7 @@ protected:
 
     PhysicsScene* m_pPhysicsScene;
 
-    PlayerController* m_pController;
+    //PlayerController* m_pController;
 
     ResourceManager* m_ResourceManager;
 

@@ -12,8 +12,10 @@ Camera::Camera(BaseScene* pScene, vec2 position, vec2 projectionScale)
 : GameObject( pScene, nullptr, nullptr, position )
 , m_ProjectionScale( projectionScale )
 {
+
 }
     
 Camera::~Camera()
 {
+
 }

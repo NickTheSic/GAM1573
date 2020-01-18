@@ -21,14 +21,10 @@ Game::Game(Framework* pFramework)
     m_pPhysicsScene = new PhysicsScene();
 
     m_ResourceManager = new ResourceManager();
-
-    m_pController = new PlayerController();
 }
 
 Game::~Game()
 {
-    delete m_pController;
-
     delete m_pPhysicsScene;
 
     delete m_ResourceManager;
@@ -62,21 +58,14 @@ void Game::Init()
 	MegamanMat->Init(m_ResourceManager->GetShader("TextureShader"), m_ResourceManager->GetTexture("MegaMan"));
 	m_ResourceManager->AddMaterial("MegaMan", MegamanMat);
 
-    m_pPhysicsScene->Init(this, m_ResourceManager);
+	m_pPhysicsScene->Init(this, m_ResourceManager);
 
-    
-    // Create our GameObjects.
-   //m_pPlayer = new Player( this, m_ResourceManager->GetMesh("Box"), m_ResourceManager->GetShader("TextureShader"), m_ResourceManager->GetTexture("MegaMan"), vec2( 0, 0 ), 0, m_pController );
-   //m_pCamera = new Camera( this, vec2( 0, 0 ), vec2( 1/5.0f, 1/5.0f ) );
-   //
-   //Ground = new GameObject(this,nullptr, nullptr,nullptr, vec3(0,-1) );
-   //Ground->SetPhysicsBody(GetPhysicsWorld()->CreateBody(Ground->GetPosition(), 0, false, this));
-   //Ground->GetPhysicsBody()->SetBox(Vector3(0, 0, 0));
 }
 
 void Game::OnEvent(Event* pEvent)
 {
-    m_pController->OnEvent( pEvent );
+    //m_pController->OnEvent( pEvent );
+	m_pPhysicsScene->OnEvent(pEvent);
 }
 
 void Game::Update(float deltaTime)
@@ -89,9 +78,8 @@ void Game::Update(float deltaTime)
     if( m_pFramework->IsKeyDown( VK_F2 ) )
         wglSwapInterval( 1 );
 
-    // Update objects.
-   //m_pPlayer->Update( deltaTime );
-   //m_pCamera->Update( deltaTime );
+    //Update the scenes
+	m_pPhysicsScene->Update(deltaTime);
 
     m_pPhysicsWorld->Update(deltaTime);
 
@@ -109,6 +97,7 @@ void Game::Draw()
 
     // Draw our game objects.
     //m_pPlayer->Draw( m_pCamera );
+	m_pPhysicsScene->Draw();
 
     m_pImGuiManager->EndFrame();
 }

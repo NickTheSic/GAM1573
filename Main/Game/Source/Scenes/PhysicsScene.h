@@ -9,13 +9,16 @@ class PhysicsScene :
     public BaseScene
 {
 public:
+	~PhysicsScene();
+
     void Init(Game* pGame, ResourceManager* pResourceManager, bool isActive = true) override;
 
+	void OnEvent(fw::Event* pEvent);
+
 protected:
-	Game* m_pGame;
 
     Player* m_pPlayer;
-    Camera* m_pCamera;
+	class PlayerController* m_pPlayerController;
 
     GameObject* Ground;
 
