@@ -47,16 +47,20 @@ void Game::Init()
     m_ResourceManager->AddShader("TextureShader", new ShaderProgram("Data/Shaders/texture.vert", "Data/Shaders/texture.frag"));
 
     // Create our meshes.
-    Mesh* m_pMeshBox = new Mesh();
-    m_pMeshBox->CreateBox( vec2(1,1), vec2(0,0) );
-
-    m_ResourceManager->AddMesh("Box", m_pMeshBox);
+	CreateNewBoxMesh("Box", vec2(1, 1));
 
     // Load our textures.
     m_ResourceManager->AddTexture("MegaMan", new Texture( "Data/Textures/Megaman.png" ));
+	m_ResourceManager->AddTexture("Ground", new Texture("Data/Textures/Ground.png"));
+
+	//Load Materials
 	Material* MegamanMat = new Material();
 	MegamanMat->Init(m_ResourceManager->GetShader("TextureShader"), m_ResourceManager->GetTexture("MegaMan"));
 	m_ResourceManager->AddMaterial("MegaMan", MegamanMat);
+
+	Material* GroundMat = new Material();
+	GroundMat->Init(m_ResourceManager->GetShader("TextureShader"), m_ResourceManager->GetTexture("Ground"));
+	m_ResourceManager->AddMaterial("Ground", GroundMat);
 
 	m_pPhysicsScene->Init(this, m_ResourceManager);
 
@@ -100,4 +104,14 @@ void Game::Draw()
 	m_pPhysicsScene->Draw();
 
     m_pImGuiManager->EndFrame();
+}
+
+Mesh* Game::CreateNewBoxMesh(const char* name, const vec2& size, const vec2& offset)
+{
+	Mesh* m_pMeshBox = new Mesh();
+	m_pMeshBox->CreateBox(size, offset);
+
+	m_ResourceManager->AddMesh(name, m_pMeshBox);
+
+	return m_pMeshBox;
 }

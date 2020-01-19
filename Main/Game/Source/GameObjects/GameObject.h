@@ -17,6 +17,7 @@ protected:
     vec3 m_Position;
 
     float m_Radius;
+	float m_Angle;
 
     bool bIsActive;
 
@@ -38,7 +39,9 @@ public:
     void SetActive(bool active) { bIsActive = active; }
     inline bool GetActive() { return bIsActive; }
 
-    void MakeBox() {}
+	void CreatePhysicsBody(bool isDynamic);
+
+	void MakeBox(vec3 size);
     void MakeCircle() {}
 
     virtual bool IsColliding(GameObject* pOtherGameObject);

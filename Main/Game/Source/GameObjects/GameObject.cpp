@@ -2,6 +2,7 @@
 
 #include "Game.h"
 #include "Base/Mesh.h"
+#include "Scenes/BaseScene.h"
 #include "Base/Material.h"
 #include "GameObjects/Camera.h"
 #include "GameObjects/GameObject.h"
@@ -14,8 +15,10 @@ GameObject::GameObject(BaseScene* pScene, Mesh* pMesh, Material* pMaterial, vec3
 , m_pMaterial ( pMaterial )
 , m_Position( position )
 , m_Radius( 2 )
+, m_Angle( 0 )
 , m_pPhysicsBody (nullptr)
 {
+	
 }
 
 GameObject::~GameObject()
@@ -36,6 +39,17 @@ void GameObject::Draw(Camera* pCamera)
 {
 	if( m_pMesh != 0 )
         m_pMesh->Draw( pCamera, m_Position, m_pMaterial );
+}
+
+void GameObject::CreatePhysicsBody(bool isDynamic)
+{
+	m_pPhysicsBody = m_pScene->GetGame()->GetPhysicsWorld()->CreateBody(m_Position, m_Angle, isDynamic, this);
+	
+}
+
+void GameObject::MakeBox(vec3 size)
+{
+	m_pPhysicsBody->SetBox(size);
 }
 
 bool GameObject::IsColliding(GameObject* pOtherGameObject)

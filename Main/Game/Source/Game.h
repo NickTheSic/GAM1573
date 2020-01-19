@@ -39,6 +39,8 @@ public:
     virtual void Draw() override;
 
 
+	Mesh* CreateNewBoxMesh(const char* name, const vec2& size, const vec2& offset = vec2(0, 0));
+
     IPhysicsWorld* GetPhysicsWorld() { return m_pPhysicsWorld; }
 
 };

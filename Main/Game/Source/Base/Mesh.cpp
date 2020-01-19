@@ -55,6 +55,8 @@ void Mesh::Draw(Camera* pCamera, vec3 pos, Material* pMaterial)
     glBindBuffer( GL_ARRAY_BUFFER, m_VBO );
     glBindBuffer( GL_ELEMENT_ARRAY_BUFFER, m_IBO );
 
+	if (pMaterial->GetShader() == nullptr) return;
+
 	GLuint Program = pMaterial->GetShader()->GetProgram();
 
     GLint locPosition = glGetAttribLocation(Program, "a_Position" );

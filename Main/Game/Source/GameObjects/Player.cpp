@@ -15,7 +15,7 @@ Player::Player(BaseScene* pScene, Mesh* pMesh, Material* pMaterial, vec2 positio
 , m_PlayerNumber( playerNum )
 , m_pController( pController )
 {
-    m_pPhysicsBody = m_pScene->GetGame()->GetPhysicsWorld()->CreateBody(position, 0, true, this);
+    //m_pPhysicsBody = m_pScene->GetGame()->GetPhysicsWorld()->CreateBody(position, 0, true, this);
     //SetPhysicsBody(m_pPhysicsBody);
 }
     
