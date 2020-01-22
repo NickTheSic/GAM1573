@@ -10,7 +10,7 @@
 
 using namespace fw;
 
-Player::Player(BaseScene* pScene, Mesh* pMesh, Material* pMaterial, vec2 position, int playerNum, PlayerController* pController)
+Player::Player(BaseScene* pScene, Mesh* pMesh, Material* pMaterial, vec3 position, int playerNum, PlayerController* pController)
 : GameObject( pScene, pMesh, pMaterial, position )
 , m_PlayerNumber( playerNum )
 , m_pController( pController )
@@ -27,7 +27,7 @@ void Player::Update(float deltaTime)
 {
     GameObject::Update( deltaTime );
 
-    float speed = 30;
+    float speed = 10;
     vec2 dir( 0, 0 );
 
     if( m_pController->m_Up )

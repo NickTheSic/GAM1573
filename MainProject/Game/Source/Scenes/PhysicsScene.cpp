@@ -16,17 +16,17 @@ void PhysicsScene::Init(Game* pGame, ResourceManager* pResourceManager, bool isA
 {
 	m_pGame = pGame;
 
-	ActiveCamera = new Camera(this, vec2(0, 0), vec2(1 / 5.0f, 1 / 5.0f));
+	ActiveCamera = new Camera(this, vec3(0, 0, -10), vec2(1 / 5.0f, 1 / 5.0f));
 
 	m_pPlayerController = new PlayerController();
 
 	//Bacakground Objects first
 	Mesh* groundMesh = m_pGame->CreateNewBoxMesh("GroundBox", vec2(5, 2), vec2(0, 1.5));
-	Ground = AddGameObject(new GameObject(this, groundMesh, pResourceManager->GetMaterial("Ground"), vec2(0, -2)));
+	Ground = AddGameObject(new GameObject(this, groundMesh, pResourceManager->GetMaterial("Ground"), vec3(0, -4, 0)));
 	Ground->CreatePhysicsBody(false);
 	Ground->MakeBox(vec2(5, 1));
 
-	GameObject* player = AddGameObject(new Player(this, pResourceManager->GetMesh("Box"), pResourceManager->GetMaterial("MegaMan"), vec2(0, 0), 0, m_pPlayerController));
+	GameObject* player = AddGameObject(new Player(this, pResourceManager->GetMesh("Box"), pResourceManager->GetMaterial("MegaMan"), vec3(0, 0, 0), 0, m_pPlayerController));
 	m_pPlayer = (Player*)player;
 	m_pPlayer->CreatePhysicsBody(true);
 	m_pPlayer->MakeBox(vec2(1, 1));

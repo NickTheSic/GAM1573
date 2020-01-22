@@ -15,7 +15,7 @@ protected:
     int m_PlayerNumber;
 
 public:
-    Player(BaseScene* pScene, Mesh* pMesh, Material* pMaterial, vec2 position, int playerNum, PlayerController* pController);
+    Player(BaseScene* pScene, Mesh* pMesh, Material* pMaterial, vec3 position, int playerNum, PlayerController* pController);
     ~Player();
 
     virtual void Update(float deltaTime);

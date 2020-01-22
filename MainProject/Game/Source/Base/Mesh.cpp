@@ -91,16 +91,20 @@ void Mesh::Draw(Camera* pCamera, vec3 pos, Material* pMaterial)
         glUniformMatrix4fv(uWorldMatrix, 1, false, &mat.m11);
     }
 
-    GLint uCameraTranslation = glGetUniformLocation( Program, "u_CameraTranslation" );
-    if( uCameraTranslation != -1 )
-    {
-        glUniform2f( uCameraTranslation, -pCamera->GetPosition().x, -pCamera->GetPosition().y );
-    }
+	GLint uViewMatrix = glGetUniformLocation(Program, "u_ViewMatrix");
+	if (uViewMatrix != -1)
+	{
+		mat4 mat;
+		mat.CreateLookAtViewLeftHanded(pCamera->GetPosition(), vec3(0, 1, 0), vec3(0, 0, 1));
+		glUniformMatrix4fv(uViewMatrix, 1, false, &mat.m11);
+	}
 
-    GLint uProjectionScale = glGetUniformLocation(Program, "u_ProjectionScale" );
-    if( uProjectionScale != -1 )
+    GLint uProjectionMatrix = glGetUniformLocation(Program, "u_ProjectionMatrix" );
+    if(uProjectionMatrix != -1 )
     {
-        glUniform2f( uProjectionScale, pCamera->GetProjectionScale().x, pCamera->GetProjectionScale().y );
+		mat4 proj;
+		proj.CreatePerspectiveVFoV(45.0, 1.0f, 0.01f, 100.f);
+		glUniformMatrix4fv(uProjectionMatrix, 1, false, &proj.m11);
     }
 
     // Setup the texture.

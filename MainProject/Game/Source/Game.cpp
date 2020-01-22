@@ -64,6 +64,8 @@ void Game::Init()
 
 	m_pPhysicsScene->Init(this, m_ResourceManager);
 
+	//glEnable(GL_DEPTH_TEST);
+
 }
 
 void Game::OnEvent(Event* pEvent)
