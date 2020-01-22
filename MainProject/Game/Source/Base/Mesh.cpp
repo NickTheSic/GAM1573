@@ -103,7 +103,7 @@ void Mesh::Draw(Camera* pCamera, vec3 pos, Material* pMaterial)
     if(uProjectionMatrix != -1 )
     {
 		mat4 proj;
-		proj.CreatePerspectiveVFoV(45.0, 1.0f, 0.01f, 100.f);
+		proj.CreatePerspectiveVFoV(50.0, 1.0f, 0.01f, 100.f);
 		glUniformMatrix4fv(uProjectionMatrix, 1, false, &proj.m11);
     }
 
