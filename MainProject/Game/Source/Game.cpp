@@ -64,16 +64,13 @@ void Game::Init()
 	fw::ShaderProgram* textShader = m_ResourceManager->GetShader("TextureShader");
 
 	//Load Materials
-	Material* MegamanMat = new Material();
-	MegamanMat->Init(textShader, m_ResourceManager->GetTexture("MegaMan"));
+	Material* MegamanMat = new Material(textShader, m_ResourceManager->GetTexture("MegaMan"));
 	m_ResourceManager->AddMaterial("MegaMan", MegamanMat);
 
-	Material* GroundMat = new Material();
-	GroundMat->Init(textShader, m_ResourceManager->GetTexture("Ground"));
+	Material* GroundMat = new Material(textShader, m_ResourceManager->GetTexture("Ground"));
 	m_ResourceManager->AddMaterial("Ground", GroundMat);
 
-	Material* ColourMat = new Material();
-	ColourMat->Init(textShader, m_ResourceManager->GetTexture("CubeColours"));
+	Material* ColourMat = new Material(textShader, m_ResourceManager->GetTexture("CubeColours"));
 	m_ResourceManager->AddMaterial("CubeMaterial", ColourMat);
 
 	m_pPhysicsScene->Init(this, m_ResourceManager, false);

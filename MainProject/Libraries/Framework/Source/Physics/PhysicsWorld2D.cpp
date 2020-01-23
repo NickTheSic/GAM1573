@@ -4,6 +4,22 @@
 
 namespace fw
 {
+
+    class Box2DContactListener : public b2ContactListener
+    {
+        virtual void BeginContact(b2Contact* contact) override
+        {
+
+        }
+
+        virtual void EndContact(b2Contact* contact) override
+        {
+
+        }
+    };
+
+
+
     PhysicsWorld2D::PhysicsWorld2D()
     {
         m_pWorld = new b2World(b2Vec2(0, -10));
@@ -11,10 +27,14 @@ namespace fw
         m_TimeStep = 1.f / 60.0f;
         m_VelocityIterations = 8;
         m_PositionIterations = 3;
+
+        m_ContactListener = new Box2DContactListener();
+        m_pWorld->SetContactListener(m_ContactListener);
     }
 
     PhysicsWorld2D::~PhysicsWorld2D()
     {
+        delete m_ContactListener;
         delete m_pWorld;
     }
 

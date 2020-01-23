@@ -13,6 +13,8 @@ public:
 
 	void ActivateScene() override;
 
+    void Update(float delta) override;
+
 private:
 	class GameObject* m_pCube;
 };

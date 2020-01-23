@@ -6,10 +6,8 @@ class fw::ShaderProgram;
 class Material
 {
 public:
-	Material();
+	Material(fw::ShaderProgram* shader, fw::Texture* texture);
 	~Material();
-
-	void Init(fw::ShaderProgram* shader, fw::Texture* texture);
 
 	fw::ShaderProgram* GetShader();
 	fw::Texture* GetTexture();

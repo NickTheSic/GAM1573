@@ -41,6 +41,8 @@ public:
 
 	void CreatePhysicsBody(bool isDynamic);
 
+    void ApplyForce(vec3 dir, float force, vec3 origin);
+
 	void MakeBox(vec3 size);
     void MakeCircle() {}
 

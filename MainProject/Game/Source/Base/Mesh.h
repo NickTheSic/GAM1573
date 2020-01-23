@@ -17,6 +17,8 @@ protected:
 
     GLenum m_PrimitiveType;
 
+    float angle = 0;
+
 public:
     Mesh();
     ~Mesh();

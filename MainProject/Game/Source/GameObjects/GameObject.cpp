@@ -47,6 +47,11 @@ void GameObject::CreatePhysicsBody(bool isDynamic)
 	
 }
 
+void GameObject::ApplyForce(vec3 dir, float force, vec3 origin)
+{
+    m_pPhysicsBody->AddForce(dir * force, origin, true);
+}
+
 void GameObject::MakeBox(vec3 size)
 {
 	m_pPhysicsBody->SetBox(size);

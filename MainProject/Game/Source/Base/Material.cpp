@@ -1,21 +1,15 @@
 #include "GamePCH.h"
 #include "Material.h"
 
-Material::Material()
+Material::Material(fw::ShaderProgram* shader, fw::Texture* texture)
 {
-	m_pShader = nullptr;
-	m_Texture = nullptr;
+    m_pShader = shader;
+    m_Texture = texture;
 }
 
 Material::~Material()
 {
 
-}
-
-void Material::Init(fw::ShaderProgram* shader, fw::Texture* texture)
-{
-	m_pShader = shader;
-	m_Texture = texture;
 }
 
 fw::ShaderProgram* Material::GetShader()

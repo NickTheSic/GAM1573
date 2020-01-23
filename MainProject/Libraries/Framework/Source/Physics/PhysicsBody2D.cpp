@@ -43,4 +43,11 @@ namespace fw
 		//fixtureDef.restitution = 0.0f;
 		m_pBody->CreateFixture(&fixtureDef);
     }
+
+    void PhysicsBody2D::AddForce(Vector3 dir, Vector3 origin, bool wake)
+    {
+        b2Vec2 force = b2Vec2(dir.x, dir.y);
+        b2Vec2 point = b2Vec2(origin.x, origin.y);
+        m_pBody->ApplyForce(force, point, true);
+    }
 }

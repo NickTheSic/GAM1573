@@ -19,8 +19,12 @@ namespace fw
     protected:
         b2World* m_pWorld;
 
+        class Box2DContactListener* m_ContactListener;
+
         float m_TimeStep;
         int m_VelocityIterations;
         int m_PositionIterations;
     };
+
 }
+

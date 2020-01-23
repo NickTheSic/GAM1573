@@ -3,6 +3,7 @@
 #include "Base/ResourceManager.h"
 #include "..//Game.h"
 #include "GameObjects/GameObject.h"
+#include "GameObjects/Camera.h"
 
 BaseScene::BaseScene()
 {
@@ -45,6 +46,29 @@ void BaseScene::Update(float delta)
 		if (go->GetActive())
 			go->Update(delta);
 	}
+}
+
+void BaseScene::LoadFromFile(const char* filename)
+{
+    /*
+        char* contents = LoadCompleteFile( filename, nullptr);
+
+        cJSON* jRoot = cJSON_Parse(contents);
+
+        cJSON* jGameObjectArray = cJSON_GetObjectItem(jRoot, "GameObjects");
+
+        int numObjects = cJSON_GetArraySize(jGameObjectArray);
+        for int i < numObjects
+        {
+            cJSON* jGameObject = get item in array;
+        }
+
+
+        cJSON_Delete(jRoot);
+
+        delete[] contents;
+
+    */
 }
 
 void BaseScene::ActivateScene()

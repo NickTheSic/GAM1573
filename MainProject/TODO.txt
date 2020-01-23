@@ -1,8 +1,9 @@
 TODO:
 
-//CreateBody pass in true or false for is dynamic,  it knows it's own position and pointer
-
-Change everything to take in Vec3s as needed
-
 Make a cube rotate in 3D
 
+Clean up box2d, make new class and include there so game doesn't know. Maybe
+
+Add cJSON again.
+
+Load scenes from jSon

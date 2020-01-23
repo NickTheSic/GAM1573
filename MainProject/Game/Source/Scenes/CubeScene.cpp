@@ -38,3 +38,9 @@ void CubeScene::ActivateScene()
 	BaseScene::ActivateScene();
 	glEnable(GL_DEPTH_TEST);
 }
+
+void CubeScene::Update(float delta)
+{
+    BaseScene::Update(delta);
+
+}

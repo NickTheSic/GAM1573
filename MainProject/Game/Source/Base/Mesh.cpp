@@ -51,6 +51,8 @@ void Mesh::Draw(Camera* pCamera, vec3 pos, Material* pMaterial)
     assert( m_PrimitiveType != -1 );
     assert( m_NumVerts != 0 );
 
+    angle += 9;
+
     // Setup attributes.
     glBindBuffer( GL_ARRAY_BUFFER, m_VBO );
     glBindBuffer( GL_ELEMENT_ARRAY_BUFFER, m_IBO );
@@ -88,6 +90,7 @@ void Mesh::Draw(Camera* pCamera, vec3 pos, Material* pMaterial)
     {
         mat4 mat;
         mat.CreateSRT(1,0,vec3(pos.x,pos.y,0));
+        //mat.Rotate(1, angle, angle, 1);
         glUniformMatrix4fv(uWorldMatrix, 1, false, &mat.m11);
     }
 
@@ -95,7 +98,7 @@ void Mesh::Draw(Camera* pCamera, vec3 pos, Material* pMaterial)
 	if (uViewMatrix != -1)
 	{
 		mat4 mat;
-		mat.CreateLookAtViewLeftHanded(pCamera->GetPosition(), vec3(0, 1, 0), vec3(0, 0, 0));
+		mat.CreateLookAtView(pCamera->GetPosition(), vec3(0, 1, 0), vec3(0, 0, 0));
 		glUniformMatrix4fv(uViewMatrix, 1, false, &mat.m11);
 	}
 
@@ -156,31 +159,50 @@ void Mesh::CreateCube(vec3 size)
 
 	float uvinc = 1.f / 6.f; //UV Increment
 
-	VertexFormat vertexAttributes[] =
+    const int vf = 20;
+	VertexFormat vertexAttributes[vf] =
 	{
 		//Bottom Face?
-		VertexFormat(vec3(-size.x / 2, -size.y / 2, -size.z / 2), red, vec2(0.f,0.f)),
-		VertexFormat(vec3(-size.x / 2, -size.y / 2, size.z / 2), red, vec2(uvinc, 0.f)),
-		VertexFormat(vec3(size.x / 2, -size.y / 2, size.z / 2), red, vec2(uvinc,1.f)),
-		VertexFormat(vec3(size.x / 2, -size.y / 2, -size.z / 2), red, vec2(0.f,0.f)),
+		VertexFormat(vec3(-size.x / 2, -size.y / 2, -size.z / 2), red, vec2(0.f,0.f)),      //0
+		VertexFormat(vec3(-size.x / 2, -size.y / 2, size.z / 2), red, vec2(uvinc, 1.f)),        //1
+		VertexFormat(vec3(size.x / 2, -size.y / 2, size.z / 2), red, vec2(uvinc,1.f)),      //2
+		VertexFormat(vec3(size.x / 2, -size.y / 2, -size.z / 2), red, vec2(0.f,0.f)),       //3
 
 		//Front?
-		VertexFormat(vec3(-size.x / 2, -size.y / 2, size.z / 2), red, vec2(uvinc,0.f)),
-		VertexFormat(vec3(-size.x / 2, size.y / 2, size.z / 2), red, vec2(uvinc, 1.f)),
-		VertexFormat(vec3(size.x / 2, size.y / 2, size.z / 2), red, vec2(uvinc *2,1.f)),
-		VertexFormat(vec3(size.x / 2, -size.y / 2, size.z / 2), red, vec2(uvinc*2,0.f)),
+		VertexFormat(vec3(-size.x / 2, -size.y / 2, size.z / 2), red, vec2(uvinc,0.f)),     //4
+		VertexFormat(vec3(-size.x / 2, size.y / 2, size.z / 2), red, vec2(uvinc, 1.f)),     //5
+		VertexFormat(vec3(size.x / 2, size.y / 2, size.z / 2), red, vec2(uvinc *2,1.f)),        //6
+		VertexFormat(vec3(size.x / 2, -size.y / 2, size.z / 2), red, vec2(uvinc*2,0.f)),        //7
 
-		//
+        //Right?
+        VertexFormat(vec3(size.x / 2, -size.y / 2, size.z / 2), red, vec2(uvinc*2,0.f)),        //8
+        VertexFormat(vec3(size.x / 2, size.y / 2, size.z / 2), red, vec2(uvinc*2, 1.f)),        //9
+        VertexFormat(vec3(size.x / 2, size.y / 2, -size.z / 2), red, vec2(uvinc * 3,1.f)),      //10
+        VertexFormat(vec3(size.x / 2, -size.y / 2, -size.z / 2), red, vec2(uvinc * 3,0.f)),     //11
+
+		//Top?
+        VertexFormat(vec3(-size.x / 2,  size.y / 2, -size.z / 2), red, vec2(uvinc*3,0.f)),      //12
+        VertexFormat(vec3(-size.x / 2, size.y / 2, size.z / 2), red, vec2(uvinc*3, 1.f)),       //13
+        VertexFormat(vec3(size.x / 2,  size.y / 2, size.z / 2), red, vec2(uvinc*4,1.f)),        //14
+        VertexFormat(vec3(size.x / 2,  size.y / 2, -size.z / 2), red, vec2(uvinc*4,0.f)),       //15
+
+        //Left?
+        VertexFormat(vec3(-size.x / 2, -size.y / 2, size.z / 2), red, vec2(uvinc * 4,0.f)),     //16
+        VertexFormat(vec3(-size.x / 2, size.y / 2, size.z / 2), red, vec2(uvinc * 4, 1.f)),     //17
+        VertexFormat(vec3(-size.x / 2, size.y / 2, -size.z / 2), red, vec2(uvinc * 5,1.f)),     //18
+        VertexFormat(vec3(-size.x / 2, -size.y / 2, -size.z / 2), red, vec2(uvinc * 5,0.f)),        //19
 	};
-	const int n = 12;
+
+	const int n = 30;
 	unsigned int indices[n] =
 	{
-		0,1,2,
-		0,2,3,
-		4,5,6,
-		4,7,6,
+		0,1,2,  0,2,3,
+		4,5,6,  4,7,6,
+        8,9,10, 8,11,10,
+        12,13,14,   12,15,14,
+        16,17,18,   16,19,18,
 	};
 
-	Init(vertexAttributes, 4, indices, n, GL_TRIANGLES, GL_STATIC_DRAW);
+	Init(vertexAttributes, vf, indices, n, GL_TRIANGLES, GL_STATIC_DRAW);
 }
 

@@ -4,7 +4,7 @@
 class Ball;
 class Camera;
 class GameObject;
-class ImGuiManager;
+class fw::ImGuiManager;
 class Mesh;
 class Player;
 class PlayerController;
@@ -14,7 +14,7 @@ class PhysicsScene;
 class Game : public fw::GameCore
 {
 protected:
-    ImGuiManager* m_pImGuiManager;
+    fw::ImGuiManager* m_pImGuiManager;
 
 	class BaseScene* ActiveScene;
     PhysicsScene* m_pPhysicsScene;

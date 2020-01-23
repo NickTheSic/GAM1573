@@ -19,6 +19,8 @@ public:
 
 	virtual void OnEvent(fw::Event* pEvent) = 0;
 
+    void LoadFromFile(const char* filename);
+
     virtual void ActivateScene();
     virtual void DeactivateScene();
 

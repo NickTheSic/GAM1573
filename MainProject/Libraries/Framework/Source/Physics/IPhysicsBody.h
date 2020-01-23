@@ -9,5 +9,6 @@ namespace fw
         virtual Vector3 GetPosition() = 0;
         virtual void SetPosition(Vector3 pos) = 0;
         virtual void SetBox(Vector3 size) = 0;
+        virtual void AddForce(Vector3 dir, Vector3 origin, bool) = 0;
     };
 }

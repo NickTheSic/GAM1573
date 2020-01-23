@@ -18,6 +18,8 @@ namespace fw
 
         void SetBox(Vector3 size) override;
 
+        void AddForce(Vector3 dir, Vector3 origin, bool wake = true) override;
+
     protected:
         b2Body* m_pBody;
         float m_Angle;

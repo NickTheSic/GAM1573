@@ -27,7 +27,7 @@ void Player::Update(float deltaTime)
 {
     GameObject::Update( deltaTime );
 
-    float speed = 10;
+    float speed = 30;
     vec2 dir( 0, 0 );
 
     if( m_pController->m_Up )
@@ -39,7 +39,8 @@ void Player::Update(float deltaTime)
     if( m_pController->m_Right )
         dir.x = 1;
 
-    m_Position += dir * speed * deltaTime;
+    //m_Position += dir * speed * deltaTime;
+    ApplyForce(dir, speed, GetPosition());
     m_pPhysicsBody->SetPosition(m_Position);
 
     if (m_pPhysicsBody != nullptr)
