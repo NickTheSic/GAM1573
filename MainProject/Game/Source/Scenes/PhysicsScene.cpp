@@ -22,7 +22,9 @@ void PhysicsScene::Init(Game* pGame, ResourceManager* pResourceManager, bool isA
 
 	//Bacakground Objects first
 	Mesh* groundMesh = m_pGame->CreateNewBoxMesh("GroundBox", vec2(5, 2), vec2(0, 1.5));
-	Ground = AddGameObject(new GameObject(this, groundMesh, pResourceManager->GetMaterial("Ground"), vec3(0, -4, 0)));
+	//Mesh* groundMesh = m_pGame->CreateNewCubeMesh("GroundBox", vec3(5, 2, -1));
+	//Ground = AddGameObject(new GameObject(this, groundMesh, pResourceManager->GetMaterial("Ground"), vec3(0, -4, 0)));
+	Ground = AddGameObject(new GameObject(this, groundMesh, pResourceManager->GetMaterial("CubeMaterial"), vec3(0, -4, 0)));
 	Ground->CreatePhysicsBody(false);
 	Ground->MakeBox(vec2(5, 1));
 
@@ -34,6 +36,12 @@ void PhysicsScene::Init(Game* pGame, ResourceManager* pResourceManager, bool isA
     BaseScene::Init(pGame, pResourceManager, isActive);
 
 	ActivateScene();
+}
+
+void PhysicsScene::ActivateScene()
+{
+	BaseScene::ActivateScene();
+	glDisable(GL_DEPTH_TEST);
 }
 
 void PhysicsScene::OnEvent(fw::Event* pEvent)

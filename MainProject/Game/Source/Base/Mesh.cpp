@@ -62,21 +62,21 @@ void Mesh::Draw(Camera* pCamera, vec3 pos, Material* pMaterial)
     GLint locPosition = glGetAttribLocation(Program, "a_Position" );
     if( locPosition != -1 )
     {
-        glVertexAttribPointer( locPosition, 3, GL_FLOAT, GL_FALSE, 20, (void*)0 );
+        glVertexAttribPointer( locPosition, 3, GL_FLOAT, GL_FALSE, 24, (void*)0 );
         glEnableVertexAttribArray( locPosition );
     }
 
     GLint locColor = glGetAttribLocation( Program, "a_Color" );
     if( locColor != -1 )
     {
-        glVertexAttribPointer( locColor, 4, GL_UNSIGNED_BYTE, GL_TRUE, 20, (void*)8 );
+        glVertexAttribPointer( locColor, 4, GL_UNSIGNED_BYTE, GL_TRUE, 24, (void*)12 );
         glEnableVertexAttribArray( locColor );
     }
 
     GLint locUV = glGetAttribLocation( Program, "a_UV" );
     if( locUV != -1 )
     {
-        glVertexAttribPointer( locUV, 2, GL_FLOAT, GL_FALSE, 20, (void*)12 );
+        glVertexAttribPointer( locUV, 2, GL_FLOAT, GL_FALSE, 24, (void*)16 );
         glEnableVertexAttribArray( locUV );
     }
 
@@ -95,7 +95,7 @@ void Mesh::Draw(Camera* pCamera, vec3 pos, Material* pMaterial)
 	if (uViewMatrix != -1)
 	{
 		mat4 mat;
-		mat.CreateLookAtViewLeftHanded(pCamera->GetPosition(), vec3(0, 1, 0), vec3(0, 0, 1));
+		mat.CreateLookAtViewLeftHanded(pCamera->GetPosition(), vec3(0, 1, 0), vec3(0, 0, 0));
 		glUniformMatrix4fv(uViewMatrix, 1, false, &mat.m11);
 	}
 
@@ -144,4 +144,43 @@ void Mesh::CreateBox(vec2 size, vec2 offset)
     unsigned int indices[6] = { 0,2,1, 0,3,2 };
 
     Init( vertexAttributes, 4, indices, 6, GL_TRIANGLES, GL_STATIC_DRAW );
-};
+}
+
+void Mesh::CreateCube(vec3 size)
+{
+	ColorByte red(255, 0, 0, 255);
+	//ColorByte green(0, 255, 0, 255);
+	//ColorByte blue(0, 0, 255, 255);
+	//ColorByte purple(180, 0, 180, 255);
+	//ColorByte yellow(0, 150, 150, 255);
+
+	float uvinc = 1.f / 6.f; //UV Increment
+
+	VertexFormat vertexAttributes[] =
+	{
+		//Bottom Face?
+		VertexFormat(vec3(-size.x / 2, -size.y / 2, -size.z / 2), red, vec2(0.f,0.f)),
+		VertexFormat(vec3(-size.x / 2, -size.y / 2, size.z / 2), red, vec2(uvinc, 0.f)),
+		VertexFormat(vec3(size.x / 2, -size.y / 2, size.z / 2), red, vec2(uvinc,1.f)),
+		VertexFormat(vec3(size.x / 2, -size.y / 2, -size.z / 2), red, vec2(0.f,0.f)),
+
+		//Front?
+		VertexFormat(vec3(-size.x / 2, -size.y / 2, size.z / 2), red, vec2(uvinc,0.f)),
+		VertexFormat(vec3(-size.x / 2, size.y / 2, size.z / 2), red, vec2(uvinc, 1.f)),
+		VertexFormat(vec3(size.x / 2, size.y / 2, size.z / 2), red, vec2(uvinc *2,1.f)),
+		VertexFormat(vec3(size.x / 2, -size.y / 2, size.z / 2), red, vec2(uvinc*2,0.f)),
+
+		//
+	};
+	const int n = 12;
+	unsigned int indices[n] =
+	{
+		0,1,2,
+		0,2,3,
+		4,5,6,
+		4,7,6,
+	};
+
+	Init(vertexAttributes, 4, indices, n, GL_TRIANGLES, GL_STATIC_DRAW);
+}
+

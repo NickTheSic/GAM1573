@@ -9,6 +9,8 @@
 #include "GameObjects/Player.h"
 #include "GameObjects/PlayerController.h"
 #include "Scenes/PhysicsScene.h"
+#include "Scenes/CubeScene.h"
+#include "Scenes/BaseScene.h"
 
 
 using namespace fw;
@@ -20,12 +22,17 @@ Game::Game(Framework* pFramework)
 
     m_pPhysicsScene = new PhysicsScene();
 
+	m_pCubeScene = new CubeScene();
+
+	ActiveScene = nullptr;
+
     m_ResourceManager = new ResourceManager();
 }
 
 Game::~Game()
 {
     delete m_pPhysicsScene;
+	delete m_pCubeScene;
 
     delete m_ResourceManager;
     delete m_pPhysicsWorld;
@@ -52,17 +59,28 @@ void Game::Init()
     // Load our textures.
     m_ResourceManager->AddTexture("MegaMan", new Texture( "Data/Textures/Megaman.png" ));
 	m_ResourceManager->AddTexture("Ground", new Texture("Data/Textures/Ground.png"));
+	m_ResourceManager->AddTexture("CubeColours", new Texture("Data/Textures/CubeTexture.png"));
+
+	fw::ShaderProgram* textShader = m_ResourceManager->GetShader("TextureShader");
 
 	//Load Materials
 	Material* MegamanMat = new Material();
-	MegamanMat->Init(m_ResourceManager->GetShader("TextureShader"), m_ResourceManager->GetTexture("MegaMan"));
+	MegamanMat->Init(textShader, m_ResourceManager->GetTexture("MegaMan"));
 	m_ResourceManager->AddMaterial("MegaMan", MegamanMat);
 
 	Material* GroundMat = new Material();
-	GroundMat->Init(m_ResourceManager->GetShader("TextureShader"), m_ResourceManager->GetTexture("Ground"));
+	GroundMat->Init(textShader, m_ResourceManager->GetTexture("Ground"));
 	m_ResourceManager->AddMaterial("Ground", GroundMat);
 
-	m_pPhysicsScene->Init(this, m_ResourceManager);
+	Material* ColourMat = new Material();
+	ColourMat->Init(textShader, m_ResourceManager->GetTexture("CubeColours"));
+	m_ResourceManager->AddMaterial("CubeMaterial", ColourMat);
+
+	m_pPhysicsScene->Init(this, m_ResourceManager, false);
+	m_pCubeScene->Init(this, m_ResourceManager, false);
+
+	ActiveScene = m_pPhysicsScene;
+	ActiveScene->ActivateScene();
 
 	//glEnable(GL_DEPTH_TEST);
 
@@ -70,6 +88,23 @@ void Game::Init()
 
 void Game::OnEvent(Event* pEvent)
 {
+	if (pEvent->GetType() == "InputEvent")
+	{
+		InputEvent* iEvent = (InputEvent*)pEvent;
+		
+		if (iEvent->GetKeyCode() == 'P')
+		{
+			ActiveScene->DeactivateScene();
+			ActiveScene = m_pPhysicsScene;
+			ActiveScene->ActivateScene();
+		}
+		if (iEvent->GetKeyCode() == 'O')
+		{
+			ActiveScene->DeactivateScene();
+			ActiveScene = m_pCubeScene;
+			ActiveScene->ActivateScene();
+		}
+	}
     //m_pController->OnEvent( pEvent );
 	m_pPhysicsScene->OnEvent(pEvent);
 }
@@ -85,7 +120,13 @@ void Game::Update(float deltaTime)
         wglSwapInterval( 1 );
 
     //Update the scenes
-	m_pPhysicsScene->Update(deltaTime);
+	// if (m_pPhysicsScene->GetIsActive())
+	//	m_pPhysicsScene->Update(deltaTime);
+	//
+	//if (m_pCubeScene->GetIsActive())
+	//	m_pCubeScene->Update(deltaTime);
+	if (ActiveScene != nullptr)
+		ActiveScene->Update(deltaTime);
 
     m_pPhysicsWorld->Update(deltaTime);
 
@@ -103,7 +144,8 @@ void Game::Draw()
 
     // Draw our game objects.
     //m_pPlayer->Draw( m_pCamera );
-	m_pPhysicsScene->Draw();
+	if (ActiveScene != nullptr)
+		ActiveScene->Draw();
 
     m_pImGuiManager->EndFrame();
 }
@@ -116,4 +158,14 @@ Mesh* Game::CreateNewBoxMesh(const char* name, const vec2& size, const vec2& off
 	m_ResourceManager->AddMesh(name, m_pMeshBox);
 
 	return m_pMeshBox;
+}
+
+Mesh* Game::CreateNewCubeMesh(const char* name, const vec3& size)
+{
+	Mesh* cubeMesh = new Mesh();
+	cubeMesh->CreateCube(size);
+
+	m_ResourceManager->AddMesh(name, cubeMesh);
+
+	return cubeMesh;
 }

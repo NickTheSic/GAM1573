@@ -16,14 +16,9 @@ class Game : public fw::GameCore
 protected:
     ImGuiManager* m_pImGuiManager;
 
-   // Player* m_pPlayer;
-   // Camera* m_pCamera;
-   //
-   // GameObject* Ground;
-
+	class BaseScene* ActiveScene;
     PhysicsScene* m_pPhysicsScene;
-
-    //PlayerController* m_pController;
+	class CubeScene* m_pCubeScene;
 
     ResourceManager* m_ResourceManager;
 
@@ -38,8 +33,8 @@ public:
     virtual void Update(float deltaTime) override;
     virtual void Draw() override;
 
-
 	Mesh* CreateNewBoxMesh(const char* name, const vec2& size, const vec2& offset = vec2(0, 0));
+	Mesh* CreateNewCubeMesh(const char* name, const vec3& size);
 
     IPhysicsWorld* GetPhysicsWorld() { return m_pPhysicsWorld; }
 

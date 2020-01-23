@@ -26,6 +26,8 @@ public:
     void Draw(Camera* pCamera, vec3 pos, Material* pMaterial);
 
     void CreateBox(vec2 size, vec2 offset);
+
+	void CreateCube(vec3 size);
 };
 
 #endif //__Mesh_H__

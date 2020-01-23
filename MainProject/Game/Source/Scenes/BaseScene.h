@@ -19,14 +19,16 @@ public:
 
 	virtual void OnEvent(fw::Event* pEvent) = 0;
 
-    void ActivateScene();
-    void DeactivateScene();
+    virtual void ActivateScene();
+    virtual void DeactivateScene();
 
     void ClearObjects();
 
 	Game* GetGame();
 
     GameObject* AddGameObject(GameObject* NewGameObject);
+
+	bool GetIsActive() { return bIsActive; }
 
 protected:
     Game* m_pGame;

@@ -8,6 +8,7 @@ BaseScene::BaseScene()
 {
     bIsActive = false;
     m_pGame = nullptr;
+	ActiveCamera = nullptr;
 }
 
 BaseScene::~BaseScene()
