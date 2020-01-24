@@ -1,6 +1,7 @@
 TODO:
 
 Make a cube rotate in 3D
+  The bottom face of the mesh is wrong, need to change the y and x
 
 Clean up box2d, make new class and include there so game doesn't know. Maybe
 
