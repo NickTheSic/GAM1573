@@ -62,6 +62,7 @@ project "Framework"
         "Libraries/Framework/Source",
 		"Libraries/Framework/Libraries/Box2D/include",
 		"Libraries/Framework/Libraries/Box2D/src",
+	"Libraries/Framework/Libraries/cJSON",
     }
 
     files {
@@ -73,6 +74,8 @@ project "Framework"
         "Libraries/Framework/Libraries/LodePNG/lodepng.h",
 	"Libraries/Framework/Libraries/Box2D/**.h",
 	"Libraries/Framework/Libraries/Box2D/**.cpp",
+	"Libraries/Framework/Libraries/cJSON/cJSON.h",
+	"Libraries/Framework/Libraries/cJSON/cJSON.c",
     }
 
    filter "configurations:Debug"
