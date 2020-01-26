@@ -5,6 +5,7 @@ Make a cube rotate in 3D
 
 Clean up box2d, make new class and include there so game doesn't know. Maybe
 
-Add cJSON again.
-
 Load scenes from jSon
+
+Get ImGui working with the mouse
+Change scenes cfrom imgui

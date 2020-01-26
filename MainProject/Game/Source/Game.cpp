@@ -27,6 +27,8 @@ Game::Game(Framework* pFramework)
 	ActiveScene = nullptr;
 
     m_ResourceManager = new ResourceManager();
+
+	m_nSceneNumber = 0;
 }
 
 Game::~Game()
@@ -103,7 +105,8 @@ void Game::OnEvent(Event* pEvent)
 		}
 	}
     //m_pController->OnEvent( pEvent );
-	m_pPhysicsScene->OnEvent(pEvent);
+	//m_pPhysicsScene->OnEvent(pEvent);
+	ActiveScene->OnEvent(pEvent);
 }
 
 void Game::Update(float deltaTime)
@@ -146,6 +149,7 @@ void Game::Draw()
 
     m_pImGuiManager->EndFrame();
 }
+
 
 Mesh* Game::CreateNewBoxMesh(const char* name, const vec2& size, const vec2& offset)
 {

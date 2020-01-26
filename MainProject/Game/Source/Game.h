@@ -20,6 +20,8 @@ protected:
     PhysicsScene* m_pPhysicsScene;
 	class CubeScene* m_pCubeScene;
 
+	int m_nSceneNumber;
+
     ResourceManager* m_ResourceManager;
 
     IPhysicsWorld* m_pPhysicsWorld;
