@@ -13,6 +13,8 @@ public:
 
     void Init(Game* pGame, ResourceManager* pResourceManager, bool isActive = true) override;
 
+    void Update(float delta) override;
+
 	void ActivateScene() override;
 
 	void OnEvent(fw::Event* pEvent);

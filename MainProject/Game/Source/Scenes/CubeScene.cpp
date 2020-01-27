@@ -7,6 +7,8 @@
 #include "GameObjects/GameObject.h"
 #include "GameObjects/Camera.h"
 
+using namespace fw;
+
 CubeScene::CubeScene()
 {
 
@@ -30,7 +32,17 @@ void CubeScene::Init(Game* game, ResourceManager* pResourceManager, bool active)
 
 void CubeScene::OnEvent(fw::Event* pEvent)
 {
-
+    if (pEvent->GetType() == "InputEvent")
+    {
+       InputEvent* pIE = (InputEvent*)pEvent;
+       int x = pIE->GetPosition().x;
+       int y = pIE->GetPosition().y;
+       //x -= prevX;
+       //y -= prevY;
+       m_pCube->GetMesh()->m_EditableWorldMat.Rotate(1, x /200, y/200 , 1);
+       //prevX = x;
+       //prevY = y;
+    }
 }
 
 void CubeScene::ActivateScene()
@@ -43,4 +55,5 @@ void CubeScene::Update(float delta)
 {
     BaseScene::Update(delta);
 
+   //m_pCube->GetMesh()->m_EditableWorldMat.Rotate
 }

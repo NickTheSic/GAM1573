@@ -18,7 +18,9 @@ GameObject::GameObject(BaseScene* pScene, Mesh* pMesh, Material* pMaterial, vec3
 , m_Angle( 0 )
 , m_pPhysicsBody (nullptr)
 {
-	
+    bIsActive = false;
+    //m_pMesh->m_EditableWorldMat.CreateSRT(vec3(1, 1, 1), vec3(1, 1, 1), position);
+    if (m_pMesh != nullptr) m_pMesh->m_EditableWorldMat.CreateSRT(1, 0, position);
 }
 
 GameObject::~GameObject()
@@ -33,6 +35,7 @@ void GameObject::Update(float deltaTime)
         vec3 bodyPos = m_pPhysicsBody->GetPosition();
         SetPosition(bodyPos);
     }
+
 }
 
 void GameObject::Draw(Camera* pCamera)

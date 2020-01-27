@@ -5,6 +5,7 @@
 #include "GameObjects/PlayerController.h"
 #include "GameObjects/Camera.h"
 #include "GameObjects/Player.h"
+#include "Base/Mesh.h"
 
 
 PhysicsScene::~PhysicsScene()
@@ -36,6 +37,16 @@ void PhysicsScene::Init(Game* pGame, ResourceManager* pResourceManager, bool isA
     BaseScene::Init(pGame, pResourceManager, isActive);
 
 	ActivateScene();
+}
+
+void PhysicsScene::Update(float delta)
+{
+    BaseScene::Update(delta);
+
+    if (m_pPlayer != nullptr)
+    {
+        m_pPlayer->GetMesh()->m_EditableWorldMat.CreateTranslation(m_pPlayer->GetPosition());
+    }
 }
 
 void PhysicsScene::ActivateScene()

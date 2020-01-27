@@ -17,5 +17,8 @@ public:
 
 private:
 	class GameObject* m_pCube;
+
+    int prevX;
+    int prevY;
 };
 

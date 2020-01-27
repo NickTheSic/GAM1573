@@ -27,6 +27,8 @@ void Mesh::Init(VertexFormat* pVerts, int numVerts, unsigned int* pIndices, int 
     m_NumIndices = numIndices;
     m_PrimitiveType = primitiveType;
 
+    m_EditableWorldMat.CreateSRT(1, 0, vec3(0,0,0));
+
     // Generate and fill buffer with our vertex attributes.
     glGenBuffers( 1, &m_VBO );
     glBindBuffer( GL_ARRAY_BUFFER, m_VBO );
@@ -51,8 +53,8 @@ void Mesh::Draw(Camera* pCamera, vec3 pos, Material* pMaterial)
     assert( m_PrimitiveType != -1 );
     assert( m_NumVerts != 0 );
 
-    angle += 9;
-
+    angle += 0.5f;
+    
     // Setup attributes.
     glBindBuffer( GL_ARRAY_BUFFER, m_VBO );
     glBindBuffer( GL_ELEMENT_ARRAY_BUFFER, m_IBO );
@@ -88,10 +90,10 @@ void Mesh::Draw(Camera* pCamera, vec3 pos, Material* pMaterial)
     GLint uWorldMatrix = glGetUniformLocation(Program, "u_WorldMatrix" );
     if(uWorldMatrix != -1 )
     {
-        mat4 mat;
-        mat.CreateSRT(1,0,vec3(pos.x,pos.y,0));
-        //mat.Rotate(1, angle, angle, 1);
-        glUniformMatrix4fv(uWorldMatrix, 1, false, &mat.m11);
+       //mat4 mat;
+       //mat.CreateSRT(1,0,vec3(pos.x,pos.y,0));
+       //mat.Rotate(angle, 1, 1 * angle, 1);
+        glUniformMatrix4fv(uWorldMatrix, 1, false, &m_EditableWorldMat.m11);
     }
 
 	GLint uViewMatrix = glGetUniformLocation(Program, "u_ViewMatrix");

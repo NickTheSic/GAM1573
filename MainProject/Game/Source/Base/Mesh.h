@@ -30,6 +30,8 @@ public:
     void CreateBox(vec2 size, vec2 offset);
 
 	void CreateCube(vec3 size);
+
+    mat4 m_EditableWorldMat;
 };
 
 #endif //__Mesh_H__
