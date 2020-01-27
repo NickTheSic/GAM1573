@@ -1,6 +1,6 @@
 #version 120
 
-attribute vec2 a_Position;
+attribute vec3 a_Position;
 attribute vec2 a_UV;
 
 uniform mat4 u_WorldMatrix;
@@ -13,9 +13,9 @@ void main()
 {
 //Matrix * Vector
 
-	vec2 pos = a_Position;
+	vec3 pos = a_Position;
 	
-    vec4 objectSpacePosition = vec4(a_Position,0,1);
+    vec4 objectSpacePosition = vec4(a_Position,1);
 	vec4 worldPosition = u_WorldMatrix * objectSpacePosition;
     vec4 viewPos = u_ViewMatrix* worldPosition;
 	vec4 clipPos = u_ProjectionMatrix * viewPos;
