@@ -161,7 +161,7 @@ void Mesh::CreateCube(vec3 size)
 
 	float uvinc = 1.f / 6.f; //UV Increment
 
-    const int vf = 20;
+    const int vf = 24;
 	VertexFormat vertexAttributes[vf] =
 	{
 		//Bottom Face?
@@ -193,9 +193,15 @@ void Mesh::CreateCube(vec3 size)
         VertexFormat(vec3(-size.x / 2, size.y / 2, size.z / 2), red, vec2(uvinc * 4, 1.f)),     //17
         VertexFormat(vec3(-size.x / 2, size.y / 2, -size.z / 2), red, vec2(uvinc * 5,1.f)),     //18
         VertexFormat(vec3(-size.x / 2, -size.y / 2, -size.z / 2), red, vec2(uvinc * 5,0.f)),        //19
+
+        //Back?
+        VertexFormat(vec3(-size.x / 2, size.y / 2, -size.z / 2), red, vec2(uvinc * 6,0.f)),     //20
+        VertexFormat(vec3(size.x / 2, size.y / 2, -size.z / 2), red, vec2(uvinc * 6, 1.f)),     //21
+        VertexFormat(vec3(size.x / 2, -size.y / 2, -size.z / 2), red, vec2(uvinc * 5,1.f)),     //22
+        VertexFormat(vec3(-size.x / 2, -size.y / 2, -size.z / 2), red, vec2(uvinc * 5,0.f)),        //23
 	};
 
-	const int n = 30;
+	const int n = 36;
 	unsigned int indices[n] =
 	{
 		0,1,2,  0,2,3,
@@ -203,6 +209,7 @@ void Mesh::CreateCube(vec3 size)
         8,9,10, 8,11,10,
         12,13,14,   12,15,14,
         16,17,18,   16,19,18,
+        20,21,22,   20,23,22,
 	};
 
 	Init(vertexAttributes, vf, indices, n, GL_TRIANGLES, GL_STATIC_DRAW);

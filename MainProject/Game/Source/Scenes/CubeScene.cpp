@@ -11,7 +11,7 @@ using namespace fw;
 
 CubeScene::CubeScene()
 {
-
+    Rot = xAngle = yAngle = zAngle = 0;
 }
 
 CubeScene::~CubeScene()
@@ -34,12 +34,12 @@ void CubeScene::OnEvent(fw::Event* pEvent)
 {
     if (pEvent->GetType() == "InputEvent")
     {
-       InputEvent* pIE = (InputEvent*)pEvent;
-       int x = pIE->GetPosition().x;
-       int y = pIE->GetPosition().y;
-       //x -= prevX;
-       //y -= prevY;
-       m_pCube->GetMesh()->m_EditableWorldMat.Rotate(1, x /200, y/200 , 1);
+      // InputEvent* pIE = (InputEvent*)pEvent;
+      // int x = pIE->GetPosition().x;
+      // int y = pIE->GetPosition().y;
+      // //x -= prevX;
+      // //y -= prevY;
+      // m_pCube->GetMesh()->m_EditableWorldMat.Rotate(1, x /200, y/200 , 1);
        //prevX = x;
        //prevY = y;
     }
@@ -55,5 +55,10 @@ void CubeScene::Update(float delta)
 {
     BaseScene::Update(delta);
 
-   //m_pCube->GetMesh()->m_EditableWorldMat.Rotate
+    Rot = 1;
+    xAngle = yAngle / zAngle;
+    yAngle += 100 * delta;
+    zAngle = delta * yAngle;
+
+    m_pCube->GetMesh()->m_EditableWorldMat.Rotate(Rot, xAngle, yAngle, zAngle);
 }

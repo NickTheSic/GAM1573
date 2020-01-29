@@ -18,7 +18,6 @@ public:
 private:
 	class GameObject* m_pCube;
 
-    int prevX;
-    int prevY;
+	float xAngle, yAngle, zAngle, Rot;
 };
 
