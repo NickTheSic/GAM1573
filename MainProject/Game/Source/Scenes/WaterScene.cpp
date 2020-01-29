@@ -20,11 +20,14 @@ void WaterScene::Init(Game* game, ResourceManager* pResourceManager, bool active
 {
 	m_pGame = game;
 
-	Mesh* plane = m_pGame->CreateNewPlaneMesh("Plane", vec2(10, 10), ivec2(5, 5), vec2(-2.5, -2.5));
+	float size = 40;
+	float hsize = size / 2;
+
+	Mesh* plane = m_pGame->CreateNewPlaneMesh("Plane", vec2(10, 10), ivec2(size, size), vec2(-hsize, -hsize));
 
 	m_pPlane = AddGameObject(new GameObject(this, plane, pResourceManager->GetMaterial("CubeMaterial"), vec3(0, 0, 0)));
 
-	ActiveCamera = new Camera(this, vec3(0, 0, -10), vec2(1.f / 5, 1.f / 5));
+	ActiveCamera = new Camera(this, vec3(0, 0, -size), vec2(1.f / 5, 1.f / 5));
 }
 
 void WaterScene::Update(float delta)

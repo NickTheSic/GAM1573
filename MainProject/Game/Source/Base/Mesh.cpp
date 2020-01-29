@@ -261,24 +261,24 @@ void Mesh::CreatePlane(vec2 size, ivec2 vertcount, vec2 offset)
 	*/
 
 	std::vector<unsigned int> indices;
-
-	for (int yi = 0; yi < yStep; yi += xStep)
-	{
-		for (int xi = 0; xi < xStep; xi++)
-		{
-			indices.push_back(xi * yi);
-			indices.push_back(xi * yi + xStep + 1);
-			indices.push_back(xi * yi + 1);
-
-			indices.push_back(xi * yi);
-			indices.push_back(xi * yi + xStep);
-			indices.push_back(xi * yi + xStep + 1);
-		}
-	}
+//
+//for (int yi = 0; yi < yStep; yi += xStep)
+//{
+//	for (int xi = 0; xi < xStep; xi++)
+//	{
+//		indices.push_back(xi * yi);
+//		indices.push_back(xi * yi + 1);
+//		indices.push_back(xi * yi + xStep + 1);
+//
+//		indices.push_back(xi * yi + xStep + 1);
+//		indices.push_back(xi * yi);
+//		indices.push_back(xi * yi + xStep);
+//	}
+//}
 	
 	glPointSize(10);
-	//Init(formats.data(), points, GL_POINTS);
-	//Init(VertexFormat* pVerts, int numVerts, unsigned int* pIndices, int numIndices, GLenum primitiveType, GLenum usage)
-	Init(formats.data(), points, &indices[0], (int)indices.size(), GL_TRIANGLES, GL_STATIC_DRAW);
+	Init(formats.data(), points, GL_POINTS);
+	
+	//Init(formats.data(), points, &indices[0], (int)indices.size(), GL_TRIANGLES, GL_STATIC_DRAW);
 }
 
