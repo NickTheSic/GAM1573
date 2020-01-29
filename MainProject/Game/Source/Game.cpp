@@ -11,6 +11,7 @@
 #include "Scenes/PhysicsScene.h"
 #include "Scenes/CubeScene.h"
 #include "Scenes/BaseScene.h"
+#include "Scenes/WaterScene.h"
 
 
 using namespace fw;
@@ -24,6 +25,8 @@ Game::Game(Framework* pFramework)
 
 	m_pCubeScene = new CubeScene();
 
+	m_WaterScene = new WaterScene();
+
 	ActiveScene = nullptr;
 
     m_ResourceManager = new ResourceManager();
@@ -35,6 +38,7 @@ Game::~Game()
 {
     delete m_pPhysicsScene;
 	delete m_pCubeScene;
+	delete m_WaterScene;
 
     delete m_ResourceManager;
     delete m_pPhysicsWorld;
@@ -77,6 +81,7 @@ void Game::Init()
 
 	m_pPhysicsScene->Init(this, m_ResourceManager, false);
 	m_pCubeScene->Init(this, m_ResourceManager, false);
+	m_WaterScene->Init(this, m_ResourceManager, false);
 
 	ActiveScene = m_pPhysicsScene;
 	ActiveScene->ActivateScene();
@@ -101,6 +106,12 @@ void Game::OnEvent(Event* pEvent)
 		{
 			ActiveScene->DeactivateScene();
 			ActiveScene = m_pCubeScene;
+			ActiveScene->ActivateScene();
+		}
+		if (iEvent->GetKeyCode() == 'L')
+		{
+			ActiveScene->DeactivateScene();
+			ActiveScene = m_WaterScene;
 			ActiveScene->ActivateScene();
 		}
 	}
@@ -169,4 +180,14 @@ Mesh* Game::CreateNewCubeMesh(const char* name, const vec3& size)
 	m_ResourceManager->AddMesh(name, cubeMesh);
 
 	return cubeMesh;
+}
+
+Mesh* Game::CreateNewPlaneMesh(const char* name, const vec2& size, const ivec2& vertcount, const vec2& offset)
+{
+	Mesh* planeMesh = new Mesh();
+	planeMesh->CreatePlane(size, vertcount, offset);
+
+	m_ResourceManager->AddMesh(name, planeMesh);
+
+	return planeMesh;
 }

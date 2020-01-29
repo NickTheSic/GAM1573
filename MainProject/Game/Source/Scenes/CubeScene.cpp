@@ -23,11 +23,11 @@ void CubeScene::Init(Game* game, ResourceManager* pResourceManager, bool active)
 {
 	m_pGame = game;
 
-	Mesh* cube = m_pGame->CreateNewCubeMesh("CubeMesh", vec3(1, 1, 1));
+	Mesh* cube = m_pGame->CreateNewCubeMesh("CubeMesh", vec3(0.8, 2, 1.3));
 
 	m_pCube = AddGameObject(new GameObject(this, cube, pResourceManager->GetMaterial("CubeMaterial"), vec3(0, 0, 0)));
 
-	ActiveCamera = new Camera(this, vec3(5, 0, 5), vec2(1.f / 5, 1.f / 5));
+	ActiveCamera = new Camera(this, vec3(5,0,0), vec2(1.f / 5, 1.f / 5));
 }
 
 void CubeScene::OnEvent(fw::Event* pEvent)
@@ -49,6 +49,8 @@ void CubeScene::ActivateScene()
 {
 	BaseScene::ActivateScene();
 	glEnable(GL_DEPTH_TEST);
+	glEnable(GL_CULL_FACE);
+	glCullFace(GL_BACK);
 }
 
 void CubeScene::Update(float delta)

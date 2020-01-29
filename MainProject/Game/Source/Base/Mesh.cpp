@@ -53,7 +53,6 @@ void Mesh::Draw(Camera* pCamera, vec3 pos, Material* pMaterial)
     assert( m_PrimitiveType != -1 );
     assert( m_NumVerts != 0 );
 
-    angle += 0.5f;
     
     // Setup attributes.
     glBindBuffer( GL_ARRAY_BUFFER, m_VBO );
@@ -204,14 +203,73 @@ void Mesh::CreateCube(vec3 size)
 	const int n = 36;
 	unsigned int indices[n] =
 	{
-		0,1,2,  0,2,3,
-		4,5,6,  4,7,6,
-        8,9,10, 8,11,10,
-        12,13,14,   12,15,14,
-        16,17,18,   16,19,18,
-        20,21,22,   20,23,22,
+		0,1,2,  2,3,0,
+		4,5,6,  6,7,4,
+		8,9,10,	 8, 10, 11,
+        14,13,12,   15,14,12,
+        18,17,16,   19,18,16,
+        22,21,20,   23,22,20,
 	};
 
 	Init(vertexAttributes, vf, indices, n, GL_TRIANGLES, GL_STATIC_DRAW);
+}
+
+void Mesh::CreatePlane(vec2 size, ivec2 vertcount, vec2 offset)
+{
+	/*
+		ALways be compiling
+		Always be rendering
+
+		Step 1.
+			Draw using points - GL_Points
+			size.x / (vertcount.x - 1); //How big is the step between each point
+
+			Step 2 
+				Nested for loops
+				
+		Step 3
+			Create Tri angles
+	*/
+
+	float xStep = size.x / (vertcount.x - 1);
+	float yStep = size.y / (vertcount.y - 1);
+
+	const unsigned int points = vertcount.x * vertcount.y;
+
+	std::vector<VertexFormat> formats;
+
+	std::vector<int> indices;
+
+	ColorByte red(255, 0, 0, 255); //A Default color
+
+	for (int y = 0; y < vertcount.y; y++)
+	{
+		for (int x = 0; x < vertcount.x; x++)
+		{
+			VertexFormat vf(vec3(x + offset.x, y + offset.y, 0 ), red, vec2((x * xStep) / size.x, (y * yStep) / size.y));
+			formats.push_back(vf);
+		}
+	}
+
+	/*
+	Indices;
+
+	focuse on one point and box
+	Lower left corner first
+		//n,		n+x+1,		n+1,
+		//n,		n+x,		n+x+1,
+	
+	*/
+
+	//for (int i = 0; i < points - vertcount.x; i++)
+	//{
+	//	indices.push_back(i);
+	//	indices.push_back(i + 1);
+	//	indices.push_back(i + vertcount.x);
+	//}
+	
+	glPointSize(10);
+	Init(formats.data(), points, GL_POINTS);
+	//Init(formats.data(), points, indices.data(), points - vertcount.x, GL_TRIANGLES, GL_STATIC_DRAW);
 }
 

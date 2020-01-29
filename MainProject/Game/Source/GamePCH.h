@@ -5,6 +5,8 @@
 
 typedef fw::Vector2 vec2;
 typedef fw::Vector3 vec3;
+typedef fw::Vector2Int ivec2;
+typedef fw::Vector3Int ivec3;
 typedef fw::MyMatrix mat4;
 typedef fw::ColorByte ColorByte;
 typedef fw::IPhysicsBody IPhysicsBody;

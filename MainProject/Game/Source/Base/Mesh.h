@@ -17,8 +17,6 @@ protected:
 
     GLenum m_PrimitiveType;
 
-    float angle = 0;
-
 public:
     Mesh();
     ~Mesh();
@@ -30,6 +28,8 @@ public:
     void CreateBox(vec2 size, vec2 offset);
 
 	void CreateCube(vec3 size);
+
+	void CreatePlane(vec2 size, ivec2 vertcount, vec2 offset = vec2(0,0));
 
     mat4 m_EditableWorldMat;
 };

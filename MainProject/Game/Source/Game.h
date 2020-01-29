@@ -19,6 +19,7 @@ protected:
 	class BaseScene* ActiveScene;
     PhysicsScene* m_pPhysicsScene;
 	class CubeScene* m_pCubeScene;
+	class WaterScene* m_WaterScene;
 
 	int m_nSceneNumber;
 
@@ -37,6 +38,9 @@ public:
 
 	Mesh* CreateNewBoxMesh(const char* name, const vec2& size, const vec2& offset = vec2(0, 0));
 	Mesh* CreateNewCubeMesh(const char* name, const vec3& size);
+	Mesh* CreateNewPlaneMesh(const char* name, const vec2& size, const ivec2& vertcount, const vec2& offset = vec2(0,0));
+
+	//Template T
 
     IPhysicsWorld* GetPhysicsWorld() { return m_pPhysicsWorld; }
 
