@@ -234,11 +234,10 @@ void Mesh::CreatePlane(vec2 size, ivec2 vertcount, vec2 offset)
 	float xStep = size.x / (vertcount.x - 1);
 	float yStep = size.y / (vertcount.y - 1);
 
-	const unsigned int points = vertcount.x * vertcount.y;
+	int points = vertcount.x * vertcount.y;
 
 	std::vector<VertexFormat> formats;
 
-	std::vector<int> indices;
 
 	ColorByte red(255, 0, 0, 255); //A Default color
 
@@ -261,15 +260,25 @@ void Mesh::CreatePlane(vec2 size, ivec2 vertcount, vec2 offset)
 	
 	*/
 
-	//for (int i = 0; i < points - vertcount.x; i++)
-	//{
-	//	indices.push_back(i);
-	//	indices.push_back(i + 1);
-	//	indices.push_back(i + vertcount.x);
-	//}
+	std::vector<unsigned int> indices;
+
+	for (int yi = 0; yi < yStep; yi += xStep)
+	{
+		for (int xi = 0; xi < xStep; xi++)
+		{
+			indices.push_back(xi * yi);
+			indices.push_back(xi * yi + xStep + 1);
+			indices.push_back(xi * yi + 1);
+
+			indices.push_back(xi * yi);
+			indices.push_back(xi * yi + xStep);
+			indices.push_back(xi * yi + xStep + 1);
+		}
+	}
 	
 	glPointSize(10);
-	Init(formats.data(), points, GL_POINTS);
-	//Init(formats.data(), points, indices.data(), points - vertcount.x, GL_TRIANGLES, GL_STATIC_DRAW);
+	//Init(formats.data(), points, GL_POINTS);
+	//Init(VertexFormat* pVerts, int numVerts, unsigned int* pIndices, int numIndices, GLenum primitiveType, GLenum usage)
+	Init(formats.data(), points, &indices[0], (int)indices.size(), GL_TRIANGLES, GL_STATIC_DRAW);
 }
 
