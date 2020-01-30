@@ -67,7 +67,8 @@ namespace fw
         uint32 flags = b2Draw::e_shapeBit;
         flags |= b2Draw::e_jointBit;
         flags |= b2Draw::e_aabbBit;
-        
+        flags |= b2Draw::e_pairBit;
+
         m_pDebugDraw->SetFlags(flags);
 
         m_pWorld->DrawDebugData();

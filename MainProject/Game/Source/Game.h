@@ -20,6 +20,7 @@ protected:
     PhysicsScene* m_pPhysicsScene;
 	class CubeScene* m_pCubeScene;
 	class WaterScene* m_WaterScene;
+    std::vector<BaseScene*> m_Scenes;
 
 	int m_nSceneNumber;
 

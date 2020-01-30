@@ -36,9 +36,14 @@ Game::Game(Framework* pFramework)
 
 Game::~Game()
 {
-    delete m_pPhysicsScene;
-	delete m_pCubeScene;
-	delete m_WaterScene;
+    //delete m_pPhysicsScene;
+	//delete m_pCubeScene;
+	//delete m_WaterScene;
+    for (auto bs : m_Scenes)
+    {
+        delete bs;
+    }
+    m_Scenes.clear();
 
     delete m_ResourceManager;
     delete m_pPhysicsWorld;
@@ -84,7 +89,14 @@ void Game::Init()
 	m_pCubeScene->Init(this, m_ResourceManager, false);
 	m_WaterScene->Init(this, m_ResourceManager, false);
 
-	ActiveScene = m_pPhysicsScene;
+
+    m_Scenes.push_back(m_pPhysicsScene);
+    m_Scenes.push_back(m_pCubeScene);
+    m_Scenes.push_back(m_WaterScene);
+
+    m_nSceneNumber = 0;
+
+	ActiveScene = m_Scenes[m_nSceneNumber];
 	ActiveScene->ActivateScene();
 
 	//glEnable(GL_DEPTH_TEST);
@@ -100,19 +112,17 @@ void Game::OnEvent(Event* pEvent)
 		if (iEvent->GetKeyCode() == 'P')
 		{
 			ActiveScene->DeactivateScene();
-			ActiveScene = m_pPhysicsScene;
+            m_nSceneNumber++;
+            if (m_nSceneNumber >= m_Scenes.size()) m_nSceneNumber = 0;
+            ActiveScene = m_Scenes[m_nSceneNumber];
 			ActiveScene->ActivateScene();
 		}
 		if (iEvent->GetKeyCode() == 'O')
 		{
 			ActiveScene->DeactivateScene();
-			ActiveScene = m_pCubeScene;
-			ActiveScene->ActivateScene();
-		}
-		if (iEvent->GetKeyCode() == 'L')
-		{
-			ActiveScene->DeactivateScene();
-			ActiveScene = m_WaterScene;
+            m_nSceneNumber--;
+            if (m_nSceneNumber < 0) m_nSceneNumber = m_Scenes.size() - 1;
+            ActiveScene = m_Scenes[m_nSceneNumber];
 			ActiveScene->ActivateScene();
 		}
 	}
@@ -156,11 +166,13 @@ void Game::Draw()
 
     // Draw our game objects.
     //m_pPlayer->Draw( m_pCamera );
-	if (ActiveScene != nullptr)
-		ActiveScene->Draw();
+    if (ActiveScene != nullptr)
+    {
+        Camera* cam = ActiveScene->GetCamera();
+        m_pPhysicsWorld->DrawDebugData(&cam->GetViewMatrix(), &cam->GetProjectionMatrix());
 
-    Camera* cam = ActiveScene->GetCamera();
-    m_pPhysicsWorld->DrawDebugData(&cam->GetViewMatrix(), &cam->GetProjectionMatrix());
+        ActiveScene->Draw();
+    }
 
     m_pImGuiManager->EndFrame();
 }
