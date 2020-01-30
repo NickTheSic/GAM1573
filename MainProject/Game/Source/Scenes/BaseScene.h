@@ -32,6 +32,8 @@ public:
 
 	bool GetIsActive() { return bIsActive; }
 
+    Camera* GetCamera() { return ActiveCamera; }
+
 protected:
     Game* m_pGame;
     std::vector<GameObject*> m_pGameObjects;

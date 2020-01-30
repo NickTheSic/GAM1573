@@ -9,7 +9,7 @@ namespace fw
         virtual ~IPhysicsWorld() {};
         virtual void Update(float delta) = 0;
         virtual IPhysicsBody* CreateBody(Vector3 pos, float angle, bool isDynamic, void* pUserData) = 0;
-        virtual void DrawDebugData(ShaderProgram* shader, MyMatrix* view, MyMatrix* proj) = 0;
+        virtual void DrawDebugData(MyMatrix* view, MyMatrix* proj) = 0;
         
     };
 }

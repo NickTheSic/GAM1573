@@ -159,6 +159,9 @@ void Game::Draw()
 	if (ActiveScene != nullptr)
 		ActiveScene->Draw();
 
+    Camera* cam = ActiveScene->GetCamera();
+    m_pPhysicsWorld->DrawDebugData(&cam->GetViewMatrix(), &cam->GetProjectionMatrix());
+
     m_pImGuiManager->EndFrame();
 }
 

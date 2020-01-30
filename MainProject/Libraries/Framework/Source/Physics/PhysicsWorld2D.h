@@ -18,7 +18,7 @@ namespace fw
 
         void SetDoesDebug(bool debug) { bDebug = debug; }
 
-        virtual void DrawDebugData(ShaderProgram* shader, MyMatrix* view, MyMatrix* proj);
+        virtual void DrawDebugData( MyMatrix* view, MyMatrix* proj);
 
     protected:
 

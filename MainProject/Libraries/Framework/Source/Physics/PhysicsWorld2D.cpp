@@ -60,10 +60,16 @@ namespace fw
         return pPhysicsBody;
     }
 
-    void PhysicsWorld2D::DrawDebugData(ShaderProgram* shader, MyMatrix* view, MyMatrix* proj)
+    void PhysicsWorld2D::DrawDebugData(MyMatrix* view, MyMatrix* proj)
     {
         m_pDebugDraw->SetViewProjMatrices(view, proj);
+
+        uint32 flags = b2Draw::e_shapeBit;
+        flags |= b2Draw::e_jointBit;
+        flags |= b2Draw::e_aabbBit;
         
+        m_pDebugDraw->SetFlags(flags);
+
         m_pWorld->DrawDebugData();
     }
 }
