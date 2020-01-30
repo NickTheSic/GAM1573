@@ -34,6 +34,13 @@ void CubeScene::OnEvent(fw::Event* pEvent)
 {
     if (pEvent->GetType() == "InputEvent")
     {
+       // InputEvent* iEvent = (InputEvent*)pEvent;
+       // if (iEvent->GetKeyCode() == 'W')
+       // {
+       //     vec3 pos = ActiveCamera->GetPosition();
+       //     pos.z += 0.01;
+       //     ActiveCamera->SetPosition(pos);
+       // }
       // InputEvent* pIE = (InputEvent*)pEvent;
       // int x = pIE->GetPosition().x;
       // int y = pIE->GetPosition().y;
