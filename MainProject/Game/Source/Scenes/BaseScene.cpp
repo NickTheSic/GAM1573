@@ -50,27 +50,42 @@ void BaseScene::Update(float delta)
 
 void BaseScene::LoadFromFile(const char* filename)
 {
+	/*
+	char* contents = LoadCompleteFile( filename, nullptr);
+
+	cJSON* jRoot = cJSON_Parse(contents);
+
+	cJSON* jGameObjectArray = cJSON_GetObjectItem(jRoot, "GameObjects");
+
+	int numObjects = cJSON_GetArraySize(jGameObjectArray);
+	for int i < numObjects
+	{
+		cJSON* jGameObject = get item in array;
+	}
+
+
+	cJSON_Delete(jRoot);
+
+	delete[] contents;
+
+*/
 
     char* contents = fw::LoadCompleteFile(filename, nullptr);
-    /*
-        char* contents = LoadCompleteFile( filename, nullptr);
 
-        cJSON* jRoot = cJSON_Parse(contents);
+	cJSON* jRoot = cJSON_Parse(contents);
 
-        cJSON* jGameObjectArray = cJSON_GetObjectItem(jRoot, "GameObjects");
+	cJSON* jGameObjectArray = cJSON_GetObjectItem(jRoot, "GameObjects");
 
-        int numObjects = cJSON_GetArraySize(jGameObjectArray);
-        for int i < numObjects
-        {
-            cJSON* jGameObject = get item in array;
-        }
+	int numObjects = cJSON_GetArraySize(jGameObjectArray);
+	for (int i = 0; i < numObjects; i++)
+	{
+
+	}
 
 
-        cJSON_Delete(jRoot);
+	cJSON_Delete(jGameObjectArray);
+	cJSON_Delete(jRoot);
 
-        delete[] contents;
-
-    */
     delete[] contents;
 }
 
