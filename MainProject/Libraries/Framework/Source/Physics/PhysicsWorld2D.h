@@ -16,14 +16,24 @@ namespace fw
         virtual void Update(float delta) override;
         IPhysicsBody* CreateBody(Vector3 pos, float angle, bool isDynamic, void* pUserData) override;
 
+        void SetDoesDebug(bool debug) { bDebug = debug; }
+
+        virtual void DrawDebug(MyMatrix* view, MyMatrix proj);
+
     protected:
+
         b2World* m_pWorld;
 
         class Box2DContactListener* m_ContactListener;
+        class Box2DDebugDraw* m_pDebugDraw;
+
+        ShaderProgram* m_pShader;
 
         float m_TimeStep;
         int m_VelocityIterations;
         int m_PositionIterations;
+
+        bool bDebug;
     };
 
 }

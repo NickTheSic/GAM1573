@@ -1,6 +1,7 @@
 #include "FrameworkPCH.h"
 #include "PhysicsWorld2D.h"
 #include "box2d/box2d.h"
+#include "Box2DDebugDraw.h"
 
 namespace fw
 {
@@ -30,10 +31,16 @@ namespace fw
 
         m_ContactListener = new Box2DContactListener();
         m_pWorld->SetContactListener(m_ContactListener);
+
+        m_pShader = new ShaderProgram("Box2DDebug.vert", "Box2DDebug.frag");
+
+        //m_pDebugDraw = new Box2DDebugDraw(m_pShader, nullptr, nullptr);
     }
 
     PhysicsWorld2D::~PhysicsWorld2D()
     {
+        delete m_pDebugDraw;
+        delete m_pShader;
         delete m_ContactListener;
         delete m_pWorld;
     }
@@ -54,5 +61,10 @@ namespace fw
         PhysicsBody2D* pPhysicsBody = new PhysicsBody2D(pBody);
 
         return pPhysicsBody;
+    }
+
+    void PhysicsWorld2D::DrawDebug(MyMatrix* view, MyMatrix proj)
+    {
+        m_pDebugDraw->Draw(m_pShader)
     }
 }
