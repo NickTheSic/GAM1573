@@ -109,7 +109,7 @@ void Game::OnEvent(Event* pEvent)
 	{
 		InputEvent* iEvent = (InputEvent*)pEvent;
 		
-		if (iEvent->GetKeyCode() == 'P')
+		if (iEvent->GetKeyCode() == 'P' && iEvent->GetState() == InputState::Pressed)
 		{
 			ActiveScene->DeactivateScene();
             m_nSceneNumber++;
@@ -117,7 +117,7 @@ void Game::OnEvent(Event* pEvent)
             ActiveScene = m_Scenes[m_nSceneNumber];
 			ActiveScene->ActivateScene();
 		}
-		if (iEvent->GetKeyCode() == 'O')
+		if (iEvent->GetKeyCode() == 'O' && iEvent->GetState() == InputState::Pressed)
 		{
 			ActiveScene->DeactivateScene();
             m_nSceneNumber--;
