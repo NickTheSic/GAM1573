@@ -27,7 +27,7 @@ project "Game"
         "Game/Source/**.h",
         "Data/Shaders/**.vert",
         "Data/Shaders/**.frag",
-		"Data/JSON/**.json"
+	"Data/JSON/**.json",
         "premake5.lua",
         "GenerateBuildFiles.bat",
         ".gitignore",

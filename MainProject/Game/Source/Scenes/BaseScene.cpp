@@ -50,6 +50,8 @@ void BaseScene::Update(float delta)
 
 void BaseScene::LoadFromFile(const char* filename)
 {
+
+    char* contents = fw::LoadCompleteFile(filename, nullptr);
     /*
         char* contents = LoadCompleteFile( filename, nullptr);
 
@@ -69,6 +71,7 @@ void BaseScene::LoadFromFile(const char* filename)
         delete[] contents;
 
     */
+    delete[] contents;
 }
 
 void BaseScene::ActivateScene()
