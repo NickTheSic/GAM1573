@@ -79,7 +79,18 @@ void BaseScene::LoadFromFile(const char* filename)
 	int numObjects = cJSON_GetArraySize(jGameObjectArray);
 	for (int i = 0; i < numObjects; i++)
 	{
+		/*
+			Get flags first, check if a camera, player or game object
+			Get the name
+			Get position
+			Get rotation
+			Get Scale
 
+			Create the object with those variables
+			dpenedning on the object, get the other things we might need
+			Called components,
+			Will have to rename somethings
+		*/
 	}
 
 

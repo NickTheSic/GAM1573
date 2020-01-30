@@ -263,24 +263,29 @@ void Mesh::CreatePlane(vec2 size, ivec2 vertcount, vec2 offset)
 	*/
 
 	std::vector<unsigned int> indices;
-//
-//for (int yi = 0; yi < yStep; yi += xStep)
-//{
-//	for (int xi = 0; xi < xStep; xi++)
-//	{
-//		indices.push_back(xi * yi);
-//		indices.push_back(xi * yi + 1);
-//		indices.push_back(xi * yi + xStep + 1);
-//
-//		indices.push_back(xi * yi + xStep + 1);
-//		indices.push_back(xi * yi);
-//		indices.push_back(xi * yi + xStep);
-//	}
-//}
+
+	float xSize = vertcount.x;
+
+	for (int yi = 0; yi <= vertcount.y; yi+= xSize + 1)
+	{
+		for (int xi = 0; xi < xSize; xi++)
+		{
+			indices.push_back(xi + yi);
+			indices.push_back(xi + yi + xSize + 1);
+			indices.push_back(xi + yi + 1);
+								 
+			indices.push_back(xi + yi);
+			indices.push_back(xi + yi + xSize);
+			indices.push_back(xi + yi + xSize + 1);
+		}
+	}
 	
+#define CheckPoints 0
+#if CheckPoints
 	glPointSize(10);
 	Init(formats.data(), points, GL_POINTS);
-	
-	//Init(formats.data(), points, &indices[0], (int)indices.size(), GL_TRIANGLES, GL_STATIC_DRAW);
+#else
+	Init(formats.data(), points, &indices[0], (int)indices.size(), GL_TRIANGLES, GL_STATIC_DRAW);
+#endif
 }
 

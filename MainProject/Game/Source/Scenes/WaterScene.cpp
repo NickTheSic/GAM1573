@@ -6,6 +6,8 @@
 #include "GameObjects/Camera.h"
 #include "Base/Mesh.h"
 
+using namespace fw;
+
 WaterScene::WaterScene()
 {
 	angle = 0;
@@ -20,8 +22,8 @@ void WaterScene::Init(Game* game, ResourceManager* pResourceManager, bool active
 {
 	m_pGame = game;
 
-	float size = 40;
-	float hsize = size / 2;
+	float size = 6;
+	float hsize = size / 2.f;
 
 	Mesh* plane = m_pGame->CreateNewPlaneMesh("Plane", vec2(10, 10), ivec2(size, size), vec2(-hsize, -hsize));
 
@@ -37,13 +39,32 @@ void WaterScene::Update(float delta)
 
 void WaterScene::OnEvent(fw::Event* pEvent)
 {
-
+	if (pEvent->GetType() == "InputEvent")
+	{
+	//InputEvent* iEvent = (InputEvent*)pEvent;
+	//if (iEvent->GetKeyCode() == 'W')
+	//{
+	//	mat4* MoveMat = &ActiveCamera->GetViewMatrix(); 
+	//	vec3 pos = ActiveCamera->GetPosition();
+	//	pos.z += 10;
+	//	MoveMat->CreateLookAtView(pos, Vector3(0, 1, 0), Vector3(0, 0, 0));
+	//}
+	//if (iEvent->GetKeyCode() == 'S')
+	//{
+	//	mat4* MoveMat = &ActiveCamera->GetViewMatrix();
+	//	vec3 pos = ActiveCamera->GetPosition();
+	//	pos.z -= 10;
+	//	MoveMat->CreateLookAtView(pos, Vector3(0, 1, 0), Vector3(0, 0, 0));
+	//}
+	}
 }
 
 void WaterScene::ActivateScene()
 {
 	BaseScene::ActivateScene();
-
+	glEnable(GL_DEPTH_TEST);
+	glEnable(GL_CULL_FACE);
+	glCullFace(GL_FRONT);
 }
 
 void WaterScene::DeactivateScene()

@@ -16,6 +16,8 @@ protected:
 
     vec3 m_Position;
 
+	std::string Name;
+
     float m_Radius;
 	float m_Angle;
 
