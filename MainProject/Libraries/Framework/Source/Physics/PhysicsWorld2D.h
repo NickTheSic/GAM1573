@@ -10,7 +10,7 @@ namespace fw
     class PhysicsWorld2D : public IPhysicsWorld
     {
     public:
-        PhysicsWorld2D();
+        PhysicsWorld2D(ShaderProgram* shader);
         virtual ~PhysicsWorld2D();
 
         virtual void Update(float delta) override;
@@ -18,7 +18,7 @@ namespace fw
 
         void SetDoesDebug(bool debug) { bDebug = debug; }
 
-        virtual void DrawDebug(MyMatrix* view, MyMatrix proj);
+        virtual void DrawDebugData(ShaderProgram* shader, MyMatrix* view, MyMatrix* proj);
 
     protected:
 

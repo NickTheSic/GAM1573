@@ -21,7 +21,7 @@ namespace fw
 
 
 
-    PhysicsWorld2D::PhysicsWorld2D()
+    PhysicsWorld2D::PhysicsWorld2D(ShaderProgram* shader)
     {
         m_pWorld = new b2World(b2Vec2(0, -10));
 
@@ -32,15 +32,12 @@ namespace fw
         m_ContactListener = new Box2DContactListener();
         m_pWorld->SetContactListener(m_ContactListener);
 
-        m_pShader = new ShaderProgram("Box2DDebug.vert", "Box2DDebug.frag");
-
-        //m_pDebugDraw = new Box2DDebugDraw(m_pShader, nullptr, nullptr);
+        m_pDebugDraw = new Box2DDebugDraw(shader, nullptr, nullptr);
     }
 
     PhysicsWorld2D::~PhysicsWorld2D()
     {
         delete m_pDebugDraw;
-        delete m_pShader;
         delete m_ContactListener;
         delete m_pWorld;
     }
@@ -63,8 +60,10 @@ namespace fw
         return pPhysicsBody;
     }
 
-    void PhysicsWorld2D::DrawDebug(MyMatrix* view, MyMatrix proj)
+    void PhysicsWorld2D::DrawDebugData(ShaderProgram* shader, MyMatrix* view, MyMatrix* proj)
     {
-        m_pDebugDraw->Draw(m_pShader)
+        m_pDebugDraw->SetViewProjMatrices(view, proj);
+        
+        m_pWorld->DrawDebugData();
     }
 }

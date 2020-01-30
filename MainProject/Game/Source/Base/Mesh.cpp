@@ -98,17 +98,18 @@ void Mesh::Draw(Camera* pCamera, vec3 pos, Material* pMaterial)
 	GLint uViewMatrix = glGetUniformLocation(Program, "u_ViewMatrix");
 	if (uViewMatrix != -1)
 	{
-		//mat4 mat;
+		mat4 mat;
 		//mat.CreateLookAtView(pCamera->GetPosition(), vec3(0, 1, 0), vec3(0, 0, 0));
-        GLfloat m = pCamera->GetViewMatrix().m11;
-		glUniformMatrix4fv(uViewMatrix, 1, false, &m);
+        mat = pCamera->GetViewMatrix();
+		glUniformMatrix4fv(uViewMatrix, 1, false, &mat.m11);
 	}
 
     GLint uProjectionMatrix = glGetUniformLocation(Program, "u_ProjectionMatrix" );
     if(uProjectionMatrix != -1 )
     {
 		mat4 proj;
-		proj.CreatePerspectiveVFoV(50.0, 1.0f, 0.01f, 100.f);
+		//proj.CreatePerspectiveVFoV(50.0, 1.0f, 0.01f, 100.f);
+        proj = pCamera->GetProjectionMatrix();
 		glUniformMatrix4fv(uProjectionMatrix, 1, false, &proj.m11);
     }
 

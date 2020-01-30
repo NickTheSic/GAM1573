@@ -51,13 +51,14 @@ void Game::Init()
     m_pImGuiManager = new ImGuiManager();
     m_pImGuiManager->Init();
 
-    m_pPhysicsWorld = new PhysicsWorld2D();
-
     // Turn on v-sync.
     wglSwapInterval( 1 );
 
     // Create our shaders.
     m_ResourceManager->AddShader("TextureShader", new ShaderProgram("Data/Shaders/texture.vert", "Data/Shaders/texture.frag"));
+    m_ResourceManager->AddShader("DebugDraw", new ShaderProgram("Data/Shaders/Box2DDebug.vert", "Data/Shaders/Box2DDebug.frag"));
+
+    m_pPhysicsWorld = new PhysicsWorld2D(m_ResourceManager->GetShader("DebugDraw") );
 
     // Create our meshes.
 	CreateNewBoxMesh("Box", vec2(1, 1));
