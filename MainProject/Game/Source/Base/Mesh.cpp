@@ -266,9 +266,9 @@ void Mesh::CreatePlane(vec2 size, ivec2 vertcount, vec2 offset)
 
 	float xSize = vertcount.x;
 
-	for (int yi = 0; yi <= vertcount.y; yi+= xSize + 1)
+	for (int yi = 0; yi <= vertcount.y; yi+= xSize )
 	{
-		for (int xi = 0; xi < xSize; xi++)
+		for (int xi = 0; xi < xSize-1; xi++)
 		{
 			indices.push_back(xi + yi);
 			indices.push_back(xi + yi + xSize + 1);
