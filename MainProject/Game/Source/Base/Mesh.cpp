@@ -216,7 +216,7 @@ void Mesh::CreateCube(vec3 size)
 	Init(vertexAttributes, vf, indices, n, GL_TRIANGLES, GL_STATIC_DRAW);
 }
 
-void Mesh::CreatePlane(vec2 size, ivec2 vertcount, vec2 offset)
+void Mesh::CreatePlane(vec2 size, ivec2 vertcount, vec2 offset, bool isDot)
 {
 	/*
 		ALways be compiling
@@ -280,7 +280,7 @@ void Mesh::CreatePlane(vec2 size, ivec2 vertcount, vec2 offset)
 		}
 	}
 	
-#define CheckPoints 0
+#define CheckPoints isDot
 #if CheckPoints
 	glPointSize(7);
 	Init(formats.data(), points, GL_POINTS);
