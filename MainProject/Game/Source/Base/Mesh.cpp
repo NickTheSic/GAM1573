@@ -266,7 +266,7 @@ void Mesh::CreatePlane(vec2 size, ivec2 vertcount, vec2 offset)
 
 	float xSize = vertcount.x;
 
-	for (int yi = 0; yi <= vertcount.y * vertcount.x; yi+= xSize )
+	for (int yi = 0; yi <= vertcount.y * vertcount.x; yi+= xSize ) //Get the total amount of vertices, increase by the width
 	{
 		for (int xi = 0; xi < xSize-1; xi++)
 		{
@@ -282,7 +282,7 @@ void Mesh::CreatePlane(vec2 size, ivec2 vertcount, vec2 offset)
 	
 #define CheckPoints 0
 #if CheckPoints
-	glPointSize(10);
+	glPointSize(7);
 	Init(formats.data(), points, GL_POINTS);
 #else
 	Init(formats.data(), points, &indices[0], (int)indices.size(), GL_TRIANGLES, GL_STATIC_DRAW);

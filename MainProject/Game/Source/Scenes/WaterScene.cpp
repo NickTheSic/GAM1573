@@ -22,10 +22,10 @@ void WaterScene::Init(Game* game, ResourceManager* pResourceManager, bool active
 {
 	m_pGame = game;
 
-	float size = 6;
+	float size = 32;
 	float hsize = size / 2.f;
 
-	Mesh* plane = m_pGame->CreateNewPlaneMesh("Plane", vec2(10, 10), ivec2(size, size), vec2(-hsize, -hsize));
+	Mesh* plane = m_pGame->CreateNewPlaneMesh("Plane", vec2(30, 30), ivec2(size, size), vec2(-hsize, -hsize));
 
 	m_pPlane = AddGameObject(new GameObject(this, plane, pResourceManager->GetMaterial("WaterMaterial"), vec3(0, 0, 0)));
 
@@ -62,9 +62,11 @@ void WaterScene::OnEvent(fw::Event* pEvent)
 void WaterScene::ActivateScene()
 {
 	BaseScene::ActivateScene();
+
+    //These are the settings that I want for the water scene
 	glEnable(GL_DEPTH_TEST);
 	glEnable(GL_CULL_FACE);
-	glCullFace(GL_FRONT);
+	glCullFace(GL_FRONT); //The mesh is backwards so I will have to change the mesh
 }
 
 void WaterScene::DeactivateScene()
