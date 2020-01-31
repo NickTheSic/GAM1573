@@ -27,7 +27,7 @@ void WaterScene::Init(Game* game, ResourceManager* pResourceManager, bool active
 
 	Mesh* plane = m_pGame->CreateNewPlaneMesh("Plane", vec2(10, 10), ivec2(size, size), vec2(-hsize, -hsize));
 
-	m_pPlane = AddGameObject(new GameObject(this, plane, pResourceManager->GetMaterial("CubeMaterial"), vec3(0, 0, 0)));
+	m_pPlane = AddGameObject(new GameObject(this, plane, pResourceManager->GetMaterial("WaterMaterial"), vec3(0, 0, 0)));
 
 	ActiveCamera = new Camera(this, vec3(0, 0, -size), vec2(1.f / 5, 1.f / 5));
 }

@@ -72,6 +72,7 @@ void Game::Init()
     m_ResourceManager->AddTexture("MegaMan", new Texture( "Data/Textures/Megaman.png" ));
 	m_ResourceManager->AddTexture("Ground", new Texture("Data/Textures/Ground.png"));
 	m_ResourceManager->AddTexture("CubeColours", new Texture("Data/Textures/CubeTexture.png"));
+    m_ResourceManager->AddTexture("WaterTexture", new Texture("Data/Textures/Water.png"));
 
 	fw::ShaderProgram* textShader = m_ResourceManager->GetShader("TextureShader");
 
@@ -84,6 +85,8 @@ void Game::Init()
 
 	Material* ColourMat = new Material(textShader, m_ResourceManager->GetTexture("CubeColours"));
 	m_ResourceManager->AddMaterial("CubeMaterial", ColourMat);
+
+    m_ResourceManager->AddMaterial("WaterMaterial", new Material(textShader, m_ResourceManager->GetTexture("WaterTexture")));
 
 	m_pPhysicsScene->Init(this, m_ResourceManager, false);
 	m_pCubeScene->Init(this, m_ResourceManager, false);
