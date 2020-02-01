@@ -67,6 +67,7 @@ void Game::Init()
 
     // Create our meshes.
 	CreateNewBoxMesh("Box", vec2(1, 1));
+	CreateNewBoxMesh("GroundBox", vec2(5, 2), vec2(0, 1.5));
 
     // Load our textures.
     m_ResourceManager->AddTexture("MegaMan", new Texture( "Data/Textures/Megaman.png" ));
@@ -96,6 +97,11 @@ void Game::Init()
     m_Scenes.push_back(m_pPhysicsScene);
     m_Scenes.push_back(m_pCubeScene);
     m_Scenes.push_back(m_WaterScene);
+
+	//BaseScene* loadedSceneOne = new PhysicsScene();
+	////loadedSceneOne->Init(this, m_ResourceManager, false);
+	//loadedSceneOne->LoadFromFile("Data/JSON/SimpleB2D.json", this, false);
+	//m_Scenes.push_back(loadedSceneOne);
 
     m_nSceneNumber = 0;
 
@@ -174,7 +180,7 @@ void Game::Draw()
         ActiveScene->Draw();
 
         Camera* cam = ActiveScene->GetCamera();
-        m_pPhysicsWorld->DrawDebugData(&cam->GetViewMatrix(), &cam->GetProjectionMatrix());
+		if (cam)  m_pPhysicsWorld->DrawDebugData(&cam->GetViewMatrix(), &cam->GetProjectionMatrix());
     }
 
     m_pImGuiManager->EndFrame();

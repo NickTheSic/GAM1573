@@ -19,7 +19,7 @@ public:
 
 	virtual void OnEvent(fw::Event* pEvent) = 0;
 
-    void LoadFromFile(const char* filename);
+    void LoadFromFile(const char* filename, Game* game, bool active = true);
 
     virtual void ActivateScene();
     virtual void DeactivateScene();

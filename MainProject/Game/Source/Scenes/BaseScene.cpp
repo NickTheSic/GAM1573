@@ -4,6 +4,7 @@
 #include "..//Game.h"
 #include "GameObjects/GameObject.h"
 #include "GameObjects/Camera.h"
+#include "GameObjects/Player.h"
 
 BaseScene::BaseScene()
 {
@@ -48,9 +49,13 @@ void BaseScene::Update(float delta)
 	}
 }
 
-void BaseScene::LoadFromFile(const char* filename)
+void BaseScene::LoadFromFile(const char* filename, Game* game, bool active)
 {
+	m_pGame = game;
+	bIsActive = active;
+
 	/*
+
 	char* contents = LoadCompleteFile( filename, nullptr);
 
 	cJSON* jRoot = cJSON_Parse(contents);
@@ -91,13 +96,67 @@ void BaseScene::LoadFromFile(const char* filename)
 			Called components,
 			Will have to rename somethings
 		*/
+
+
+		cJSON* jObject = cJSON_GetArrayItem(jGameObjectArray, i);
+
+		/*
+		"Name":	
+		"Pos":	
+		"Rot":	
+		"Scale":
+		"Flags":
+		*/
+
+		cJSON* jFlag = cJSON_GetObjectItem(jObject, "Flags");
+		cJSON* jPosition = cJSON_GetObjectItem(jObject, "Pos");
+
+		cJSON* jXPos = cJSON_GetArrayItem(jPosition, 0);
+		cJSON* jYPos = cJSON_GetArrayItem(jPosition, 1);
+		cJSON* jZPos = cJSON_GetArrayItem(jPosition, 2);
+
+		vec3 pos(jXPos->valueint, jYPos->valueint, jZPos->valueint);
+
+		if (jFlag->valuestring == "Camera-Main")
+		{
+			//Create Camera
+			ActiveCamera = new Camera(this, pos, vec2(5, 5));
+		}
+
+		else if (jFlag->string == "Player")
+		{
+			//Create Player
+			Mesh* mesh = GetGame()->GetResourceManager()->GetMesh("Box");
+			Material* mat = GetGame()->GetResourceManager()->GetMaterial("Megaman");
+			m_pGameObjects.push_back(new Player(this, mesh, mat, pos, 0, nullptr ));  
+		}
+
+		else if (jFlag->string == "")
+		{
+			//create empty GO, might just make it an else statement?
+		}
+
+		else
+		{
+
+		}
+
+		//cJSON_Delete(jXPos);
+		//cJSON_Delete(jYPos);
+		//cJSON_Delete(jZPos);
+		//cJSON_Delete(jFlag);
+		//cJSON_Delete(jObject);
+
 	}
 
 
-	cJSON_Delete(jGameObjectArray);
-	cJSON_Delete(jRoot);
+	//cJSON_Delete(jGameObjectArray);
+	//cJSON_Delete(jRoot);
+	//
+    //delete[] contents;
 
-    delete[] contents;
+
+	bIsActive ? ActivateScene() : DeactivateScene();
 }
 
 void BaseScene::ActivateScene()
