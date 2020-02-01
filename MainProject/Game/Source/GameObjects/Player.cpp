@@ -47,6 +47,6 @@ void Player::Update(float deltaTime)
 
     if (m_pPhysicsBody != nullptr)
     {
-        //ImGui::Text("%f", m_pPhysicsBody->GetPosition().y);
+        ImGui::Text("%f", m_pPhysicsBody->GetPosition().y);
     }
 }

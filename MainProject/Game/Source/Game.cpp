@@ -137,6 +137,7 @@ void Game::OnEvent(Event* pEvent)
 	}
     //m_pController->OnEvent( pEvent );
 	//m_pPhysicsScene->OnEvent(pEvent);
+	m_pImGuiManager->OnEvent(pEvent);
 	ActiveScene->OnEvent(pEvent);
 }
 
