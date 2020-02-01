@@ -43,7 +43,7 @@ void Player::Update(float deltaTime)
 	}
     //m_Position += dir * speed * deltaTime;
     ApplyForce(dir, speed, GetPosition());
-    m_pPhysicsBody->SetPosition(m_Position);
+    if (m_pPhysicsBody) m_pPhysicsBody->SetPosition(m_Position);
 
     if (m_pPhysicsBody != nullptr)
     {

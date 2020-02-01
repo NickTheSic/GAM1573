@@ -98,10 +98,10 @@ void Game::Init()
     m_Scenes.push_back(m_pCubeScene);
     m_Scenes.push_back(m_WaterScene);
 
-	//BaseScene* loadedSceneOne = new PhysicsScene();
+	BaseScene* loadedSceneOne = new CubeScene();
 	////loadedSceneOne->Init(this, m_ResourceManager, false);
-	//loadedSceneOne->LoadFromFile("Data/JSON/SimpleB2D.json", this, false);
-	//m_Scenes.push_back(loadedSceneOne);
+	loadedSceneOne->LoadFromFile("Data/JSON/SimpleB2D.json", this, false);
+	m_Scenes.push_back(loadedSceneOne);
 
     m_nSceneNumber = 0;
 

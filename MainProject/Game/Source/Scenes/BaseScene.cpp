@@ -108,30 +108,32 @@ void BaseScene::LoadFromFile(const char* filename, Game* game, bool active)
 		"Flags":
 		*/
 
-		cJSON* jFlag = cJSON_GetObjectItem(jObject, "Flags");
+		cJSON* jName = cJSON_GetObjectItem(jObject, "Name");
 		cJSON* jPosition = cJSON_GetObjectItem(jObject, "Pos");
+
+		std::string NaME = jName->valuestring;
 
 		cJSON* jXPos = cJSON_GetArrayItem(jPosition, 0);
 		cJSON* jYPos = cJSON_GetArrayItem(jPosition, 1);
 		cJSON* jZPos = cJSON_GetArrayItem(jPosition, 2);
 
-		vec3 pos(jXPos->valueint, jYPos->valueint, jZPos->valueint);
+		vec3 pos(jXPos->valuedouble, jYPos->valuedouble, jZPos->valuedouble);
 
-		if (jFlag->valuestring == "Camera-Main")
+		if (NaME == "Main Camera")
 		{
 			//Create Camera
 			ActiveCamera = new Camera(this, pos, vec2(5, 5));
 		}
 
-		else if (jFlag->string == "Player")
+		else if (NaME == "Player")
 		{
 			//Create Player
 			Mesh* mesh = GetGame()->GetResourceManager()->GetMesh("Box");
-			Material* mat = GetGame()->GetResourceManager()->GetMaterial("Megaman");
+			Material* mat = GetGame()->GetResourceManager()->GetMaterial("MegaMan");
 			m_pGameObjects.push_back(new Player(this, mesh, mat, pos, 0, nullptr ));  
 		}
 
-		else if (jFlag->string == "")
+		else if (NaME == "Ground")
 		{
 			//create empty GO, might just make it an else statement?
 		}
@@ -141,19 +143,11 @@ void BaseScene::LoadFromFile(const char* filename, Game* game, bool active)
 
 		}
 
-		//cJSON_Delete(jXPos);
-		//cJSON_Delete(jYPos);
-		//cJSON_Delete(jZPos);
-		//cJSON_Delete(jFlag);
-		//cJSON_Delete(jObject);
-
 	}
 
-
-	//cJSON_Delete(jGameObjectArray);
-	//cJSON_Delete(jRoot);
-	//
-    //delete[] contents;
+	cJSON_Delete(jRoot);
+	
+    delete[] contents;
 
 
 	bIsActive ? ActivateScene() : DeactivateScene();

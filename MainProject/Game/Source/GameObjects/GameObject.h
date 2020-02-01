@@ -51,7 +51,7 @@ public:
     virtual bool IsColliding(GameObject* pOtherGameObject);
     virtual void OnCollision(GameObject* pOtherGameObject);
 
-    Mesh* GetMesh() { return m_pMesh; }
+	Mesh* GetMesh() { return m_pMesh; }
 };
 
 #endif //__GameObject_H__
