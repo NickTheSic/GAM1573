@@ -28,7 +28,7 @@ void CubeScene::Init(Game* game, ResourceManager* pResourceManager, bool active)
 
 	m_pCube = AddGameObject(new GameObject(this, cube, pResourceManager->GetMaterial("CubeMaterial"), vec3(0, 0, 0)));
 
-	ActiveCamera = new Camera(this, vec3(5,0,0), vec2(1.f / 5, 1.f / 5));
+	ActiveCamera = new Camera(this, vec3(5,0,0), 80,1);
 }
 
 void CubeScene::OnEvent(fw::Event* pEvent)

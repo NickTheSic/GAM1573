@@ -12,8 +12,25 @@ Camera::Camera(BaseScene* pScene, vec3 position, vec2 projectionScale)
 : GameObject( pScene, nullptr, nullptr, position )
 , m_ProjectionScale( projectionScale )
 {
+    //m_ProjectionMatrix.CreatePerspectiveHFoV(projectionScale.y, projectionScale.x, 0.01f, 100.f);
     m_ProjectionMatrix.CreatePerspectiveVFoV(80.0, 1.0f, 0.01f, 100.f);
     m_ViewMatrix.CreateLookAtView(position, Vector3(0,1,0), Vector3(0,0,0));
+}
+
+Camera::Camera(BaseScene* pScene, vec3 position, float vfovd, float aspect, float nearz, float farz)
+    : GameObject (pScene, nullptr, nullptr, position)
+{
+    m_ProjectionMatrix.CreatePerspectiveVFoV(vfovd, aspect, nearz, farz);
+    m_ViewMatrix.CreateLookAtView(position, Vector3(0, 1, 0), Vector3(0, 0, 0));
+}
+
+Camera::Camera(BaseScene* pScene, vec3 position, GameObject* follow, float distance, float vfovd, float aspect, float nearz, float farz)
+    :GameObject(pScene, nullptr, nullptr, position)
+{
+    m_ProjectionMatrix.CreatePerspectiveVFoV(vfovd, aspect, nearz, farz);
+    m_ViewMatrix.CreateLookAtView(position, Vector3(0, 1, 0), Vector3(0, 0, 0));
+    m_FollowObject = follow;
+    m_DisctanceFrom = distance;
 }
     
 Camera::~Camera()

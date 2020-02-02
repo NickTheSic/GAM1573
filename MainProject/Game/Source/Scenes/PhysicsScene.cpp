@@ -17,7 +17,7 @@ void PhysicsScene::Init(Game* pGame, ResourceManager* pResourceManager, bool isA
 {
 	m_pGame = pGame;
 
-	ActiveCamera = new Camera(this, vec3(0, 0, -10), vec2(1 / 5.0f, 1 / 5.0f));
+	ActiveCamera = new Camera(this, vec3(0, 0, -10), 50, 1);
 
 	m_pPlayerController = new PlayerController();
 
