@@ -36,9 +36,6 @@ Game::Game(Framework* pFramework)
 
 Game::~Game()
 {
-    //delete m_pPhysicsScene;
-	//delete m_pCubeScene;
-	//delete m_WaterScene;
     for (auto bs : m_Scenes)
     {
         delete bs;
@@ -98,8 +95,7 @@ void Game::Init()
     m_Scenes.push_back(m_pCubeScene);
     m_Scenes.push_back(m_WaterScene);
 
-	BaseScene* loadedSceneOne = new CubeScene();
-	////loadedSceneOne->Init(this, m_ResourceManager, false);
+	BaseScene* loadedSceneOne = new BaseScene();
 	loadedSceneOne->LoadFromFile("Data/JSON/SimpleB2D.json", this, false);
 	m_Scenes.push_back(loadedSceneOne);
 
@@ -107,8 +103,6 @@ void Game::Init()
 
 	ActiveScene = m_Scenes[m_nSceneNumber];
 	ActiveScene->ActivateScene();
-
-	//glEnable(GL_DEPTH_TEST);
 
 }
 

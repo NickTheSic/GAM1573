@@ -49,31 +49,18 @@ void BaseScene::Update(float delta)
 	}
 }
 
+void BaseScene::OnEvent(fw::Event* pEvent)
+{
+	//for (GameObject* go : m_pGameObjects)
+	//{
+	//
+	//}
+}
+
 void BaseScene::LoadFromFile(const char* filename, Game* game, bool active)
 {
 	m_pGame = game;
 	bIsActive = active;
-
-	/*
-
-	char* contents = LoadCompleteFile( filename, nullptr);
-
-	cJSON* jRoot = cJSON_Parse(contents);
-
-	cJSON* jGameObjectArray = cJSON_GetObjectItem(jRoot, "GameObjects");
-
-	int numObjects = cJSON_GetArraySize(jGameObjectArray);
-	for int i < numObjects
-	{
-		cJSON* jGameObject = get item in array;
-	}
-
-
-	cJSON_Delete(jRoot);
-
-	delete[] contents;
-
-*/
 
     char* contents = fw::LoadCompleteFile(filename, nullptr);
 

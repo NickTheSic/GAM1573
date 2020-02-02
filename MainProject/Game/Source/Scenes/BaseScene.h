@@ -17,7 +17,7 @@ public:
     void Draw();
     virtual void Update(float delta);
 
-	virtual void OnEvent(fw::Event* pEvent) = 0;
+	virtual void OnEvent(fw::Event* pEvent);
 
     void LoadFromFile(const char* filename, Game* game, bool active = true);
 
