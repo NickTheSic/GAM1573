@@ -137,6 +137,7 @@ void BaseScene::LoadFromFile(const char* filename, Game* game, bool active)
 
 void BaseScene::ActivateScene()
 {
+	glCullFace(GL_BACK); //Default for scenes
     bIsActive = true;
     for (GameObject* go : m_pGameObjects)
     {

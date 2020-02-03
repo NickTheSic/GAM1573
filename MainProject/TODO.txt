@@ -2,12 +2,11 @@ TODO:
 
 Clean up box2d, make new class and include there so game doesn't know. Maybe
 
-Get cjson working
 Load scenes from jSon
+	Need to change a lot of my code around
 
 Get debug draw working
 
-Get ImGui working with the mouse
 Change scenes from imgui
 
 Clean up what is suggested from the slides

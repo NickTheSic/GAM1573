@@ -37,6 +37,8 @@ public:
     virtual void Update(float deltaTime) override;
     virtual void Draw() override;
 
+	//void ChangeScene();
+
 	ResourceManager* GetResourceManager() {return m_ResourceManager;}
 
 	Mesh* CreateNewBoxMesh(const char* name, const vec2& size, const vec2& offset = vec2(0, 0));

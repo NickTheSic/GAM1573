@@ -137,7 +137,10 @@ void Game::OnEvent(Event* pEvent)
 
 void Game::Update(float deltaTime)
 {
+	int currentSceneNumber = m_nSceneNumber;
     m_pImGuiManager->StartFrame( (float)m_pFramework->GetWindowWidth(), (float)m_pFramework->GetWindowHeight(), deltaTime );
+
+	ImGui::InputInt("Scene", &m_nSceneNumber);
 
     // Enable/disable V-Sync.
     if( m_pFramework->IsKeyDown( VK_F1 ) )
@@ -155,6 +158,20 @@ void Game::Update(float deltaTime)
 		ActiveScene->Update(deltaTime);
 
     m_pPhysicsWorld->Update(deltaTime);
+
+	if (currentSceneNumber != m_nSceneNumber)
+	{
+		//ChangeScene();
+		if (m_nSceneNumber < 0)
+			m_nSceneNumber = m_Scenes.size() - 1;
+
+		if (m_nSceneNumber >= m_Scenes.size())
+			m_nSceneNumber = 0;
+
+		ActiveScene->DeactivateScene();
+		ActiveScene = m_Scenes[m_nSceneNumber];
+		ActiveScene->ActivateScene();
+	}
 
 }
 
@@ -180,7 +197,6 @@ void Game::Draw()
 
     m_pImGuiManager->EndFrame();
 }
-
 
 Mesh* Game::CreateNewBoxMesh(const char* name, const vec2& size, const vec2& offset)
 {
