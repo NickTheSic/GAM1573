@@ -28,6 +28,8 @@ protected:
 
     IPhysicsWorld* m_pPhysicsWorld;
 
+	bool bWireframeTesting = false;
+
 public:
     Game(fw::Framework* pFramework);
     virtual ~Game();

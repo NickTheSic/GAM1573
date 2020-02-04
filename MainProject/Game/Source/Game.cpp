@@ -130,7 +130,8 @@ void Game::OnEvent(Event* pEvent)
 		}
         if (iEvent->GetKeyCode() == 'L' && iEvent->GetState() == InputState::Pressed)
         {
-           glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+			bWireframeTesting = !bWireframeTesting;
+			bWireframeTesting ? glPolygonMode(GL_FRONT_AND_BACK, GL_LINE) : glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
         }
 	}
     //m_pController->OnEvent( pEvent );
@@ -142,9 +143,11 @@ void Game::OnEvent(Event* pEvent)
 void Game::Update(float deltaTime)
 {
 	int currentSceneNumber = m_nSceneNumber;
+	bool oldWireframe = bWireframeTesting;
     m_pImGuiManager->StartFrame( (float)m_pFramework->GetWindowWidth(), (float)m_pFramework->GetWindowHeight(), deltaTime );
 
 	ImGui::InputInt("Scene", &m_nSceneNumber);
+	ImGui::Checkbox("Wireframe", &bWireframeTesting);
 
     // Enable/disable V-Sync.
     if( m_pFramework->IsKeyDown( VK_F1 ) )
@@ -176,6 +179,10 @@ void Game::Update(float deltaTime)
 		ActiveScene = m_Scenes[m_nSceneNumber];
 		ActiveScene->ActivateScene();
 	}
+
+	//Debug stuff, probably cdon't need to call it every frame
+	if (oldWireframe != bWireframeTesting)
+		bWireframeTesting ? glPolygonMode(GL_FRONT_AND_BACK, GL_LINE) : glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
 
 }
 
