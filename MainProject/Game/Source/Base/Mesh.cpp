@@ -245,9 +245,9 @@ void Mesh::CreatePlane(vec2 size, ivec2 vertcount, vec2 offset)
 
 	for (int y = 0; y < vertcount.y; y++)
 	{
-		for (int x = 0; x < vertcount.x; x++)
+		for (int x = 0; x < vertcount.x ; x++)
 		{
-			VertexFormat vf(vec3(x + offset.x, y + offset.y, 0 ), red, vec2((x * xStep) / size.x, (y * yStep) / size.y));
+			VertexFormat vf(vec3(x * xStep + offset.x, y * yStep + offset.y, 0 ), red, vec2((x * xStep) / size.x, (y * yStep) / size.y));
 			formats.push_back(vf);
 		}
 	}
@@ -266,7 +266,7 @@ void Mesh::CreatePlane(vec2 size, ivec2 vertcount, vec2 offset)
 
 	float xSize = vertcount.x ;
 
-	for (int yi = 0; yi <= vertcount.y * vertcount.x; yi+= xSize ) //Get the total amount of vertices, increase by the width
+	for (int yi = 0; yi <= vertcount.y * vertcount.x - 1; yi+= xSize ) //Get the total amount of vertices, increase by the width
 	{
 		for (int xi = 0; xi < xSize-1; xi++)
 		{

@@ -128,6 +128,10 @@ void Game::OnEvent(Event* pEvent)
             ActiveScene = m_Scenes[m_nSceneNumber];
 			ActiveScene->ActivateScene();
 		}
+        if (iEvent->GetKeyCode() == 'L' && iEvent->GetState() == InputState::Pressed)
+        {
+           glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+        }
 	}
     //m_pController->OnEvent( pEvent );
 	//m_pPhysicsScene->OnEvent(pEvent);
