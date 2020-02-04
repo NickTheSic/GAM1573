@@ -9,7 +9,7 @@
 using namespace fw;
 
 Camera::Camera(BaseScene* pScene, vec3 position, vec2 projectionScale)
-: GameObject( pScene, nullptr, nullptr, position )
+: GameObject( pScene, "Camera", position, vec3(0,0,0), vec3(1,1,1), nullptr, nullptr)
 , m_ProjectionScale( projectionScale )
 {
     //m_ProjectionMatrix.CreatePerspectiveHFoV(projectionScale.y, projectionScale.x, 0.01f, 100.f);
@@ -18,14 +18,14 @@ Camera::Camera(BaseScene* pScene, vec3 position, vec2 projectionScale)
 }
 
 Camera::Camera(BaseScene* pScene, vec3 position, float vfovd, float aspect, float nearz, float farz)
-    : GameObject (pScene, nullptr, nullptr, position)
+    : GameObject (pScene, "Camera", position, vec3(0, 0, 0), vec3(1, 1, 1), nullptr, nullptr)
 {
     m_ProjectionMatrix.CreatePerspectiveVFoV(vfovd, aspect, nearz, farz);
     m_ViewMatrix.CreateLookAtView(position, Vector3(0, 1, 0), Vector3(0, 0, 0));
 }
 
 Camera::Camera(BaseScene* pScene, vec3 position, GameObject* follow, float distance, float vfovd, float aspect, float nearz, float farz)
-    :GameObject(pScene, nullptr, nullptr, position)
+    :GameObject(pScene, "Camera", position, vec3(0, 0, 0), vec3(1, 1, 1), nullptr, nullptr)
 {
     m_ProjectionMatrix.CreatePerspectiveVFoV(vfovd, aspect, nearz, farz);
     m_ViewMatrix.CreateLookAtView(position, Vector3(0, 1, 0), Vector3(0, 0, 0));

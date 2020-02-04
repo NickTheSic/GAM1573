@@ -33,6 +33,8 @@ void BaseScene::Init(Game* game, ResourceManager* pResourceManager,bool active)
 
 void BaseScene::Draw()
 {
+	assert(ActiveCamera != nullptr);
+
 	for (GameObject* go : m_pGameObjects)
 	{
 		if (go->GetActive())

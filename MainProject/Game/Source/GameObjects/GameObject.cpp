@@ -9,18 +9,17 @@
 
 using namespace fw;
 
-GameObject::GameObject(BaseScene* pScene, Mesh* pMesh, Material* pMaterial, vec3 position)
+GameObject::GameObject(BaseScene* pScene, std::string name, vec3 pos, vec3 rot, vec3 scale, Mesh* pMesh, Material* pMaterial)
 : m_pScene( pScene )
+, Name (name)
 , m_pMesh( pMesh )
 , m_pMaterial ( pMaterial )
-, m_Position( position )
-, m_Radius( 2 )
-, m_Angle( 0 )
+, m_Position( pos )
 , m_pPhysicsBody (nullptr)
 {
     bIsActive = false;
     //m_pMesh->m_EditableWorldMat.CreateSRT(vec3(1, 1, 1), vec3(1, 1, 1), position);
-    if (m_pMesh != nullptr) m_pMesh->m_EditableWorldMat.CreateSRT(1, 0, position);
+    if (m_pMesh != nullptr) m_pMesh->m_EditableWorldMat.CreateSRT(1, 0, pos);
 }
 
 GameObject::~GameObject()
@@ -46,7 +45,7 @@ void GameObject::Draw(Camera* pCamera)
 
 void GameObject::CreatePhysicsBody(bool isDynamic)
 {
-	m_pPhysicsBody = m_pScene->GetGame()->GetPhysicsWorld()->CreateBody(m_Position, m_Angle, isDynamic, this);
+	m_pPhysicsBody = m_pScene->GetGame()->GetPhysicsWorld()->CreateBody(m_Position, 0, isDynamic, this);
 	
 }
 
@@ -62,10 +61,10 @@ void GameObject::MakeBox(vec3 size)
 
 bool GameObject::IsColliding(GameObject* pOtherGameObject)
 {
-    float radii = m_Radius + pOtherGameObject->m_Radius;
-    if( (m_Position - pOtherGameObject->m_Position).Length() < radii )
-        return true;
-
+    //float radii = m_Radius + pOtherGameObject->m_Radius;
+    //if( (m_Position - pOtherGameObject->m_Position).Length() < radii )
+    //    return true;
+	//
     return false;
 }
 

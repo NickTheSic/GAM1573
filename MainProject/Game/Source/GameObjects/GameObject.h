@@ -18,17 +18,14 @@ protected:
 
 	std::string Name;
 
-    float m_Radius;
-	float m_Angle;
-
     bool bIsActive;
 
 public:
-    GameObject(BaseScene* pScene, Mesh* pMesh, Material* pMaterial, vec3 position);
+    GameObject(BaseScene* pScene, std::string name, vec3 pos, vec3 rot, vec3 scale, Mesh* pMesh, Material* pMaterial);
     ~GameObject();
 
     vec3 GetPosition() { return m_Position; }
-    float GetRadius() { return m_Radius; }
+    //float GetRadius() { return m_Radius; }
 
     void SetPosition(vec3 pos) { m_Position = pos; }
 

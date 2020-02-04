@@ -11,7 +11,7 @@
 using namespace fw;
 
 Player::Player(BaseScene* pScene, Mesh* pMesh, Material* pMaterial, vec3 position, int playerNum, PlayerController* pController)
-: GameObject( pScene, pMesh, pMaterial, position )
+: GameObject( pScene, "Player", position, vec3(0,0,0), vec3(1,1,1), pMesh, pMaterial  )
 , m_PlayerNumber( playerNum )
 , m_pController( pController )
 {

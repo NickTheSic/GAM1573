@@ -30,7 +30,7 @@ public:
 
 	void CreateCube(vec3 size);
 
-	void CreatePlane(vec2 size, ivec2 vertcount, vec2 offset = vec2(0,0), bool isDots = false);
+	void CreatePlane(vec2 size, ivec2 vertcount, vec2 offset = vec2(0,0));
 
     mat4 m_EditableWorldMat;
 };

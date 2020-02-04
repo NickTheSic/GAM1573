@@ -216,7 +216,7 @@ void Mesh::CreateCube(vec3 size)
 	Init(vertexAttributes, vf, indices, n, GL_TRIANGLES, GL_STATIC_DRAW);
 }
 
-void Mesh::CreatePlane(vec2 size, ivec2 vertcount, vec2 offset, bool isDot)
+void Mesh::CreatePlane(vec2 size, ivec2 vertcount, vec2 offset)
 {
 	/*
 		ALways be compiling
@@ -264,7 +264,7 @@ void Mesh::CreatePlane(vec2 size, ivec2 vertcount, vec2 offset, bool isDot)
 
 	std::vector<unsigned int> indices;
 
-	float xSize = vertcount.x;
+	float xSize = vertcount.x ;
 
 	for (int yi = 0; yi <= vertcount.y * vertcount.x; yi+= xSize ) //Get the total amount of vertices, increase by the width
 	{
@@ -279,13 +279,15 @@ void Mesh::CreatePlane(vec2 size, ivec2 vertcount, vec2 offset, bool isDot)
 			indices.push_back(xi + yi + xSize + 1);
 		}
 	}
-	
-#define CheckPoints isDot
+
+
+#define CheckPoints 0;
 #if CheckPoints
 	glPointSize(7);
 	Init(formats.data(), points, GL_POINTS);
 #else
 	Init(formats.data(), points, &indices[0], (int)indices.size(), GL_TRIANGLES, GL_STATIC_DRAW);
 #endif
+	
 }
 

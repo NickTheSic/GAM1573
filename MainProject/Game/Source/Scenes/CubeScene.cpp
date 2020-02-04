@@ -26,7 +26,7 @@ void CubeScene::Init(Game* game, ResourceManager* pResourceManager, bool active)
 
 	Mesh* cube = m_pGame->CreateNewCubeMesh("CubeMesh", vec3(0.8, 2, 1.3));
 
-	m_pCube = AddGameObject(new GameObject(this, cube, pResourceManager->GetMaterial("CubeMaterial"), vec3(0, 0, 0)));
+	m_pCube = AddGameObject(new GameObject(this, "Cube", vec3(0, 0, 0), vec3(0, 0, 0), vec3(0, 0, 0), cube, pResourceManager->GetMaterial("CubeMaterial")));
 
 	ActiveCamera = new Camera(this, vec3(5,0,0), 80,1);
 }
