@@ -64,8 +64,8 @@ void WaterScene::ActivateScene()
 	BaseScene::ActivateScene();
 
     //These are the settings that I want for the water scene
-	glEnable(GL_DEPTH_TEST);
-	glEnable(GL_CULL_FACE);
+	//glEnable(GL_DEPTH_TEST);
+	//glEnable(GL_CULL_FACE);
 
 	SceneGLFlags = 1;
 	m_pGame->SetGLFlags(SceneGLFlags);

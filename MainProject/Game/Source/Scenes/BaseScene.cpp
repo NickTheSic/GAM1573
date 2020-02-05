@@ -139,7 +139,7 @@ void BaseScene::LoadFromFile(const char* filename, Game* game, bool active)
 
 void BaseScene::ActivateScene()
 {
-	glCullFace(GL_BACK); //Default for scenes
+	glEnable(GL_CULL_FACE); 
     bIsActive = true;
     for (GameObject* go : m_pGameObjects)
     {

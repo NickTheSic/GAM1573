@@ -50,6 +50,8 @@ Game::~Game()
 
 void Game::Init()
 {
+	//glEnable(GL_CULL_FACE);
+
     m_pImGuiManager = new ImGuiManager();
     m_pImGuiManager->Init();
 
@@ -235,12 +237,13 @@ Mesh* Game::CreateNewPlaneMesh(const char* name, const vec2& size, const ivec2& 
 	return planeMesh;
 }
 
-void Game::SetGLFlags(char& newFlags)
+void Game::SetGLFlags(flagSize& newFlags)
 {
 	MyGLFlags = newFlags;
 
 	(MyGLFlags & 1) ? glPolygonMode(GL_FRONT_AND_BACK, GL_LINE) : glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
 	(MyGLFlags & 2) ? glCullFace(GL_FRONT) : glCullFace(GL_BACK);
+	(MyGLFlags & 4) ? glEnable(GL_DEPTH_TEST) : glDisable(GL_DEPTH_TEST);
 }
 
 
@@ -260,20 +263,33 @@ void Game::ChangeGLCullMode()
 	SetGLFlags(MyGLFlags);
 }
 
+void Game::ChangeGLDepthTest()
+{
+	MyGLFlags = (MyGLFlags ^ 4);
+	SetGLFlags(MyGLFlags);
+}
+
 void Game::ImGuiDisplayInformation()
 {
 	ImGui::Begin("Game Debug");
 
 	ImGui::InputInt("Scene", &m_nSceneNumber);
 
-	if (ImGui::Button("Change Polygon Mode"))
+	if (ImGui::Button("(L) Change Polygon Mode"))
 	{
 		ChangeGLPolygonMode();
 	}
-	if (ImGui::Button("Change Cull Face"))
+
+	if (ImGui::Button("(K) Change Cull Face"))
 	{
 		ChangeGLCullMode();
 	}
+
+	if (ImGui::Button("Change Depth Test"))
+	{
+		ChangeGLDepthTest();
+	}
+
 	ImGui::Text("Flags Number: %i", MyGLFlags);
 
 	ImGui::End();

@@ -52,8 +52,8 @@ void PhysicsScene::Update(float delta)
 void PhysicsScene::ActivateScene()
 {
 	BaseScene::ActivateScene();
-	glDisable(GL_DEPTH_TEST);
-	glEnable(GL_CULL_FACE);
+	//glDisable(GL_DEPTH_TEST);
+	//glEnable(GL_CULL_FACE);
 
 	SceneGLFlags = 0;
 	m_pGame->SetGLFlags(SceneGLFlags);

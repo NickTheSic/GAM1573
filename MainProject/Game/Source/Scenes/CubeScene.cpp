@@ -56,11 +56,11 @@ void CubeScene::OnEvent(fw::Event* pEvent)
 void CubeScene::ActivateScene()
 {
 	BaseScene::ActivateScene();
-	glEnable(GL_DEPTH_TEST);
-	glEnable(GL_CULL_FACE);
-    SceneGLFlags = 0;
+	//glEnable(GL_DEPTH_TEST);
+	//glEnable(GL_CULL_FACE);
+    SceneGLFlags = 4;
     m_pGame->SetGLFlags(SceneGLFlags);
-	glCullFace(GL_BACK);
+	//glCullFace(GL_BACK);
 }
 
 void CubeScene::Update(float delta)
