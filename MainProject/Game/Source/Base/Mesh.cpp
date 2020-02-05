@@ -266,17 +266,19 @@ void Mesh::CreatePlane(vec2 size, ivec2 vertcount, vec2 offset)
 
 	float xSize = vertcount.x ;
 
-	for (int yi = 0; yi <= vertcount.y * vertcount.x - 1; yi+= xSize ) //Get the total amount of vertices, increase by the width
+    //2 Less on the Y since we start at zero and go up,
+    //It doesn't need to check past 1 less from the top row since by that point all the vertices will be made
+	for (int yi = 0; yi <= (vertcount.y - 2) * vertcount.x ; yi+= xSize ) //Get the total amount of vertices, increase by the width
 	{
 		for (int xi = 0; xi < xSize-1; xi++)
 		{
 			indices.push_back(xi + yi);
+            indices.push_back(xi + yi + 1);
 			indices.push_back(xi + yi + xSize + 1);
-			indices.push_back(xi + yi + 1);
 								 
-			indices.push_back(xi + yi);
+            indices.push_back(xi + yi);
+            indices.push_back(xi + yi + xSize + 1);
 			indices.push_back(xi + yi + xSize);
-			indices.push_back(xi + yi + xSize + 1);
 		}
 	}
 

@@ -58,6 +58,8 @@ void CubeScene::ActivateScene()
 	BaseScene::ActivateScene();
 	glEnable(GL_DEPTH_TEST);
 	glEnable(GL_CULL_FACE);
+    SceneGLFlags = 0;
+    m_pGame->SetGLFlags(SceneGLFlags);
 	glCullFace(GL_BACK);
 }
 

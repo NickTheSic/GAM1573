@@ -28,7 +28,15 @@ protected:
 
     IPhysicsWorld* m_pPhysicsWorld;
 
-	bool bWireframeTesting = false;
+    flagSize MyGLFlags = 0;
+    // 1 = Polygon as Line or Fill
+    //2 = Cull front or back face
+    //4 = Depth maybe?
+
+    void ChangeGLPolygonMode();
+    void ChangeGLCullMode();
+
+    void ImGuiDisplayInformation();
 
 public:
     Game(fw::Framework* pFramework);
@@ -49,6 +57,7 @@ public:
 
     IPhysicsWorld* GetPhysicsWorld() { return m_pPhysicsWorld; }
 
+    void SetGLFlags(flagSize& newFlags); //Lets anything change flags since I now want the number to change based on how the scene changes stuff
 };
 
 #endif //__Game_H__

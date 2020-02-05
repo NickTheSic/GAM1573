@@ -130,9 +130,12 @@ void Game::OnEvent(Event* pEvent)
 		}
         if (iEvent->GetKeyCode() == 'L' && iEvent->GetState() == InputState::Pressed)
         {
-			bWireframeTesting = !bWireframeTesting;
-			bWireframeTesting ? glPolygonMode(GL_FRONT_AND_BACK, GL_LINE) : glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+			ChangeGLPolygonMode();
         }
+		if (iEvent->GetKeyCode() == 'K' && iEvent->GetState() == InputState::Pressed)
+		{
+			ChangeGLCullMode();
+		}
 	}
     //m_pController->OnEvent( pEvent );
 	//m_pPhysicsScene->OnEvent(pEvent);
@@ -143,11 +146,9 @@ void Game::OnEvent(Event* pEvent)
 void Game::Update(float deltaTime)
 {
 	int currentSceneNumber = m_nSceneNumber;
-	bool oldWireframe = bWireframeTesting;
     m_pImGuiManager->StartFrame( (float)m_pFramework->GetWindowWidth(), (float)m_pFramework->GetWindowHeight(), deltaTime );
 
-	ImGui::InputInt("Scene", &m_nSceneNumber);
-	ImGui::Checkbox("Wireframe", &bWireframeTesting);
+	ImGuiDisplayInformation(); // My imgui function. This is where my data will be displayed to not clutter up Update
 
     // Enable/disable V-Sync.
     if( m_pFramework->IsKeyDown( VK_F1 ) )
@@ -179,11 +180,6 @@ void Game::Update(float deltaTime)
 		ActiveScene = m_Scenes[m_nSceneNumber];
 		ActiveScene->ActivateScene();
 	}
-
-	//Debug stuff, probably cdon't need to call it every frame
-	if (oldWireframe != bWireframeTesting)
-		bWireframeTesting ? glPolygonMode(GL_FRONT_AND_BACK, GL_LINE) : glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
-
 }
 
 void Game::Draw()
@@ -237,4 +233,48 @@ Mesh* Game::CreateNewPlaneMesh(const char* name, const vec2& size, const ivec2& 
 	m_ResourceManager->AddMesh(name, planeMesh);
 
 	return planeMesh;
+}
+
+void Game::SetGLFlags(char& newFlags)
+{
+	MyGLFlags = newFlags;
+
+	(MyGLFlags & 1) ? glPolygonMode(GL_FRONT_AND_BACK, GL_LINE) : glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+	(MyGLFlags & 2) ? glCullFace(GL_FRONT) : glCullFace(GL_BACK);
+}
+
+
+void Game::ChangeGLPolygonMode()
+{
+	MyGLFlags = (MyGLFlags ^ 1);
+	//In theory I can call SetGLFlags now and pass in this as a new flag
+	//(MyGLFlags & 1) ? glPolygonMode(GL_FRONT_AND_BACK, GL_LINE) : glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+	SetGLFlags(MyGLFlags);
+}
+
+void Game::ChangeGLCullMode()
+{
+	MyGLFlags = (MyGLFlags ^ 2);
+	//In theory I can call SetGLFlags now and pass in this as a new flag
+	//(MyGLFlags & 2) ? glCullFace(GL_FRONT) : glCullFace(GL_BACK);
+	SetGLFlags(MyGLFlags);
+}
+
+void Game::ImGuiDisplayInformation()
+{
+	ImGui::Begin("Game Debug");
+
+	ImGui::InputInt("Scene", &m_nSceneNumber);
+
+	if (ImGui::Button("Change Polygon Mode"))
+	{
+		ChangeGLPolygonMode();
+	}
+	if (ImGui::Button("Change Cull Face"))
+	{
+		ChangeGLCullMode();
+	}
+	ImGui::Text("Flags Number: %i", MyGLFlags);
+
+	ImGui::End();
 }

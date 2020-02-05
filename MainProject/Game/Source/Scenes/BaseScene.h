@@ -40,6 +40,7 @@ protected:
 
 	Camera* ActiveCamera;
 
+    flagSize SceneGLFlags;
     bool bIsActive;
 };
 

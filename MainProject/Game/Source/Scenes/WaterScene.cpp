@@ -22,10 +22,10 @@ void WaterScene::Init(Game* game, ResourceManager* pResourceManager, bool active
 {
 	m_pGame = game;
 
-	float size = 14;
+	float size = 10;
 	float hsize = size / 2.f;
 
-	Mesh* plane = m_pGame->CreateNewPlaneMesh("Plane", vec2(15, 3), ivec2(size, size), vec2(-hsize, -hsize));
+	Mesh* plane = m_pGame->CreateNewPlaneMesh("Plane", vec2(13, 7), ivec2(size + 2, size - 3), vec2(-hsize, -hsize));
 
 	m_pPlane = AddGameObject(new GameObject(this, "Plane", vec3(0, 0, 0), vec3(0, 0, 0), vec3(0, 0, 0), plane, pResourceManager->GetMaterial("WaterMaterial")));
 
@@ -66,11 +66,15 @@ void WaterScene::ActivateScene()
     //These are the settings that I want for the water scene
 	glEnable(GL_DEPTH_TEST);
 	glEnable(GL_CULL_FACE);
-	glCullFace(GL_FRONT); //The mesh is backwards so I will have to change the mesh
+
+	SceneGLFlags = 1;
+	m_pGame->SetGLFlags(SceneGLFlags);
+	//glCullFace(GL_FRONT); //The mesh is backwards so I will have to change the mesh
+	//glPolygonMode(GL_FRONT_AND_BACK, GL_LINE); // Make it show lines off the bat
 }
 
 void WaterScene::DeactivateScene()
 {
 	BaseScene::DeactivateScene();
-	glCullFace(GL_BACK);
+	//glCullFace(GL_BACK);
 }

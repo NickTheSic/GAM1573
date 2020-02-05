@@ -14,6 +14,8 @@ typedef fw::IPhysicsWorld IPhysicsWorld;
 typedef fw::ShaderProgram ShaderProgram;
 typedef fw::Texture Texture;
 
+typedef char flagSize;
+
 #define SafeDelete(p) do{ if (p != nullptr){delete p;} p = nullptr;} while(false);
 
 #endif //__GamePCH_H__
