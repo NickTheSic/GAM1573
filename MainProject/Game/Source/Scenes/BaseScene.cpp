@@ -140,11 +140,14 @@ void BaseScene::LoadFromFile(const char* filename, Game* game, bool active)
 void BaseScene::ActivateScene()
 {
 	glEnable(GL_CULL_FACE); 
+
     bIsActive = true;
     for (GameObject* go : m_pGameObjects)
     {
         go->SetActive(bIsActive);
     }
+
+	m_pGame->SetGLFlags(SceneGLFlags);
 }
 
 void BaseScene::DeactivateScene()

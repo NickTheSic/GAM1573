@@ -11,6 +11,7 @@ using namespace fw;
 WaterScene::WaterScene()
 {
 	angle = 0;
+	SceneGLFlags = 1;
 }
 
 WaterScene::~WaterScene()
@@ -22,10 +23,10 @@ void WaterScene::Init(Game* game, ResourceManager* pResourceManager, bool active
 {
 	m_pGame = game;
 
-	float size = 10;
-	float hsize = size / 2.f;
+	int size = 10;
+	float hsize = (float)size / 2.f;
 
-	Mesh* plane = m_pGame->CreateNewPlaneMesh("Plane", vec2(13, 7), ivec2(size + 2, size - 3), vec2(-hsize, -hsize));
+	Mesh* plane = m_pGame->CreateNewPlaneMesh("Plane", vec2(13, 9), ivec2(size + 9, size - 4), vec2(-hsize, -hsize));
 
 	m_pPlane = AddGameObject(new GameObject(this, "Plane", vec3(0, 0, 0), vec3(0, 0, 0), vec3(0, 0, 0), plane, pResourceManager->GetMaterial("WaterMaterial")));
 
@@ -67,8 +68,8 @@ void WaterScene::ActivateScene()
 	//glEnable(GL_DEPTH_TEST);
 	//glEnable(GL_CULL_FACE);
 
-	SceneGLFlags = 1;
-	m_pGame->SetGLFlags(SceneGLFlags);
+	//SceneGLFlags = 1;
+	//m_pGame->SetGLFlags(SceneGLFlags);
 	//glCullFace(GL_FRONT); //The mesh is backwards so I will have to change the mesh
 	//glPolygonMode(GL_FRONT_AND_BACK, GL_LINE); // Make it show lines off the bat
 }

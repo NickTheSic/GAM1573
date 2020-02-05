@@ -13,6 +13,7 @@ CubeScene::CubeScene()
 {
     Rot = xAngle = yAngle = zAngle = 0;
 	m_pCube = nullptr;
+    SceneGLFlags = 4;
 }
 
 CubeScene::~CubeScene()
@@ -58,8 +59,8 @@ void CubeScene::ActivateScene()
 	BaseScene::ActivateScene();
 	//glEnable(GL_DEPTH_TEST);
 	//glEnable(GL_CULL_FACE);
-    SceneGLFlags = 4;
-    m_pGame->SetGLFlags(SceneGLFlags);
+    //SceneGLFlags = 4;
+   // m_pGame->SetGLFlags(SceneGLFlags);
 	//glCullFace(GL_BACK);
 }
 
