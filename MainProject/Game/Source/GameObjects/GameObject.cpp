@@ -45,8 +45,7 @@ void GameObject::Draw(Camera* pCamera)
 
 void GameObject::CreatePhysicsBody(bool isDynamic)
 {
-	m_pPhysicsBody = m_pScene->GetGame()->GetPhysicsWorld()->CreateBody(m_Position, 0, isDynamic, this);
-	
+	m_pPhysicsBody = m_pScene->GetPhysicsWorld()->CreateBody(m_Position, 0, isDynamic, this);
 }
 
 void GameObject::ApplyForce(vec3 dir, float force, vec3 origin)
@@ -61,10 +60,7 @@ void GameObject::MakeBox(vec3 size)
 
 bool GameObject::IsColliding(GameObject* pOtherGameObject)
 {
-    //float radii = m_Radius + pOtherGameObject->m_Radius;
-    //if( (m_Position - pOtherGameObject->m_Position).Length() < radii )
-    //    return true;
-	//
+
     return false;
 }
 

@@ -34,11 +34,15 @@ public:
 
     Camera* GetCamera() { return ActiveCamera; }
 
+    IPhysicsWorld* GetPhysicsWorld() { return m_pPhysicsWorld; }
+
 protected:
     Game* m_pGame;
     std::vector<GameObject*> m_pGameObjects;
 
 	Camera* ActiveCamera;
+
+    IPhysicsWorld* m_pPhysicsWorld = nullptr;
 
     flagSize SceneGLFlags = 0;
     bool bIsActive;

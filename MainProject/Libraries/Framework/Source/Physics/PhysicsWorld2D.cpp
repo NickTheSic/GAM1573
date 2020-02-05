@@ -33,6 +33,15 @@ namespace fw
         m_pWorld->SetContactListener(m_ContactListener);
 
         m_pDebugDraw = new Box2DDebugDraw(shader, nullptr, nullptr);
+
+        uint32 flags = b2Draw::e_shapeBit;
+        flags |= b2Draw::e_jointBit;
+        flags |= b2Draw::e_aabbBit;
+        flags |= b2Draw::e_pairBit;
+
+        m_pDebugDraw->SetFlags(flags);
+
+        m_pWorld->SetDebugDraw(m_pDebugDraw);
     }
 
     PhysicsWorld2D::~PhysicsWorld2D()
@@ -63,13 +72,6 @@ namespace fw
     void PhysicsWorld2D::DrawDebugData(MyMatrix* view, MyMatrix* proj)
     {
         m_pDebugDraw->SetViewProjMatrices(view, proj);
-
-        uint32 flags = b2Draw::e_shapeBit;
-        flags |= b2Draw::e_jointBit;
-        flags |= b2Draw::e_aabbBit;
-        flags |= b2Draw::e_pairBit;
-
-        m_pDebugDraw->SetFlags(flags);
 
         m_pWorld->DrawDebugData();
     }

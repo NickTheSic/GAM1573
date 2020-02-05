@@ -43,7 +43,6 @@ Game::~Game()
     m_Scenes.clear();
 
     delete m_ResourceManager;
-    delete m_pPhysicsWorld;
 
     delete m_pImGuiManager;
 }
@@ -62,8 +61,6 @@ void Game::Init()
     m_ResourceManager->AddShader("TextureShader", new ShaderProgram("Data/Shaders/texture.vert", "Data/Shaders/texture.frag"));
     m_ResourceManager->AddShader("DebugDraw", new ShaderProgram("Data/Shaders/Box2DDebug.vert", "Data/Shaders/Box2DDebug.frag"));
     m_ResourceManager->AddShader("WaterShader", new ShaderProgram("Data/Shaders/water.vert", "Data/Shaders/water.frag"));
-
-    m_pPhysicsWorld = new PhysicsWorld2D(m_ResourceManager->GetShader("DebugDraw") );
 
     // Create our meshes.
 	CreateNewBoxMesh("Box", vec2(1, 1));
@@ -163,8 +160,6 @@ void Game::Update(float deltaTime)
 	if (ActiveScene != nullptr)
 		ActiveScene->Update(deltaTime);
 
-    m_pPhysicsWorld->Update(deltaTime);
-
 	if (currentSceneNumber != m_nSceneNumber)
 	{
 		//ChangeScene();
@@ -195,9 +190,6 @@ void Game::Draw()
     if (ActiveScene != nullptr)
     {
         ActiveScene->Draw();
-
-        Camera* cam = ActiveScene->GetCamera();
-		if (cam)  m_pPhysicsWorld->DrawDebugData(&cam->GetViewMatrix(), &cam->GetProjectionMatrix());
     }
 
     m_pImGuiManager->EndFrame();

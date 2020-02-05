@@ -11,6 +11,8 @@ BaseScene::BaseScene()
     bIsActive = false;
     m_pGame = nullptr;
 	ActiveCamera = nullptr;
+
+    //  m_pPhysicsWorld = new PhysicsWorld2D(m_ResourceManager->GetShader("DebugDraw") );
 }
 
 BaseScene::~BaseScene()
@@ -20,6 +22,8 @@ BaseScene::~BaseScene()
 		SafeDelete(go);
 	}
 	m_pGameObjects.clear();
+
+    SafeDelete(m_pPhysicsWorld);
 
 	SafeDelete(ActiveCamera);
 }
@@ -40,6 +44,11 @@ void BaseScene::Draw()
 		if (go->GetActive())
 			go->Draw(ActiveCamera);
 	}
+
+    if (m_pPhysicsWorld) 
+    {
+        m_pPhysicsWorld->DrawDebugData(&ActiveCamera->GetViewMatrix(), &ActiveCamera->GetProjectionMatrix());
+    }
 }
 
 void BaseScene::Update(float delta)
@@ -49,6 +58,11 @@ void BaseScene::Update(float delta)
 		if (go->GetActive())
 			go->Update(delta);
 	}
+
+    if (m_pPhysicsWorld)
+    {
+        m_pPhysicsWorld->Update(delta);
+    }
 }
 
 void BaseScene::OnEvent(fw::Event* pEvent)
@@ -106,7 +120,7 @@ void BaseScene::LoadFromFile(const char* filename, Game* game, bool active)
 		if (Name == "Main Camera")
 		{
 			//Create Camera
-			ActiveCamera = new Camera(this, pos, vec2(5, 5));
+			ActiveCamera = new Camera(this, pos);
 		}
 
 		else if (Name == "Player")

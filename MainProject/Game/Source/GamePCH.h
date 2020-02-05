@@ -16,6 +16,9 @@ typedef fw::Texture Texture;
 
 typedef char flagSize;
 
+static int ScreenSizeWidth;
+static int ScreenSizeHeight;
+
 #define SafeDelete(p) do{ if (p != nullptr){delete p;} p = nullptr;} while(false);
 
 #endif //__GamePCH_H__

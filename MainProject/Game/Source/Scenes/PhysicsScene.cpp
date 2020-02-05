@@ -21,6 +21,8 @@ void PhysicsScene::Init(Game* pGame, ResourceManager* pResourceManager, bool isA
 
 	m_pPlayerController = new PlayerController();
 
+    m_pPhysicsWorld = new fw::PhysicsWorld2D(pResourceManager->GetShader("DebugDraw"));
+
 	//Bacakground Objects first
 	Mesh* groundMesh = pResourceManager->GetMesh("GroundBox");
 	//Mesh* groundMesh = m_pGame->CreateNewCubeMesh("GroundBox", vec3(5, 2, -1));

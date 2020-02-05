@@ -23,15 +23,14 @@ void WaterScene::Init(Game* game, ResourceManager* pResourceManager, bool active
 {
 	m_pGame = game;
 
-	int size = 50;
+	int size = 40;
 	float hsize = (float)size / 2.f;
 
-	Mesh* plane = m_pGame->CreateNewPlaneMesh("Plane", vec2(13, 13), ivec2(size, size), vec2(0, 0));
+	Mesh* plane = m_pGame->CreateNewPlaneMesh("Plane", vec2(20, 17), ivec2(size, size), vec2(0, 0));
 
 	m_pPlane = AddGameObject(new GameObject(this, "Plane", vec3(0, 0, 0), vec3(0, 0, 0), vec3(0, 0, 0), plane, pResourceManager->GetMaterial("WaterMaterial")));
 
-	ActiveCamera = new Camera(this, vec3(0, 10, -5), vec2(1.f / 5, 1.f / 5));
-    //ActiveCamera->SetFollowObject(m_pPlane);
+	ActiveCamera = new Camera(this, vec3(0, 10, -5));
 }
 
 void WaterScene::Update(float delta)

@@ -8,9 +8,8 @@
 
 using namespace fw;
 
-Camera::Camera(BaseScene* pScene, vec3 position, vec2 projectionScale)
+Camera::Camera(BaseScene* pScene, vec3 position)
 : GameObject( pScene, "Camera", position, vec3(0,0,0), vec3(1,1,1), nullptr, nullptr)
-, m_ProjectionScale( projectionScale )
 , m_FollowObject(nullptr)
 {
     m_LookAt = vec3(0,0,0);
@@ -47,18 +46,11 @@ Camera::~Camera()
 void Camera::Update(float delta)
 {
     ImGui::Begin("Camera Debug");
-    ImGui::DragFloat3("Camera Position", &m_Position[0]);
-    ImGui::DragFloat3("Camera Look at", &m_LookAt[0]);
+    ImGui::DragFloat3("Camera Position", &m_Position[0], 0.25f);
+    ImGui::DragFloat3("Camera Look at", &m_LookAt[0], 0.25f);
     ImGui::End();
 
-    if (m_FollowObject != nullptr)
-    {
-        m_ViewMatrix.CreateLookAtView(m_Position, Vector3(0, 1, 0), m_FollowObject->GetPosition());
-    }
-    else
-    {
-        m_ViewMatrix.CreateLookAtView(m_Position, Vector3(0, 1, 0), m_LookAt);
-    }
+    m_ViewMatrix.CreateLookAtView(m_Position, Vector3(0, 1, 0), m_LookAt);
 }
 
 void Camera::SetFollowObject(GameObject* followObj)

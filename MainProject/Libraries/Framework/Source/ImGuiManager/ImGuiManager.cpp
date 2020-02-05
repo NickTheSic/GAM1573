@@ -37,8 +37,8 @@ namespace fw
         CreateDeviceObjects();
 
         ImGuiIO& io = ImGui::GetIO();
-        io.DisplaySize.x = 600;
-        io.DisplaySize.y = 600;
+        io.DisplaySize.x = 900;
+        io.DisplaySize.y = 700;
         //io.IniFilename = "imgui.ini";
 
         // Set no render callback, we manually render in Draw.
@@ -133,7 +133,6 @@ namespace fw
                 }
             }
         }
-
         //io.AddInputCharacter( (unsigned short)c );
     }
 

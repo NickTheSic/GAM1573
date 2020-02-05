@@ -26,7 +26,7 @@ protected:
 
     ResourceManager* m_ResourceManager;
 
-    IPhysicsWorld* m_pPhysicsWorld;
+    //IPhysicsWorld* m_pPhysicsWorld;
 
     flagSize MyGLFlags = 0;
     // 1 = Polygon as Line or Fill
@@ -55,8 +55,6 @@ public:
 	Mesh* CreateNewBoxMesh(const char* name, const vec2& size, const vec2& offset = vec2(0, 0));
 	Mesh* CreateNewCubeMesh(const char* name, const vec3& size);
 	Mesh* CreateNewPlaneMesh(const char* name, const vec2& size, const ivec2& vertcount, const vec2& offset = vec2(0,0));
-
-    IPhysicsWorld* GetPhysicsWorld() { return m_pPhysicsWorld; }
 
     void SetGLFlags(flagSize& newFlags); //Lets anything change flags since I now want the number to change based on how the scene changes stuff
 };
