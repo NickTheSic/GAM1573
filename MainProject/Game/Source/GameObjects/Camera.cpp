@@ -11,7 +11,9 @@ using namespace fw;
 Camera::Camera(BaseScene* pScene, vec3 position, vec2 projectionScale)
 : GameObject( pScene, "Camera", position, vec3(0,0,0), vec3(1,1,1), nullptr, nullptr)
 , m_ProjectionScale( projectionScale )
+, m_FollowObject(nullptr)
 {
+    m_LookAt = vec3(0,0,0);
     //m_ProjectionMatrix.CreatePerspectiveHFoV(projectionScale.y, projectionScale.x, 0.01f, 100.f);
     m_ProjectionMatrix.CreatePerspectiveVFoV(80.0, 1.0f, 0.01f, 100.f);
     m_ViewMatrix.CreateLookAtView(position, Vector3(0,1,0), Vector3(0,0,0));
@@ -19,14 +21,18 @@ Camera::Camera(BaseScene* pScene, vec3 position, vec2 projectionScale)
 
 Camera::Camera(BaseScene* pScene, vec3 position, float vfovd, float aspect, float nearz, float farz)
     : GameObject (pScene, "Camera", position, vec3(0, 0, 0), vec3(1, 1, 1), nullptr, nullptr)
+    , m_FollowObject(nullptr)
 {
+    m_LookAt = vec3(0, 0, 0);
     m_ProjectionMatrix.CreatePerspectiveVFoV(vfovd, aspect, nearz, farz);
     m_ViewMatrix.CreateLookAtView(position, Vector3(0, 1, 0), Vector3(0, 0, 0));
 }
 
 Camera::Camera(BaseScene* pScene, vec3 position, GameObject* follow, float distance, float vfovd, float aspect, float nearz, float farz)
     :GameObject(pScene, "Camera", position, vec3(0, 0, 0), vec3(1, 1, 1), nullptr, nullptr)
+    , m_FollowObject(nullptr)
 {
+    m_LookAt = vec3(0,0,0);
     m_ProjectionMatrix.CreatePerspectiveVFoV(vfovd, aspect, nearz, farz);
     m_ViewMatrix.CreateLookAtView(position, Vector3(0, 1, 0), Vector3(0, 0, 0));
     m_FollowObject = follow;
@@ -36,4 +42,27 @@ Camera::Camera(BaseScene* pScene, vec3 position, GameObject* follow, float dista
 Camera::~Camera()
 {
 
+}
+
+void Camera::Update(float delta)
+{
+    ImGui::Begin("Camera Debug");
+    ImGui::DragFloat3("Camera Position", &m_Position[0]);
+    ImGui::DragFloat3("Camera Look at", &m_LookAt[0]);
+    ImGui::End();
+
+    if (m_FollowObject != nullptr)
+    {
+        m_ViewMatrix.CreateLookAtView(m_Position, Vector3(0, 1, 0), m_FollowObject->GetPosition());
+    }
+    else
+    {
+        m_ViewMatrix.CreateLookAtView(m_Position, Vector3(0, 1, 0), m_LookAt);
+    }
+}
+
+void Camera::SetFollowObject(GameObject* followObj)
+{
+    if (followObj != nullptr)
+        m_FollowObject = followObj;
 }

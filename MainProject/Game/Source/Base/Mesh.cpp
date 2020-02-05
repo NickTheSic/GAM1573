@@ -89,9 +89,6 @@ void Mesh::Draw(Camera* pCamera, vec3 pos, Material* pMaterial)
     GLint uWorldMatrix = glGetUniformLocation(Program, "u_WorldMatrix" );
     if(uWorldMatrix != -1 )
     {
-       //mat4 mat;
-       //mat.CreateSRT(1,0,vec3(pos.x,pos.y,0));
-       //mat.Rotate(angle, 1, 1 * angle, 1);
         glUniformMatrix4fv(uWorldMatrix, 1, false, &m_EditableWorldMat.m11);
     }
 
@@ -99,7 +96,6 @@ void Mesh::Draw(Camera* pCamera, vec3 pos, Material* pMaterial)
 	if (uViewMatrix != -1)
 	{
 		mat4 mat;
-		//mat.CreateLookAtView(pCamera->GetPosition(), vec3(0, 1, 0), vec3(0, 0, 0));
         mat = pCamera->GetViewMatrix();
 		glUniformMatrix4fv(uViewMatrix, 1, false, &mat.m11);
 	}
@@ -108,9 +104,15 @@ void Mesh::Draw(Camera* pCamera, vec3 pos, Material* pMaterial)
     if(uProjectionMatrix != -1 )
     {
 		mat4 proj;
-		//proj.CreatePerspectiveVFoV(50.0, 1.0f, 0.01f, 100.f);
         proj = pCamera->GetProjectionMatrix();
 		glUniformMatrix4fv(uProjectionMatrix, 1, false, &proj.m11);
+    }
+
+    GLint uTime = glGetUniformLocation(Program, "u_Time");
+    if (uTime != -1)
+    {
+        float t = fw::GetSystemTimeSinceGameStart();
+        glUniform1f(uTime, t);
     }
 
     // Setup the texture.
@@ -123,7 +125,7 @@ void Mesh::Draw(Camera* pCamera, vec3 pos, Material* pMaterial)
         glUniform1i( uTexture, textureUnit );
     }
 
-    // Draw.
+    // Draw
     if( m_NumIndices == 0 )
     {
         glDrawArrays( m_PrimitiveType, 0, m_NumVerts );   
@@ -132,6 +134,16 @@ void Mesh::Draw(Camera* pCamera, vec3 pos, Material* pMaterial)
     {
         glDrawElements( m_PrimitiveType, m_NumIndices, GL_UNSIGNED_INT, nullptr );
     }
+}
+
+void Mesh::SetUniformMatrix(const char* name, const mat4& matrix)
+{
+    //TODO Setup reusuable code
+}
+
+void Mesh::SetUniform1f(const char* name, const float& num)
+{
+   //TODO Setup reuseable code
 }
 
 void Mesh::CreateBox(vec2 size, vec2 offset)
@@ -155,10 +167,6 @@ void Mesh::CreateBox(vec2 size, vec2 offset)
 void Mesh::CreateCube(vec3 size)
 {
 	ColorByte red(255, 0, 0, 255);
-	//ColorByte green(0, 255, 0, 255);
-	//ColorByte blue(0, 0, 255, 255);
-	//ColorByte purple(180, 0, 180, 255);
-	//ColorByte yellow(0, 150, 150, 255);
 
 	float uvinc = 1.f / 6.f; //UV Increment
 
@@ -216,22 +224,8 @@ void Mesh::CreateCube(vec3 size)
 	Init(vertexAttributes, vf, indices, n, GL_TRIANGLES, GL_STATIC_DRAW);
 }
 
-void Mesh::CreatePlane(vec2 size, ivec2 vertcount, vec2 offset)
+void Mesh::CreateYPlane(vec2 size, ivec2 vertcount, vec2 offset)
 {
-	/*
-		ALways be compiling
-		Always be rendering
-
-		Step 1.
-			Draw using points - GL_Points
-			size.x / (vertcount.x - 1); //How big is the step between each point
-
-			Step 2 
-				Nested for loops
-				
-		Step 3
-			Create Tri angles
-	*/
 
 	float xStep = size.x / (vertcount.x - 1);
 	float yStep = size.y / (vertcount.y - 1);
@@ -283,13 +277,56 @@ void Mesh::CreatePlane(vec2 size, ivec2 vertcount, vec2 offset)
 	}
 
 
-#define CheckPoints 0;
-#if CheckPoints
-	glPointSize(7);
-	Init(formats.data(), points, GL_POINTS);
-#else
 	Init(formats.data(), points, &indices[0], (int)indices.size(), GL_TRIANGLES, GL_STATIC_DRAW);
-#endif
+
 	
 }
 
+void Mesh::CreateZPlane(vec2 size, ivec2 vertcount, vec2 offset)
+{
+
+    float xStep = size.x / (vertcount.x - 1);
+    float yStep = size.y / (vertcount.y - 1);
+
+    int points = vertcount.x * vertcount.y;
+
+    std::vector<VertexFormat> formats;
+
+
+    ColorByte red(255, 0, 0, 255); //A Default color
+
+    for (int y = 0; y < vertcount.y; y++)
+    {
+        for (int x = 0; x < vertcount.x; x++)
+        {
+            VertexFormat vf(vec3(x * xStep + offset.x, 0, y * yStep + offset.y), red, vec2((x * xStep) / size.x, (y * yStep) / size.y));
+            formats.push_back(vf);
+        }
+    }
+
+    std::vector<unsigned int> indices;
+
+    float xSize = vertcount.x;
+
+    //2 Less on the Y since we start at zero and go up,
+    //It doesn't need to check past 1 less from the top row since by that point all the vertices will be made
+    for (int yi = 0; yi <= (vertcount.y - 2) * vertcount.x; yi += xSize) //Get the total amount of vertices, increase by the width
+    {
+        for (int xi = 0; xi < xSize - 1; xi++)
+        {
+            indices.push_back(xi + yi);
+            indices.push_back(xi + yi + 1);
+            indices.push_back(xi + yi + xSize + 1);
+
+            indices.push_back(xi + yi);
+            indices.push_back(xi + yi + xSize + 1);
+            indices.push_back(xi + yi + xSize);
+        }
+    }
+
+
+
+    Init(formats.data(), points, &indices[0], (int)indices.size(), GL_TRIANGLES, GL_STATIC_DRAW);
+
+
+}

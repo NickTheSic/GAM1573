@@ -61,6 +61,7 @@ void Game::Init()
     // Create our shaders.
     m_ResourceManager->AddShader("TextureShader", new ShaderProgram("Data/Shaders/texture.vert", "Data/Shaders/texture.frag"));
     m_ResourceManager->AddShader("DebugDraw", new ShaderProgram("Data/Shaders/Box2DDebug.vert", "Data/Shaders/Box2DDebug.frag"));
+    m_ResourceManager->AddShader("WaterShader", new ShaderProgram("Data/Shaders/water.vert", "Data/Shaders/water.frag"));
 
     m_pPhysicsWorld = new PhysicsWorld2D(m_ResourceManager->GetShader("DebugDraw") );
 
@@ -86,7 +87,7 @@ void Game::Init()
 	Material* ColourMat = new Material(textShader, m_ResourceManager->GetTexture("CubeColours"));
 	m_ResourceManager->AddMaterial("CubeMaterial", ColourMat);
 
-    m_ResourceManager->AddMaterial("WaterMaterial", new Material(textShader, m_ResourceManager->GetTexture("WaterTexture")));
+    m_ResourceManager->AddMaterial("WaterMaterial", new Material(m_ResourceManager->GetShader("WaterShader"), m_ResourceManager->GetTexture("WaterTexture")));
 
 	m_pPhysicsScene->Init(this, m_ResourceManager, false);
 	m_pCubeScene->Init(this, m_ResourceManager, false);
@@ -158,12 +159,7 @@ void Game::Update(float deltaTime)
     if( m_pFramework->IsKeyDown( VK_F2 ) )
         wglSwapInterval( 1 );
 
-    //Update the scenes
-	// if (m_pPhysicsScene->GetIsActive())
-	//	m_pPhysicsScene->Update(deltaTime);
-	//
-	//if (m_pCubeScene->GetIsActive())
-	//	m_pCubeScene->Update(deltaTime);
+    //Update the active scene
 	if (ActiveScene != nullptr)
 		ActiveScene->Update(deltaTime);
 
@@ -230,7 +226,7 @@ Mesh* Game::CreateNewCubeMesh(const char* name, const vec3& size)
 Mesh* Game::CreateNewPlaneMesh(const char* name, const vec2& size, const ivec2& vertcount, const vec2& offset)
 {
 	Mesh* planeMesh = new Mesh();
-	planeMesh->CreatePlane(size, vertcount, offset);
+	planeMesh->CreateZPlane(size, vertcount, offset);
 
 	m_ResourceManager->AddMesh(name, planeMesh);
 
@@ -250,16 +246,12 @@ void Game::SetGLFlags(flagSize& newFlags)
 void Game::ChangeGLPolygonMode()
 {
 	MyGLFlags = (MyGLFlags ^ 1);
-	//In theory I can call SetGLFlags now and pass in this as a new flag
-	//(MyGLFlags & 1) ? glPolygonMode(GL_FRONT_AND_BACK, GL_LINE) : glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
 	SetGLFlags(MyGLFlags);
 }
 
 void Game::ChangeGLCullMode()
 {
 	MyGLFlags = (MyGLFlags ^ 2);
-	//In theory I can call SetGLFlags now and pass in this as a new flag
-	//(MyGLFlags & 2) ? glCullFace(GL_FRONT) : glCullFace(GL_BACK);
 	SetGLFlags(MyGLFlags);
 }
 

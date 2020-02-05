@@ -25,12 +25,18 @@ public:
     void Init(VertexFormat* pVerts, unsigned int numVerts, GLenum primitiveType);
     void Draw(Camera* pCamera, vec3 pos, Material* pMaterial);
 
+    void SetUniformMatrix(const char* name, const mat4& matrix);
+
+    void SetUniform1f(const char* name, const float& num);
+
 
     void CreateBox(vec2 size, vec2 offset);
 
 	void CreateCube(vec3 size);
 
-	void CreatePlane(vec2 size, ivec2 vertcount, vec2 offset = vec2(0,0));
+	void CreateYPlane(vec2 size, ivec2 vertcount, vec2 offset = vec2(0,0)); //Create a plane on the Y axis
+
+    void CreateZPlane(vec2 size, ivec2 vertcount, vec2 offset = vec2(0, 0)); //Create plane on the Z
 
     mat4 m_EditableWorldMat;
 };
