@@ -10,12 +10,22 @@ namespace fw
     {
         virtual void BeginContact(b2Contact* contact) override
         {
+            /*TODO
+               void* pUserDataA Get FixtureA->GEtBody->Getuser data
+               void* userdataB GetFixtureB GetBody GetUSerData();
 
+               Send event to the game
+
+               CollisionEvent pEvent = new CollisionEvent( userDataA, user data b, world normal
+
+               Framework-> Get event manager -> Add Event // NEed to add a framework
+
+              */
         }
 
         virtual void EndContact(b2Contact* contact) override
         {
-
+            //Probably gotta send an event back TODO
         }
     };
 

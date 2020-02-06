@@ -5,8 +5,9 @@ Clean up box2d, make new class and include there so game doesn't know. Maybe
 Load scenes from jSon
 	Need to change a lot of my code around
 
-Get debug draw working
-
-Change scenes from imgui
 
 Clean up what is suggested from the slides
+
+Create joint wrapper for Box2D
+
+Pass around a framework* throught the physics manager
