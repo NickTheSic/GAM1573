@@ -33,6 +33,8 @@ void BaseScene::Init(Game* game, ResourceManager* pResourceManager,bool active)
     m_pGame = game;
     bIsActive = active;
     bIsActive ? ActivateScene() : DeactivateScene();
+
+    if (ActiveCamera == nullptr) ActiveCamera = new Camera(this, vec3(0, 1, -5));
 }
 
 void BaseScene::Draw()
@@ -59,6 +61,11 @@ void BaseScene::Update(float delta)
 			go->Update(delta);
 	}
 
+    if (ActiveCamera)
+    {
+        ActiveCamera->Update(delta);
+    }
+
     if (m_pPhysicsWorld)
     {
         m_pPhysicsWorld->Update(delta);
@@ -67,10 +74,18 @@ void BaseScene::Update(float delta)
 
 void BaseScene::OnEvent(fw::Event* pEvent)
 {
-	//for (GameObject* go : m_pGameObjects)
-	//{
-	//
-	//}
+	for (GameObject* go : m_pGameObjects)
+	{
+        if (go->GetActive()) 
+        {
+            go->OnEvent(pEvent);
+        }
+	}
+
+    if (ActiveCamera)
+    {
+        ActiveCamera->OnEvent(pEvent);
+    }
 }
 
 void BaseScene::LoadFromFile(const char* filename, Game* game, bool active)
@@ -177,6 +192,16 @@ GameObject* BaseScene::AddGameObject(GameObject* NewGameObject)
 {
     m_pGameObjects.push_back(NewGameObject);
     return NewGameObject;
+}
+
+void BaseScene::RemoveGameObject(GameObject* removedObject)
+{
+    //assert(std::find<GameObject*>S(m_pGameObjects.begin(), m_pGameObjects.end(), removedObject) != false); //Objects exist
+    //
+    //auto it = std::find<GameObject*>(m_pGameObjects.begin, m_pGameObjects.end(), removedObject);
+    //
+    //
+    //assert() //Object still exists
 }
 
 void BaseScene::ClearObjects()

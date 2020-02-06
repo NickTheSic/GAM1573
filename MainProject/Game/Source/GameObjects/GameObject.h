@@ -6,6 +6,8 @@ class BaseScene;
 class Camera;
 class Material;
 
+template <class t> class ObjectPool;
+
 class GameObject
 {
 protected:
@@ -13,6 +15,7 @@ protected:
     Mesh* m_pMesh;
 	Material* m_pMaterial;
     fw::IPhysicsBody* m_pPhysicsBody;
+    ObjectPool<GameObject*>* m_OwningPool = nullptr;
 
     vec3 m_Position;
 
@@ -35,6 +38,8 @@ public:
     virtual void Update(float deltaTime);
     virtual void Draw(Camera* pCamera);
 
+    virtual void OnEvent(fw::Event* pEvent);
+
     void SetActive(bool active) { bIsActive = active; }
     inline bool GetActive() { return bIsActive; }
 
@@ -47,6 +52,8 @@ public:
 
     virtual bool IsColliding(GameObject* pOtherGameObject);
     virtual void OnCollision(GameObject* pOtherGameObject);
+
+    void ObjectPoolOwner(ObjectPool<GameObject*>* owningPool);
 
 	Mesh* GetMesh() { return m_pMesh; }
 };

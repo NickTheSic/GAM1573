@@ -53,6 +53,20 @@ void Camera::Update(float delta)
     m_ViewMatrix.CreateLookAtView(m_Position, Vector3(0, 1, 0), m_LookAt);
 }
 
+void Camera::OnEvent(fw::Event* pEvent)
+{
+    if (pEvent->GetType() == "InputEvent")
+    {
+        InputEvent* pIE = (InputEvent*)pEvent;
+        if (pIE->GetState() == InputState::MouseWheel && pIE->GetDevice() == InputDevice::Mouse)
+        {
+            float i = pIE->GetMouseWheel();
+            Clamp(i, -1, 1);
+            m_Position.z += i;
+        }
+    }
+}
+
 void Camera::SetFollowObject(GameObject* followObj)
 {
     if (followObj != nullptr)

@@ -30,38 +30,24 @@ void CubeScene::Init(Game* game, ResourceManager* pResourceManager, bool active)
 	m_pCube = AddGameObject(new GameObject(this, "Cube", vec3(0, 0, 0), vec3(0, 0, 0), vec3(0, 0, 0), cube, pResourceManager->GetMaterial("CubeMaterial")));
 
 	ActiveCamera = new Camera(this, vec3(5,0,0), 80,1);
+
+    BaseScene::Init(game, pResourceManager, active);
 }
 
 void CubeScene::OnEvent(fw::Event* pEvent)
 {
+    BaseScene::OnEvent(pEvent);
+
     if (pEvent->GetType() == "InputEvent")
     {
-       // InputEvent* iEvent = (InputEvent*)pEvent;
-       // if (iEvent->GetKeyCode() == 'W')
-       // {
-       //     vec3 pos = ActiveCamera->GetPosition();
-       //     pos.z += 0.01;
-       //     ActiveCamera->SetPosition(pos);
-       // }
-      // InputEvent* pIE = (InputEvent*)pEvent;
-      // int x = pIE->GetPosition().x;
-      // int y = pIE->GetPosition().y;
-      // //x -= prevX;
-      // //y -= prevY;
-      // m_pCube->GetMesh()->m_EditableWorldMat.Rotate(1, x /200, y/200 , 1);
-       //prevX = x;
-       //prevY = y;
+
     }
 }
 
 void CubeScene::ActivateScene()
 {
 	BaseScene::ActivateScene();
-	//glEnable(GL_DEPTH_TEST);
-	//glEnable(GL_CULL_FACE);
-    //SceneGLFlags = 4;
-   // m_pGame->SetGLFlags(SceneGLFlags);
-	//glCullFace(GL_BACK);
+
 }
 
 void CubeScene::Update(float delta)

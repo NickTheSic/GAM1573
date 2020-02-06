@@ -32,17 +32,18 @@ void WaterScene::Init(Game* game, ResourceManager* pResourceManager, bool active
 	m_pPlane = AddGameObject(new GameObject(this, "Plane", vec3(0, 0, 0), vec3(0, 0, 0), vec3(0, 0, 0), plane, pResourceManager->GetMaterial("WaterMaterial")));
 
 	ActiveCamera = new Camera(this, vec3(0, 10, -5));
+
+    BaseScene::Init(game, pResourceManager, active);
 }
 
 void WaterScene::Update(float delta)
 {
 	BaseScene::Update(delta);
-    ActiveCamera->Update(delta);
 }
 
 void WaterScene::OnEvent(fw::Event* pEvent)
 {
-
+    BaseScene::OnEvent(pEvent);
 }
 
 void WaterScene::ActivateScene()

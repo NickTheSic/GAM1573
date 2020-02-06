@@ -12,6 +12,7 @@
 #include "Scenes/CubeScene.h"
 #include "Scenes/BaseScene.h"
 #include "Scenes/WaterScene.h"
+#include "Scenes/BoxStacking.h"
 
 
 using namespace fw;
@@ -106,6 +107,11 @@ void Game::Init()
 	//m_Scenes.push_back(loadedSceneOne);
 	m_Scenes["LoadedScene1"] = loadedSceneOne;
 	m_SceneNames.push_back("LoadedScene1");
+
+    BaseScene* pStackScene = new BoxStacking();
+    pStackScene->Init(this, m_ResourceManager, false);
+    m_Scenes["StackingScene"] = pStackScene;
+    m_SceneNames.push_back("StackingScene");
 
     m_nSceneNumber = 0;
 

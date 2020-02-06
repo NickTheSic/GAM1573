@@ -29,6 +29,7 @@ public:
 	Game* GetGame();
 
     GameObject* AddGameObject(GameObject* NewGameObject);
+    void RemoveGameObject(GameObject* removedObject);
 
 	bool GetIsActive() { return bIsActive; }
 

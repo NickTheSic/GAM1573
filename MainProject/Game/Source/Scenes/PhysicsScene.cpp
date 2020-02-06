@@ -37,8 +37,6 @@ void PhysicsScene::Init(Game* pGame, ResourceManager* pResourceManager, bool isA
 	m_pPlayer->MakeBox(vec2(1, 1));
 
     BaseScene::Init(pGame, pResourceManager, isActive);
-
-	ActivateScene();
 }
 
 void PhysicsScene::Update(float delta)
@@ -54,15 +52,10 @@ void PhysicsScene::Update(float delta)
 void PhysicsScene::ActivateScene()
 {
 	BaseScene::ActivateScene();
-	//glDisable(GL_DEPTH_TEST);
-	//glEnable(GL_CULL_FACE);
-
-	//SceneGLFlags = 0;
-	//m_pGame->SetGLFlags(SceneGLFlags);
-	//glCullFace(GL_BACK);
 }
 
 void PhysicsScene::OnEvent(fw::Event* pEvent)
 {
+    BaseScene::OnEvent(pEvent);
 	m_pPlayerController->OnEvent(pEvent);
 }

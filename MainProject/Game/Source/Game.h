@@ -27,8 +27,6 @@ protected:
 
     ResourceManager* m_ResourceManager;
 
-    //IPhysicsWorld* m_pPhysicsWorld;
-
     flagSize MyGLFlags = 0;
     // 1 = Polygon as Line or Fill
     //2 = Cull front or back face

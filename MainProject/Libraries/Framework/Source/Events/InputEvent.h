@@ -16,6 +16,7 @@ namespace fw
         Pressed,
         Released,
         Moved,
+        MouseWheel,
     };
 
     class InputEvent : public Event
@@ -27,6 +28,7 @@ namespace fw
         {
             int m_KeyCode;
             int m_MouseButtonID;
+            int m_MouseWheel;
         };
         Vector2Int m_Position;
 
@@ -45,6 +47,13 @@ namespace fw
             m_MouseButtonID = mouseButtonID;
             m_Position = position;
         }
+       
+        InputEvent(InputDevice device, InputState state, int mouseWheel)
+        {
+            m_Device = InputDevice::Mouse;
+            m_State = state;
+            m_MouseWheel = mouseWheel;
+        }
 
         virtual std::string GetType() { return "InputEvent"; }
 
@@ -52,6 +61,7 @@ namespace fw
         InputState GetState() { return m_State; }
         int GetKeyCode() { return m_KeyCode; };
         int GetMouseButtonID() { return m_MouseButtonID; };
+        int GetMouseWheel() { return m_MouseWheel; };
         Vector2Int GetPosition() { return m_Position; };
     };
 

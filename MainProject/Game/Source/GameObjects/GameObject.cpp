@@ -18,7 +18,6 @@ GameObject::GameObject(BaseScene* pScene, std::string name, vec3 pos, vec3 rot, 
 , m_pPhysicsBody (nullptr)
 {
     bIsActive = false;
-    //m_pMesh->m_EditableWorldMat.CreateSRT(vec3(1, 1, 1), vec3(1, 1, 1), position);
     if (m_pMesh != nullptr) m_pMesh->m_EditableWorldMat.CreateSRT(1, 0, pos);
 }
 
@@ -41,6 +40,11 @@ void GameObject::Draw(Camera* pCamera)
 {
 	if( m_pMesh != 0 )
         m_pMesh->Draw( pCamera, m_Position, m_pMaterial );
+}
+
+void GameObject::OnEvent(fw::Event* pEvent)
+{
+
 }
 
 void GameObject::CreatePhysicsBody(bool isDynamic)
@@ -66,4 +70,9 @@ bool GameObject::IsColliding(GameObject* pOtherGameObject)
 
 void GameObject::OnCollision(GameObject* pOtherGameObject)
 {
+}
+
+void GameObject::ObjectPoolOwner(ObjectPool<GameObject*>* owningPool)
+{
+    m_OwningPool = owningPool;
 }

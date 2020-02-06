@@ -4,6 +4,7 @@
 #include "GameObject.h"
 
 class BaseScene;
+class fw::Event;
 
 class Camera : public GameObject
 {
@@ -23,6 +24,8 @@ public:
     ~Camera();
 
     void Update(float delta) override;
+
+    virtual void OnEvent(fw::Event* pEvent) override;
 
     void SetFollowObject(GameObject* followObj);
 

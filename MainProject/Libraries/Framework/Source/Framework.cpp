@@ -520,6 +520,13 @@ namespace fw
                 pFramework->ResizeWindow( LOWORD(lParam), HIWORD(lParam) );
             }
             return 0;
+
+        case WM_MOUSEWHEEL:
+            {
+                int scroll = GET_WHEEL_DELTA_WPARAM(wParam);
+                InputEvent* pEvent = new InputEvent(InputDevice::Mouse, InputState::MouseWheel, scroll);
+                pFramework->m_pEventManager->AddEventToQueue( pEvent );
+            }
         }
 
         // Pass all unhandled messages to DefWindowProc.

@@ -26,7 +26,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
     ScreenSizeWidth /= 1.5;
     ScreenSizeHeight /= 1.5;
-
+    
     pFramework->Init(ScreenSizeWidth, ScreenSizeHeight);
     pFramework->Run( pGame );
     pFramework->Shutdown();
