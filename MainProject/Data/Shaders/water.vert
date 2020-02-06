@@ -22,7 +22,7 @@ void main()
 	vec4 worldPosition = u_WorldMatrix * objectSpacePosition;
 
 	worldPosition.y += sin(u_Time + a_Position.x) * 0.8;
-	//worldPosition.z += sin(u_Time + pos.z);
+	worldPosition.z += sin(u_Time + pos.z);
 
     vec4 viewPos = u_ViewMatrix* worldPosition;
 	vec4 clipPos = u_ProjectionMatrix * viewPos;

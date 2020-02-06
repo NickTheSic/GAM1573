@@ -44,7 +44,7 @@ void BaseScene::Draw()
 		if (go->GetActive())
 			go->Draw(ActiveCamera);
 	}
-
+	
     if (m_pPhysicsWorld) 
     {
         m_pPhysicsWorld->DrawDebugData(&ActiveCamera->GetViewMatrix(), &ActiveCamera->GetProjectionMatrix());

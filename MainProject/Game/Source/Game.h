@@ -20,9 +20,10 @@ protected:
     PhysicsScene* m_pPhysicsScene;
 	class CubeScene* m_pCubeScene;
 	class WaterScene* m_WaterScene;
-    std::vector<BaseScene*> m_Scenes;
+    std::map<std::string, BaseScene*> m_Scenes;
 
 	int m_nSceneNumber;
+	std::vector<std::string> m_SceneNames; //I don't want to completly change my code right now but also add maps
 
     ResourceManager* m_ResourceManager;
 

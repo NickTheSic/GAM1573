@@ -14,7 +14,7 @@ typedef fw::IPhysicsWorld IPhysicsWorld;
 typedef fw::ShaderProgram ShaderProgram;
 typedef fw::Texture Texture;
 
-typedef char flagSize;
+typedef char flagSize; //Custom type in case I start using more than 8 bytes of a char
 
 static int ScreenSizeWidth;
 static int ScreenSizeHeight;

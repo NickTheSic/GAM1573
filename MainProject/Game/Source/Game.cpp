@@ -38,7 +38,7 @@ Game::~Game()
 {
     for (auto bs : m_Scenes)
     {
-        delete bs;
+        delete bs.second;
     }
     m_Scenes.clear();
 
@@ -91,17 +91,25 @@ void Game::Init()
 	m_WaterScene->Init(this, m_ResourceManager, false);
 
 
-    m_Scenes.push_back(m_pPhysicsScene);
-    m_Scenes.push_back(m_pCubeScene);
-    m_Scenes.push_back(m_WaterScene);
+    //m_Scenes.push_back(m_pPhysicsScene);
+	m_Scenes["PhysicsScene"] = m_pPhysicsScene;
+	m_SceneNames.push_back("PhysicsScene");
+    //m_Scenes.push_back(m_pCubeScene);
+	m_Scenes["CubeScene"] = m_pCubeScene;
+	m_SceneNames.push_back("CubeScene");
+    //m_Scenes.push_back(m_WaterScene);
+	m_Scenes["WaterScene"] = m_WaterScene;
+	m_SceneNames.push_back("WaterScene");
 
 	BaseScene* loadedSceneOne = new BaseScene();
 	loadedSceneOne->LoadFromFile("Data/JSON/SimpleB2D.json", this, false);
-	m_Scenes.push_back(loadedSceneOne);
+	//m_Scenes.push_back(loadedSceneOne);
+	m_Scenes["LoadedScene1"] = loadedSceneOne;
+	m_SceneNames.push_back("LoadedScene1");
 
     m_nSceneNumber = 0;
 
-	ActiveScene = m_Scenes[m_nSceneNumber];
+	ActiveScene = m_Scenes[m_SceneNames[m_nSceneNumber]];
 	ActiveScene->ActivateScene();
 
 }
@@ -117,7 +125,7 @@ void Game::OnEvent(Event* pEvent)
 			ActiveScene->DeactivateScene();
             m_nSceneNumber++;
             if (m_nSceneNumber >= m_Scenes.size()) m_nSceneNumber = 0;
-            ActiveScene = m_Scenes[m_nSceneNumber];
+            ActiveScene = m_Scenes[m_SceneNames[m_nSceneNumber]];
 			ActiveScene->ActivateScene();
 		}
 		if (iEvent->GetKeyCode() == 'O' && iEvent->GetState() == InputState::Pressed)
@@ -125,7 +133,7 @@ void Game::OnEvent(Event* pEvent)
 			ActiveScene->DeactivateScene();
             m_nSceneNumber--;
             if (m_nSceneNumber < 0) m_nSceneNumber = m_Scenes.size() - 1;
-            ActiveScene = m_Scenes[m_nSceneNumber];
+            ActiveScene = m_Scenes[m_SceneNames[m_nSceneNumber]];
 			ActiveScene->ActivateScene();
 		}
         if (iEvent->GetKeyCode() == 'L' && iEvent->GetState() == InputState::Pressed)
@@ -170,7 +178,7 @@ void Game::Update(float deltaTime)
 			m_nSceneNumber = 0;
 
 		ActiveScene->DeactivateScene();
-		ActiveScene = m_Scenes[m_nSceneNumber];
+		ActiveScene = m_Scenes[m_SceneNames[m_nSceneNumber]];
 		ActiveScene->ActivateScene();
 	}
 }
@@ -277,4 +285,22 @@ void Game::ImGuiDisplayInformation()
 	ImGui::Text("Flags Number: %i", MyGLFlags);
 
 	ImGui::End();
+
+	ImGui::Begin("Scene Selection");
+
+	int nameIndex = 0;
+	for (std::string name : m_SceneNames)
+	{
+		const char* n = name.c_str();
+		if (ImGui::Button(n))
+		{
+			m_Scenes[n];
+			m_nSceneNumber = nameIndex;
+		}
+
+		nameIndex++; //Increment it after we check
+	}
+
+	ImGui::End();
+
 }
