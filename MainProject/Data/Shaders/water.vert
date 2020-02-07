@@ -10,6 +10,8 @@ uniform mat4 u_ProjectionMatrix;
 uniform float u_Time;
 uniform float u_Amplitude;
 
+uniform vec3 u_RipplePositions[5];
+
 varying vec2 v_UV;
 varying float v_WaveHeight;
 
