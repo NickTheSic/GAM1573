@@ -15,6 +15,8 @@ public:
 	virtual void ActivateScene();
 	virtual void DeactivateScene();
 
+	void DrawImGui();
+
 private:
 	class GameObject* m_pPlane;
 

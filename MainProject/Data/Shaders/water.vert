@@ -11,9 +11,12 @@ uniform float u_Time;
 uniform float u_Amplitude;
 
 uniform vec3 u_RipplePositions[5];
+uniform float u_HitTime[5];
+uniform float u_RippleRadius;
 
 varying vec2 v_UV;
 varying float v_WaveHeight;
+
 
 void main()
 {
@@ -23,8 +26,8 @@ void main()
     vec4 objectSpacePosition = vec4(a_Position,1);
 	vec4 worldPosition = u_WorldMatrix * objectSpacePosition;
 
-	worldPosition.y += sin(u_Time + a_Position.x) * 0.8;
-	worldPosition.z += sin(u_Time + pos.z);
+	worldPosition.y += sin(u_Time + a_Position.x) * u_Amplitude;
+	//worldPosition.z += sin(u_Time + pos.z);
 
     vec4 viewPos = u_ViewMatrix* worldPosition;
 	vec4 clipPos = u_ProjectionMatrix * viewPos;

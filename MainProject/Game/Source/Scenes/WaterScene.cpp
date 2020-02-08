@@ -11,7 +11,7 @@ using namespace fw;
 WaterScene::WaterScene()
 {
 	angle = 0;
-	SceneGLFlags = 1;
+	SceneGLFlags = 4;
 }
 
 WaterScene::~WaterScene()
@@ -39,6 +39,10 @@ void WaterScene::Init(Game* game, ResourceManager* pResourceManager, bool active
 void WaterScene::Update(float delta)
 {
 	BaseScene::Update(delta);
+
+	DrawImGui();
+
+
 }
 
 void WaterScene::OnEvent(fw::Event* pEvent)
@@ -54,4 +58,13 @@ void WaterScene::ActivateScene()
 void WaterScene::DeactivateScene()
 {
 	BaseScene::DeactivateScene();
+}
+
+void WaterScene::DrawImGui()
+{
+	ImGui::Begin("Water Scene");
+
+	ImGui::DragFloat("Amplitude", &WATERSCENE_AMPLITUDE, 0.25f); //Using a global variable in GamePCH since I'm not sure how else to add things to the shader
+
+	ImGui::End();
 }

@@ -108,6 +108,12 @@ void Mesh::Draw(Camera* pCamera, vec3 pos, Material* pMaterial)
 		glUniformMatrix4fv(uProjectionMatrix, 1, false, &proj.m11);
     }
 
+	GLint uAmplitude = glGetUniformLocation(Program, "u_Amplitude");
+	if (uAmplitude != -1)
+	{
+		glUniform1f(uAmplitude, WATERSCENE_AMPLITUDE);
+	}
+
     GLint uTime = glGetUniformLocation(Program, "u_Time");
     if (uTime != -1)
     {

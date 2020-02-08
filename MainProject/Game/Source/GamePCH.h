@@ -19,6 +19,8 @@ typedef char flagSize; //Custom type in case I start using more than 8 bytes of 
 static int ScreenSizeWidth;
 static int ScreenSizeHeight;
 
+static float WATERSCENE_AMPLITUDE = 1;
+
 #define SafeDelete(p) do{ if (p != nullptr){delete p;} p = nullptr;} while(false);
 
 #endif //__GamePCH_H__
