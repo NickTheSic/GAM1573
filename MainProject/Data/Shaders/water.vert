@@ -26,10 +26,31 @@ void main()
 	// do something with distance to get the hieght of the point
 	// add to world position y
 
+	float yRipple = 0;
+
+	vec3 ripple = vec3(5,0,5);
+
+	float z = ripple.z - pos.z;
+	float x = ripple.x - pos.x;
+	float radius = 5;
+
+	if ( (z*z) + (x*x) < radius * radius)
+	{
+		float dZ = z*z;
+		float dX = x*x;
+		yRipple = (radius * radius) - (dZ + dX);
+		yRipple /= radius;
+	}
+
     vec4 objectSpacePosition = vec4(a_Position,1);
 	vec4 worldPosition = u_WorldMatrix * objectSpacePosition;
 
-	worldPosition.y += sin(u_Time + a_Position.x) * 0.8;// u_Amplitude;
+	worldPosition.y += sin(u_Time + a_Position.x) * 0.5;// u_Amplitude;
+
+	if (yRipple != 0)
+		{
+		worldPosition.y += sin(u_Time + yRipple);
+		}
 	//worldPosition.z += sin(u_Time + pos.z);
 
     vec4 viewPos = u_ViewMatrix* worldPosition;
