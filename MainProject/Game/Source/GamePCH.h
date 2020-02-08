@@ -1,5 +1,4 @@
-#ifndef __GamePCH_H__
-#define __GamePCH_H__
+#pragma once
 
 #include "../../Libraries/Framework/Source/FrameworkPCH.h"
 
@@ -16,11 +15,9 @@ typedef fw::Texture Texture;
 
 typedef char flagSize; //Custom type in case I start using more than 8 bytes of a char
 
-static int ScreenSizeWidth;
-static int ScreenSizeHeight;
-
-static float WATERSCENE_AMPLITUDE = 1;
+int ScreenSizeWidth;
+int ScreenSizeHeight;
 
 #define SafeDelete(p) do{ if (p != nullptr){delete p;} p = nullptr;} while(false);
 
-#endif //__GamePCH_H__
+

@@ -38,6 +38,7 @@ void GameObject::Update(float deltaTime)
 
 void GameObject::Draw(Camera* pCamera)
 {
+	//TODO: Change how draw works
 	if( m_pMesh != 0 )
         m_pMesh->Draw( pCamera, m_Position, m_pMaterial );
 }

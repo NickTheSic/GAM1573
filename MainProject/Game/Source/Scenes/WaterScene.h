@@ -12,6 +12,8 @@ public:
 	virtual void Update(float delta);
 	virtual void OnEvent(fw::Event* pEvent);
 
+	virtual void Draw() override;
+
 	virtual void ActivateScene();
 	virtual void DeactivateScene();
 

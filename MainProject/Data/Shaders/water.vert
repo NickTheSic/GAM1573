@@ -20,13 +20,16 @@ varying float v_WaveHeight;
 
 void main()
 {
-
 	vec3 pos = a_Position;
-	
+
+	// Get distance from the ripple position and this position
+	// do something with distance to get the hieght of the point
+	// add to world position y
+
     vec4 objectSpacePosition = vec4(a_Position,1);
 	vec4 worldPosition = u_WorldMatrix * objectSpacePosition;
 
-	worldPosition.y += sin(u_Time + a_Position.x) * u_Amplitude;
+	worldPosition.y += sin(u_Time + a_Position.x) * 0.8;// u_Amplitude;
 	//worldPosition.z += sin(u_Time + pos.z);
 
     vec4 viewPos = u_ViewMatrix* worldPosition;

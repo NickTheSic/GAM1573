@@ -1,5 +1,4 @@
-#ifndef __Mesh_H__
-#define __Mesh_H__
+#pragma once
 
 #include "VertexFormat.h"
 
@@ -29,7 +28,6 @@ public:
 
     void SetUniform1f(const char* name, const float& num);
 
-
     void CreateBox(vec2 size, vec2 offset);
 
 	void CreateCube(vec3 size);
@@ -41,4 +39,4 @@ public:
     mat4 m_EditableWorldMat;
 };
 
-#endif //__Mesh_H__
+

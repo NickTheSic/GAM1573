@@ -1,10 +1,11 @@
 #include "GamePCH.h"
+
+#include "Base/Mesh.h"
 #include "WaterScene.h"
 #include "Base/ResourceManager.h"
 #include "Game.h"
 #include "GameObjects/GameObject.h"
 #include "GameObjects/Camera.h"
-#include "Base/Mesh.h"
 
 using namespace fw;
 
@@ -42,12 +43,17 @@ void WaterScene::Update(float delta)
 
 	DrawImGui();
 
-
 }
 
 void WaterScene::OnEvent(fw::Event* pEvent)
 {
     BaseScene::OnEvent(pEvent);
+}
+
+void WaterScene::Draw()
+{
+	//TODO: Come back here and change things
+	BaseScene::Draw();
 }
 
 void WaterScene::ActivateScene()
@@ -64,7 +70,7 @@ void WaterScene::DrawImGui()
 {
 	ImGui::Begin("Water Scene");
 
-	ImGui::DragFloat("Amplitude", &WATERSCENE_AMPLITUDE, 0.25f); //Using a global variable in GamePCH since I'm not sure how else to add things to the shader
+	//ImGui::DragFloat("Amplitude", &WATER_SCENE_AMPLITUDE, 0.25f); //Using a global variable in GamePCH since I'm not sure how else to add things to the shader
 
 	ImGui::End();
 }

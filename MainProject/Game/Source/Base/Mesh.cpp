@@ -111,7 +111,7 @@ void Mesh::Draw(Camera* pCamera, vec3 pos, Material* pMaterial)
 	GLint uAmplitude = glGetUniformLocation(Program, "u_Amplitude");
 	if (uAmplitude != -1)
 	{
-		glUniform1f(uAmplitude, WATERSCENE_AMPLITUDE);
+		//glUniform1f(uAmplitude, WATER_SCENE_AMPLITUDE);
 	}
 
     GLint uTime = glGetUniformLocation(Program, "u_Time");
