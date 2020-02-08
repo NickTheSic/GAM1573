@@ -31,10 +31,12 @@ protected:
     // 1 = Polygon as Line or Fill
     //2 = Cull front or back face
     //4 = Depth maybe?
+	//8 = CullFaceEnabled
 
     void ChangeGLPolygonMode(); //Lines or Fill
     void ChangeGLCullMode(); //Which face to cull
     void ChangeGLDepthTest(); //Depth test on or off
+	void ChangeCullEnabled(); //If we cull faces
 
     void ImGuiDisplayInformation();
 

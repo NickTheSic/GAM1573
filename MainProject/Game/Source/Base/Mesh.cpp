@@ -298,14 +298,13 @@ void Mesh::CreateZPlane(vec2 size, ivec2 vertcount, vec2 offset)
 
     std::vector<VertexFormat> formats;
 
-
     ColorByte red(255, 0, 0, 255); //A Default color
 
     for (int y = 0; y < vertcount.y; y++)
     {
         for (int x = 0; x < vertcount.x; x++)
         {
-            VertexFormat vf(vec3(x * xStep + offset.x, 0, y * yStep + offset.y), red, vec2((x * xStep) / size.x, (y * yStep) / size.y));
+            VertexFormat vf(vec3((x * xStep) - offset.x, 0, (y * yStep) - offset.y), red, vec2((x * xStep) / size.x, (y * yStep) / size.y));
             formats.push_back(vf);
         }
     }

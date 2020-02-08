@@ -28,7 +28,7 @@ void main()
 
 	float yRipple = 0;
 
-	vec3 ripple = vec3(5,0,5);
+	vec3 ripple = vec3(0,0,0);
 
 	float z = ripple.z - pos.z;
 	float x = ripple.x - pos.x;

@@ -65,7 +65,7 @@ void Game::Init()
 
     // Create our meshes.
 	CreateNewBoxMesh("Box", vec2(1, 1));
-	CreateNewBoxMesh("GroundBox", vec2(5, 2), vec2(0, 1.5));
+	CreateNewBoxMesh("GroundBox", vec2(5, 2), vec2(0, 1));
 
     // Load our textures.
     m_ResourceManager->AddTexture("MegaMan", new Texture( "Data/Textures/Megaman.png" ));
@@ -246,6 +246,7 @@ void Game::SetGLFlags(flagSize& newFlags)
 	(MyGLFlags & 1) ? glPolygonMode(GL_FRONT_AND_BACK, GL_LINE) : glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
 	(MyGLFlags & 2) ? glCullFace(GL_FRONT) : glCullFace(GL_BACK);
 	(MyGLFlags & 4) ? glEnable(GL_DEPTH_TEST) : glDisable(GL_DEPTH_TEST);
+	(MyGLFlags & 8) ? glEnable(GL_CULL_FACE) : glDisable(GL_CULL_FACE);
 }
 
 
@@ -264,6 +265,12 @@ void Game::ChangeGLCullMode()
 void Game::ChangeGLDepthTest()
 {
 	MyGLFlags = (MyGLFlags ^ 4);
+	SetGLFlags(MyGLFlags);
+}
+
+void Game::ChangeCullEnabled()
+{
+	MyGLFlags = (MyGLFlags ^ 8);
 	SetGLFlags(MyGLFlags);
 }
 
@@ -286,6 +293,11 @@ void Game::ImGuiDisplayInformation()
 	if (ImGui::Button("Change Depth Test"))
 	{
 		ChangeGLDepthTest();
+	}
+
+	if (ImGui::Button("Change Cull Face Enabled"))
+	{
+		ChangeCullEnabled();
 	}
 
 	ImGui::Text("Flags Number: %i", MyGLFlags);
