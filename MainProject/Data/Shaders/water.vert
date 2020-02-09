@@ -43,6 +43,8 @@ void main()
 		float x = ripple[rip].x - pos.x;
 		float radius = 8;
 
+		//Close it is the smaller the distance
+
 		if ( (z*z) + (x*x) < radius * radius)
 		{
 			float dZ = z*z;
@@ -50,13 +52,13 @@ void main()
 			float dist = (radius * radius) - (dZ + dX);
 			dist = sqrt(dist);
 
-			yRipple = (dist / radius);
+			yRipple = (1/dist / radius);
 
-			worldPosition.y += (dist / radius) * sin( 3 * u_Time + yRipple * 10 );
+			worldPosition.y += (1/dist ) * sin( 4 * u_Time + yRipple * ( 10 / dist ) );
 		}
 	}
 
-	worldPosition.y -= cos(u_Time + a_Position.x) * 0.5;// u_Amplitude;
+	//worldPosition.y -= cos(u_Time + a_Position.x) * 0.5;// u_Amplitude;
 
 	//worldPosition.y += cos(u_Time + pos.z);
 
