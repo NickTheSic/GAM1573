@@ -86,45 +86,21 @@ void Mesh::Draw(Camera* pCamera, vec3 pos, Material* pMaterial)
     // Enable shader and setup uniforms.
     glUseProgram( Program );
 
-    GLint uWorldMatrix = glGetUniformLocation(Program, "u_WorldMatrix" );
-    if(uWorldMatrix != -1 )
-    {
-        glUniformMatrix4fv(uWorldMatrix, 1, false, &m_EditableWorldMat.m11);
-    }
+    SetUniformMatrix(Program, "u_WorldMatrix", m_EditableWorldMat);
 
-	GLint uViewMatrix = glGetUniformLocation(Program, "u_ViewMatrix");
-	if (uViewMatrix != -1)
-	{
-		mat4 mat;
-        mat = pCamera->GetViewMatrix();
-		glUniformMatrix4fv(uViewMatrix, 1, false, &mat.m11);
-	}
+    SetUniformMatrix(Program, "u_ViewMatrix", pCamera->GetViewMatrix());
 
-    GLint uProjectionMatrix = glGetUniformLocation(Program, "u_ProjectionMatrix" );
-    if(uProjectionMatrix != -1 )
-    {
-		mat4 proj;
-        proj = pCamera->GetProjectionMatrix();
-		glUniformMatrix4fv(uProjectionMatrix, 1, false, &proj.m11);
-    }
+    SetUniformMatrix(Program, "u_ProjectionMatrix", pCamera->GetProjectionMatrix());
 
-	GLint uAmplitude = glGetUniformLocation(Program, "u_Amplitude");
-	if (uAmplitude != -1)
-	{
-		//glUniform1f(uAmplitude, WATER_SCENE_AMPLITUDE);
-	}
+    SetUniform1f(Program, "u_Amplitude", 0.5f); //TODO: Set amplitude
 
-    GLint uTime = glGetUniformLocation(Program, "u_Time");
-    if (uTime != -1)
-    {
-        float t = fw::GetSystemTimeSinceGameStart();
-        glUniform1f(uTime, t);
-    }
+    SetUniform1f(Program, "u_Time", fw::GetSystemTimeSinceGameStart());
 
     // Setup the texture.
     int textureUnit = 0;
     glActiveTexture( GL_TEXTURE0 + textureUnit );
     glBindTexture( GL_TEXTURE_2D, pMaterial->GetTexture()->GetTextureID() );
+
     GLint uTexture = glGetUniformLocation( Program, "u_Texture" );
     if( uTexture != -1 )
     {
@@ -142,14 +118,24 @@ void Mesh::Draw(Camera* pCamera, vec3 pos, Material* pMaterial)
     }
 }
 
-void Mesh::SetUniformMatrix(const char* name, const mat4& matrix)
+void Mesh::SetUniformMatrix(GLuint program, const char* name, const mat4& matrix)
 {
     //TODO Setup reusuable code
+    GLint uLoc = glGetUniformLocation(program, name);
+    if (uLoc != -1)
+    {
+        glUniformMatrix4fv(uLoc, 1, false, &matrix.m11);
+    }
 }
 
-void Mesh::SetUniform1f(const char* name, const float& num)
+void Mesh::SetUniform1f(GLuint program, const char* name, const float& num)
 {
    //TODO Setup reuseable code
+    GLuint uloc = glGetUniformLocation(program, name);
+    if (uloc != -1)
+    {
+        glUniform1f(uloc, num);
+    }
 }
 
 void Mesh::CreateBox(vec2 size, vec2 offset)
@@ -180,10 +166,10 @@ void Mesh::CreateCube(vec3 size)
 	VertexFormat vertexAttributes[vf] =
 	{
 		//Bottom Face?
-		VertexFormat(vec3(-size.x / 2, -size.y / 2, -size.z / 2), red, vec2(0.f,0.f)),      //0
-		VertexFormat(vec3(-size.x / 2, -size.y / 2, size.z / 2), red, vec2(uvinc, 1.f)),        //1
+		VertexFormat(vec3(-size.x / 2, -size.y / 2, -size.z / 2), red, vec2(0,0.f)),      //0
+		VertexFormat(vec3(-size.x / 2, -size.y / 2, size.z / 2), red, vec2(0, 1.f)),        //1
 		VertexFormat(vec3(size.x / 2, -size.y / 2, size.z / 2), red, vec2(uvinc,1.f)),      //2
-		VertexFormat(vec3(size.x / 2, -size.y / 2, -size.z / 2), red, vec2(0.f,0.f)),       //3
+		VertexFormat(vec3(size.x / 2, -size.y / 2, -size.z / 2), red, vec2(uvinc,0.f)),       //3
 
 		//Front?
 		VertexFormat(vec3(-size.x / 2, -size.y / 2, size.z / 2), red, vec2(uvinc,0.f)),     //4

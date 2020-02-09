@@ -13,7 +13,7 @@ CubeScene::CubeScene()
 {
     Rot = xAngle = yAngle = zAngle = 0;
 	m_pCube = nullptr;
-    SceneGLFlags = 4;
+    SceneGLFlags = 12;
 }
 
 CubeScene::~CubeScene()
@@ -59,6 +59,8 @@ void CubeScene::Update(float delta)
     yAngle += 100 * delta;
     zAngle = delta * yAngle;
 
-    if (m_pCube != nullptr && m_pCube->GetMesh() != nullptr) 
-		m_pCube->GetMesh()->m_EditableWorldMat.Rotate(Rot, xAngle, yAngle, zAngle);
+    if (m_pCube != nullptr && m_pCube->GetMesh() != nullptr)
+    {
+        m_pCube->GetMesh()->m_EditableWorldMat.Rotate(Rot, xAngle, yAngle, zAngle);
+    }
 }
