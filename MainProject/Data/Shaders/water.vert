@@ -28,14 +28,15 @@ void main()
 
 	float yRipple = 0;
 
-	vec3 ripple[2];
-	ripple[0] = vec3(-1,-3,-5);
-	ripple[1] = vec3(1,3,5);
+	vec3 ripple[3];
+	ripple[0] = vec3(-1,0,-5);
+	ripple[1] = vec3(11,0,5);
+	ripple[2] = vec3 (17,0,19);
 
     vec4 objectSpacePosition = vec4(a_Position,1);
 	vec4 worldPosition = u_WorldMatrix * objectSpacePosition;
 
-		for (int rip = 0; rip < 2; rip++)
+		for (int rip = 0; rip < 3; rip++)
 	{
 
 		float z = ripple[rip].z - pos.z;
@@ -49,15 +50,15 @@ void main()
 			float dist = (radius * radius) - (dZ + dX);
 			dist = sqrt(dist);
 
-			yRipple = dist / radius;
+			yRipple = (dist / radius);
 
-			worldPosition.y += cos( 2 * u_Time + yRipple * 6);
+			worldPosition.y += (dist / radius) * sin( 3 * u_Time + yRipple * 10 );
 		}
 	}
 
-	//worldPosition.y += sin(u_Time + a_Position.x) * 0.5;// u_Amplitude;
+	worldPosition.y -= cos(u_Time + a_Position.x) * 0.5;// u_Amplitude;
 
-	//worldPosition.z += sin(u_Time + pos.z);
+	//worldPosition.y += cos(u_Time + pos.z);
 
     vec4 viewPos = u_ViewMatrix* worldPosition;
 	vec4 clipPos = u_ProjectionMatrix * viewPos;
