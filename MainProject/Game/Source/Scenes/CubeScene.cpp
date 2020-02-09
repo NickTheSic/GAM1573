@@ -13,7 +13,7 @@ CubeScene::CubeScene()
 {
     Rot = xAngle = yAngle = zAngle = 0;
 	m_pCube = nullptr;
-    SceneGLFlags = 4;
+    SceneGLFlags = 12;
 }
 
 CubeScene::~CubeScene()
@@ -25,7 +25,7 @@ void CubeScene::Init(Game* game, ResourceManager* pResourceManager, bool active)
 {
 	m_pGame = game;
 
-	Mesh* cube = m_pGame->CreateNewCubeMesh("CubeMesh", vec3(0.8f, 2.f, 1.3f));
+	Mesh* cube = m_pGame->CreateNewCubeMesh("CubeMesh", vec3(2.f, 2.f, 2.f));
 
 	m_pCube = AddGameObject(new GameObject(this, "Cube", vec3(0, 0, 0), vec3(0, 0, 0), vec3(0, 0, 0), cube, pResourceManager->GetMaterial("CubeMaterial")));
 
@@ -59,6 +59,8 @@ void CubeScene::Update(float delta)
     yAngle += 100 * delta;
     zAngle = delta * yAngle;
 
-    if (m_pCube != nullptr && m_pCube->GetMesh() != nullptr) 
-		m_pCube->GetMesh()->m_EditableWorldMat.Rotate(Rot, xAngle, yAngle, zAngle);
+    if (m_pCube != nullptr && m_pCube->GetMesh() != nullptr)
+    {
+        m_pCube->GetMesh()->m_EditableWorldMat.Rotate(Rot, xAngle, yAngle, zAngle);
+    }
 }
