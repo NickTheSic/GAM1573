@@ -52,9 +52,9 @@ void main()
 			float dist = (radius * radius) - (dZ + dX);
 			dist = sqrt(dist);
 
-			yRipple = (1/dist / radius);
+			yRipple = (dist / radius);
 
-			worldPosition.y += (1/dist ) * sin( 4 * u_Time + yRipple * ( 10 / dist ) );
+			worldPosition.y += (dist ) * sin( 4 * u_Time + yRipple * (  dist ) );
 		}
 	}
 

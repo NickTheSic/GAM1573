@@ -17,6 +17,8 @@ GameObject::GameObject(BaseScene* pScene, std::string name, vec3 pos, vec3 rot, 
 , m_Position( pos )
 , m_pPhysicsBody (nullptr)
 {
+    m_ObjectMatrix.CreateSRT(scale, rot, pos);
+
     bIsActive = false;
     if (m_pMesh != nullptr) m_pMesh->m_EditableWorldMat.CreateSRT(1, 0, pos);
 }
@@ -39,8 +41,10 @@ void GameObject::Update(float deltaTime)
 void GameObject::Draw(Camera* pCamera)
 {
 	//TODO: Change how draw works
-	if( m_pMesh != 0 )
-        m_pMesh->Draw( pCamera, m_Position, m_pMaterial );
+    if (m_pMesh != 0)
+    {
+        m_pMesh->Draw(pCamera, this, m_pMaterial);
+    }
 }
 
 void GameObject::OnEvent(fw::Event* pEvent)
@@ -55,7 +59,10 @@ void GameObject::CreatePhysicsBody(bool isDynamic)
 
 void GameObject::ApplyForce(vec3 dir, float force, vec3 origin)
 {
-    if (m_pPhysicsBody) m_pPhysicsBody->AddForce(dir * force, origin, true);
+    if (m_pPhysicsBody)
+    {
+        m_pPhysicsBody->AddForce(dir * force, origin, true);
+    }
 }
 
 void GameObject::MakeBox(vec3 size)

@@ -246,7 +246,7 @@ void Game::SetGLFlags(flagSize& newFlags)
 	(MyGLFlags & 1) ? glPolygonMode(GL_FRONT_AND_BACK, GL_LINE) : glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
 	(MyGLFlags & 2) ? glCullFace(GL_FRONT) : glCullFace(GL_BACK);
 	(MyGLFlags & 4) ? glEnable(GL_DEPTH_TEST) : glDisable(GL_DEPTH_TEST);
-	(MyGLFlags & 8) ? glEnable(GL_CULL_FACE) : glDisable(GL_CULL_FACE);
+    (MyGLFlags & 8) ? glDisable(GL_CULL_FACE) : glEnable(GL_CULL_FACE);
 }
 
 

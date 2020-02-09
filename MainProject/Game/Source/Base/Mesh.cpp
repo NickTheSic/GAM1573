@@ -48,7 +48,7 @@ void Mesh::Init(VertexFormat* pVerts, unsigned int numVerts, GLenum primitiveTyp
     Init( pVerts, numVerts, nullptr, 0, primitiveType, GL_STATIC_DRAW );
 }
 
-void Mesh::Draw(Camera* pCamera, vec3 pos, Material* pMaterial)
+void Mesh::Draw(Camera* pCamera, GameObject* pDrawObject, Material* pMaterial)
 {
     assert( m_PrimitiveType != -1 );
     assert( m_NumVerts != 0 );
@@ -87,6 +87,7 @@ void Mesh::Draw(Camera* pCamera, vec3 pos, Material* pMaterial)
     glUseProgram( Program );
 
     SetUniformMatrix(Program, "u_WorldMatrix", m_EditableWorldMat);
+    //SetUniformMatrix(Program, "u_WorldMatrix", *(pDrawObject->GetMatrix()));
 
     SetUniformMatrix(Program, "u_ViewMatrix", pCamera->GetViewMatrix());
 

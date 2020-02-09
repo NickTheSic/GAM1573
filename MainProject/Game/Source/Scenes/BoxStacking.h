@@ -12,9 +12,12 @@ public:
     void Init(Game* game, ResourceManager* pResourceManager, bool active = true) override;
 
     void Update(float delta) override;
+    void Draw() override;
 
     void ActivateScene() override;
     void DeactivateScene() override;
+
+    void ImGuiDisplay();
 
 protected:
 

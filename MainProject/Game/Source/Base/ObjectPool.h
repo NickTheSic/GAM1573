@@ -15,6 +15,16 @@ public:
         return obj;
     }
 
+    Type GetObjectFromPool(int index)
+    {
+        return m_Objects.at(index);
+    }
+
+    Type operator [](int index)
+    {
+        return m_Objects[index];
+    }
+
     void ReturnObjectToPool(Type obj)
     {
         m_Objects.push_back(obj);
@@ -31,4 +41,10 @@ public:
         }
         m_Objects.clear();
     }
+
+    int PoolSize()
+    {
+        return m_Objects.size();
+    }
+
 };

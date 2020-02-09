@@ -1,7 +1,9 @@
 #include "GamePCH.h"
 #include "BoxStacking.h"
 #include "GameObjects/GameObject.h"
+#include "GameObjects/Camera.h"
 #include "Base/ResourceManager.h"
+#include <sstream>
 
 BoxStacking::BoxStacking()
 {
@@ -17,19 +19,35 @@ void BoxStacking::Init(Game* game, ResourceManager* pResourceManager, bool activ
 {
     m_pGame = game;
     m_pPhysicsWorld = new fw::PhysicsWorld2D(pResourceManager->GetShader("DebugDraw"));
-
+    ActiveCamera = new Camera(this, vec3(0, 0,-5), 50, 10 );
+    
     for (int i = 0; i < 20; i++)
     {
-        GameObject* pBox = new GameObject(this, "Box", vec3(), vec3(), vec3(), pResourceManager->GetMesh("MegaMan"), pResourceManager->GetMaterial("MegaMan"));
+        std::stringstream Name;
+        Name << "Box: " << i;
+
+        GameObject* pBox = new GameObject(this, Name.str() , vec3(0,i,0), vec3(0,0,0), vec3(0,0,0), pResourceManager->GetMesh("Box"), pResourceManager->GetMaterial("Ground"));
         pBox->CreatePhysicsBody(true);
         m_PhysicsBoxPool.ReturnObjectToPool(pBox);
     }
+
+    GameObject* pGround = new GameObject(this,"Ground", vec3(0, -4, 0), vec3(0, 0, 0), vec3(0, 0, 0), pResourceManager->GetMesh("GroundBox"), pResourceManager->GetMaterial("Ground"));
+    pGround->CreatePhysicsBody(false);
+    m_pGameObjects.push_back(pGround);
+
     BaseScene::Init(game, pResourceManager, active);
 }
 
 void BoxStacking::Update(float delta)
 {
     BaseScene::Update(delta);
+    ImGuiDisplay();
+}
+
+void BoxStacking::Draw()
+{
+    BaseScene::Draw();
+
 }
 
 void BoxStacking::ActivateScene()
@@ -42,4 +60,15 @@ void BoxStacking::DeactivateScene()
 {
     BaseScene::DeactivateScene();
 
+}
+
+void BoxStacking::ImGuiDisplay()
+{
+    ImGui::Begin("Box Stacking");
+    for (int i = 0; i < m_PhysicsBoxPool.PoolSize(); i++)
+    {
+        ImGui::Text(m_PhysicsBoxPool[i]->GetName().c_str());
+        ImGui::Text("Y: %f", m_PhysicsBoxPool[i]->GetPhysicsBody()->GetPosition().y);
+    }
+    ImGui::End();
 }

@@ -4,6 +4,7 @@
 
 class Material;
 class Camera;
+class GameObject;
 
 class Mesh
 {
@@ -22,7 +23,7 @@ public:
 
     void Init(VertexFormat* pVerts, int numVerts, unsigned int* pIndices, int numIndices, GLenum primitiveType, GLenum usage);
     void Init(VertexFormat* pVerts, unsigned int numVerts, GLenum primitiveType);
-    void Draw(Camera* pCamera, vec3 pos, Material* pMaterial);
+    void Draw(Camera* pCamera, GameObject* pDrawObject, Material* pMaterial);
 
     void SetUniformMatrix(GLuint program, const char* name, const mat4& matrix);
 

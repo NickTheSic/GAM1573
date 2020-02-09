@@ -19,6 +19,8 @@ protected:
 
     vec3 m_Position;
 
+    mat4 m_ObjectMatrix;
+
 	std::string Name;
 
     bool bIsActive;
@@ -53,9 +55,13 @@ public:
     virtual bool IsColliding(GameObject* pOtherGameObject);
     virtual void OnCollision(GameObject* pOtherGameObject);
 
+    std::string GetName() { return Name; }
+
     void ObjectPoolOwner(ObjectPool<GameObject*>* owningPool);
 
 	Mesh* GetMesh() { return m_pMesh; }
+
+    mat4* GetMatrix() { return &m_ObjectMatrix; }
 };
 
 #endif //__GameObject_H__
