@@ -28,29 +28,35 @@ void main()
 
 	float yRipple = 0;
 
-	vec3 ripple = vec3(0,0,0);
-
-	float z = ripple.z - pos.z;
-	float x = ripple.x - pos.x;
-	float radius = 5;
-
-	if ( (z*z) + (x*x) < radius * radius)
-	{
-		float dZ = z*z;
-		float dX = x*x;
-		yRipple = (radius * radius) - (dZ + dX);
-		yRipple /= radius;
-	}
+	vec3 ripple[2];
+	ripple[0] = vec3(-1,-3,-5);
+	ripple[1] = vec3(1,3,5);
 
     vec4 objectSpacePosition = vec4(a_Position,1);
 	vec4 worldPosition = u_WorldMatrix * objectSpacePosition;
 
-	worldPosition.y += sin(u_Time + a_Position.x) * 0.5;// u_Amplitude;
+		for (int rip = 0; rip < 2; rip++)
+	{
 
-	if (yRipple != 0)
+		float z = ripple[rip].z - pos.z;
+		float x = ripple[rip].x - pos.x;
+		float radius = 8;
+
+		if ( (z*z) + (x*x) < radius * radius)
 		{
-		worldPosition.y += sin(u_Time + yRipple);
+			float dZ = z*z;
+			float dX = x*x;
+			float dist = (radius * radius) - (dZ + dX);
+			dist = sqrt(dist);
+
+			yRipple = dist / radius;
+
+			worldPosition.y += cos( 2 * u_Time + yRipple * 6);
 		}
+	}
+
+	//worldPosition.y += sin(u_Time + a_Position.x) * 0.5;// u_Amplitude;
+
 	//worldPosition.z += sin(u_Time + pos.z);
 
     vec4 viewPos = u_ViewMatrix* worldPosition;

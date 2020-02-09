@@ -27,7 +27,7 @@ void WaterScene::Init(Game* game, ResourceManager* pResourceManager, bool active
 	int size = 40;
 	float hsize = (float)size / 4.f;
 
-	Mesh* plane = m_pGame->CreateNewPlaneMesh("Plane", vec2(30, 20), ivec2(size, size), vec2(hsize, hsize));
+	Mesh* plane = m_pGame->CreateNewPlaneMesh("Plane", vec2(30, 40), ivec2(size, size), vec2(hsize, hsize));
 
 	m_pPlane = AddGameObject(new GameObject(this, "Plane", vec3(0, 0, 0), vec3(0, 0, 0), vec3(0, 0, 0), plane, pResourceManager->GetMaterial("WaterMaterial")));
 

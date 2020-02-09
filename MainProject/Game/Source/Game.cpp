@@ -320,5 +320,4 @@ void Game::ImGuiDisplayInformation()
 	}
 
 	ImGui::End();
-
 }
