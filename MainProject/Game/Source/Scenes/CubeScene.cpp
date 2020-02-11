@@ -13,7 +13,7 @@ CubeScene::CubeScene()
 {
     Rot = xAngle = yAngle = zAngle = 0;
 	m_pCube = nullptr;
-    SceneGLFlags = 12;
+    SceneGLFlags = 4;
 }
 
 CubeScene::~CubeScene()
