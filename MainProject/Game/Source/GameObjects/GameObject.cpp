@@ -20,7 +20,6 @@ GameObject::GameObject(BaseScene* pScene, std::string name, vec3 pos, vec3 rot, 
     m_ObjectMatrix.CreateSRT(scale, rot, pos);
 
     bIsActive = false;
-    if (m_pMesh != nullptr) m_pMesh->m_EditableWorldMat.CreateSRT(1, 0, pos);
 }
 
 GameObject::~GameObject()

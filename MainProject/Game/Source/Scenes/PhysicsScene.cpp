@@ -45,7 +45,7 @@ void PhysicsScene::Update(float delta)
 
     if (m_pPlayer != nullptr)
     {
-        m_pPlayer->GetMesh()->m_EditableWorldMat.CreateTranslation(m_pPlayer->GetPosition());
+        m_pPlayer->GetMatrix()->CreateTranslation(m_pPlayer->GetPosition());
     }
 }
 

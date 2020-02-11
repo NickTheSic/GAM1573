@@ -50,11 +50,10 @@ void main()
 			float dZ = z*z;
 			float dX = x*x;
 			float dist = (radius * radius) - (dZ + dX);
-			dist = sqrt(dist);
+			//dist = sqrt(dist);
 
-			//yRipple = (dist / radius);
-
-			worldPosition.y += 1.f/(dist + 1.f) * sin( (8 * u_Time) + (dist * 1.6f) ) * 3 ;
+			//worldPosition.y += 1.f/(dist + 1.f) * sin( (8 * u_Time) + (dist * 1.6f) ) * u_Amplitude ;
+			worldPosition.y += sin(sqrt(dist) / sqrt(dist)) * sin( 5*u_Time + sqrt(dist)) * u_Amplitude;
 		}
 	}
 

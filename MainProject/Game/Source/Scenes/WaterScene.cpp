@@ -6,6 +6,7 @@
 #include "Game.h"
 #include "GameObjects/GameObject.h"
 #include "GameObjects/Camera.h"
+#include "GameObjects/WaterPlane.h"
 
 using namespace fw;
 
@@ -29,7 +30,7 @@ void WaterScene::Init(Game* game, ResourceManager* pResourceManager, bool active
 
 	Mesh* plane = m_pGame->CreateNewPlaneMesh("Plane", vec2(30, 40), ivec2(size, size), vec2(hsize, hsize));
 
-	m_pPlane = AddGameObject(new GameObject(this, "Plane", vec3(0, 0, 0), vec3(0, 0, 0), vec3(0, 0, 0), plane, pResourceManager->GetMaterial("WaterMaterial")));
+	m_pPlane = AddGameObject(new WaterPlane(this, "WaterPlane", vec3(0, 0, 0), vec3(0, 0, 0), vec3(1,1,1), plane, pResourceManager->GetMaterial("WaterMaterial")));
 
 	ActiveCamera = new Camera(this, vec3(0, 10, -5));
 	ActiveCamera->SetFollowObject(m_pPlane);
@@ -68,9 +69,5 @@ void WaterScene::DeactivateScene()
 
 void WaterScene::DrawImGui()
 {
-	ImGui::Begin("Water Scene");
 
-	//ImGui::DragFloat("Amplitude", &WATER_SCENE_AMPLITUDE, 0.25f); //Using a global variable in GamePCH since I'm not sure how else to add things to the shader
-
-	ImGui::End();
 }

@@ -37,7 +37,6 @@ public:
 
     void CreateZPlane(vec2 size, ivec2 vertcount, vec2 offset = vec2(0, 0)); //Create plane on the Z
 
-    mat4 m_EditableWorldMat;
 };
 
 

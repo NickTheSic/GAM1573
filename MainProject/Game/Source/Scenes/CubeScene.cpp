@@ -27,7 +27,7 @@ void CubeScene::Init(Game* game, ResourceManager* pResourceManager, bool active)
 
 	Mesh* cube = m_pGame->CreateNewCubeMesh("CubeMesh", vec3(2.f, 2.f, 2.f));
 
-	m_pCube = AddGameObject(new GameObject(this, "Cube", vec3(0, 0, 0), vec3(0, 0, 0), vec3(0, 0, 0), cube, pResourceManager->GetMaterial("CubeMaterial")));
+	m_pCube = AddGameObject(new GameObject(this, "Cube", vec3(0, 0, 0), vec3(0, 0, 0), vec3(1, 1, 1), cube, pResourceManager->GetMaterial("CubeMaterial")));
 
 	ActiveCamera = new Camera(this, vec3(5,0,0), 80,1);
 
@@ -61,6 +61,6 @@ void CubeScene::Update(float delta)
 
     if (m_pCube != nullptr && m_pCube->GetMesh() != nullptr)
     {
-        m_pCube->GetMesh()->m_EditableWorldMat.Rotate(Rot, xAngle, yAngle, zAngle);
+        m_pCube->GetMatrix()->Rotate(Rot, xAngle, yAngle, zAngle);
     }
 }

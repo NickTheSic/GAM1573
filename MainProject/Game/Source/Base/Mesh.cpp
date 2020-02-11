@@ -4,6 +4,7 @@
 #include "Base/VertexFormat.h"
 #include "GameObjects/Camera.h"
 #include "GameObjects/GameObject.h"
+#include "GameObjects/WaterPlane.h"
 #include "Base/Material.h"
 
 using namespace fw;
@@ -26,8 +27,6 @@ void Mesh::Init(VertexFormat* pVerts, int numVerts, unsigned int* pIndices, int 
     m_NumVerts = numVerts;
     m_NumIndices = numIndices;
     m_PrimitiveType = primitiveType;
-
-    m_EditableWorldMat.CreateSRT(1, 0, vec3(0,0,0));
 
     // Generate and fill buffer with our vertex attributes.
     glGenBuffers( 1, &m_VBO );
@@ -86,14 +85,17 @@ void Mesh::Draw(Camera* pCamera, GameObject* pDrawObject, Material* pMaterial)
     // Enable shader and setup uniforms.
     glUseProgram( Program );
 
-    SetUniformMatrix(Program, "u_WorldMatrix", m_EditableWorldMat);
-    //SetUniformMatrix(Program, "u_WorldMatrix", *(pDrawObject->GetMatrix()));
+    SetUniformMatrix(Program, "u_WorldMatrix", *pDrawObject->GetMatrix());
 
     SetUniformMatrix(Program, "u_ViewMatrix", pCamera->GetViewMatrix());
 
     SetUniformMatrix(Program, "u_ProjectionMatrix", pCamera->GetProjectionMatrix());
-
-    SetUniform1f(Program, "u_Amplitude", 0.5f); //TODO: Set amplitude
+    
+    if (pDrawObject->GetName() == "WaterPlane")
+    {
+        WaterPlane* pWP = (WaterPlane*)pDrawObject;
+        SetUniform1f(Program, "u_Amplitude", pWP->GetAmplitude()); //TODO: Set amplitude
+    }
 
     SetUniform1f(Program, "u_Time", fw::GetSystemTimeSinceGameStart());
 
