@@ -93,8 +93,9 @@ void Mesh::Draw(Camera* pCamera, GameObject* pDrawObject, Material* pMaterial)
     
     if (pDrawObject->GetName() == "WaterPlane")
     {
-        WaterPlane* pWP = (WaterPlane*)pDrawObject;
-        SetUniform1f(Program, "u_Amplitude", pWP->GetAmplitude()); //TODO: Set amplitude
+        WaterPlane* pWP = static_cast<WaterPlane*>(pDrawObject);
+        SetUniform1f(Program, "u_Amplitude", pWP->GetAmplitude()); 
+        SetUniform1f(Program, "u_RippleSpeed", pWP->GetRippleSpeed());
     }
 
     SetUniform1f(Program, "u_Time", fw::GetSystemTimeSinceGameStart());

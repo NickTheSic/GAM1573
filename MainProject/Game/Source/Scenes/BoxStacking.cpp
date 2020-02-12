@@ -26,12 +26,12 @@ void BoxStacking::Init(Game* game, ResourceManager* pResourceManager, bool activ
         std::stringstream Name;
         Name << "Box: " << i;
 
-        GameObject* pBox = new GameObject(this, Name.str() , vec3(0,i,0), vec3(0,0,0), vec3(0,0,0), pResourceManager->GetMesh("Box"), pResourceManager->GetMaterial("Ground"));
+        GameObject* pBox = new GameObject(this, Name.str() , vec3(0,i,0), vec3(0,0,0), vec3(1,1,1), pResourceManager->GetMesh("Box"), pResourceManager->GetMaterial("Ground"));
         pBox->CreatePhysicsBody(true);
         m_PhysicsBoxPool.ReturnObjectToPool(pBox);
     }
 
-    GameObject* pGround = new GameObject(this,"Ground", vec3(0, -4, 0), vec3(0, 0, 0), vec3(0, 0, 0), pResourceManager->GetMesh("GroundBox"), pResourceManager->GetMaterial("Ground"));
+    GameObject* pGround = new GameObject(this,"Ground", vec3(0, -4, 0), vec3(0, 0, 0), vec3(1,1,1), pResourceManager->GetMesh("GroundBox"), pResourceManager->GetMaterial("Ground"));
     pGround->CreatePhysicsBody(false);
     m_pGameObjects.push_back(pGround);
 

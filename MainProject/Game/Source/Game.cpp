@@ -77,7 +77,7 @@ void Game::Init()
 
 	//Load Materials
 	Material* MegamanMat = new Material(textShader, m_ResourceManager->GetTexture("MegaMan"));
-	m_ResourceManager->AddMaterial("MegaMan", MegamanMat);
+	m_ResourceManager->AddMaterial("Megaman", MegamanMat);
 
 	Material* GroundMat = new Material(textShader, m_ResourceManager->GetTexture("Ground"));
 	m_ResourceManager->AddMaterial("Ground", GroundMat);

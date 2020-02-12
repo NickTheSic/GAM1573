@@ -9,6 +9,7 @@ uniform mat4 u_ProjectionMatrix;
 
 uniform float u_Time;
 uniform float u_Amplitude;
+uniform float u_RippleSpeed;
 
 uniform vec3 u_RipplePositions[5];
 uniform float u_HitTime[5];
@@ -53,7 +54,7 @@ void main()
 			//dist = sqrt(dist);
 
 			//worldPosition.y += 1.f/(dist + 1.f) * sin( (8 * u_Time) + (dist * 1.6f) ) * u_Amplitude ;
-			worldPosition.y += sin(sqrt(dist) / sqrt(dist)) * sin( 5*u_Time + sqrt(dist)) * u_Amplitude;
+			worldPosition.y += sin(sqrt(dist) / sqrt(dist)) * sin( u_RippleSpeed*u_Time + sqrt(dist)) * u_Amplitude;
 		}
 	}
 

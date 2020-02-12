@@ -140,10 +140,41 @@ void BaseScene::LoadFromFile(const char* filename, Game* game, bool active)
 
 		else if (Name == "Player")
 		{
+
+            /*
+            	"Name":	"Player",
+			"Pos":	[0, 0, 0],
+			"Rot":	[0, 0, 0],
+			"Scale":	[1, 1, 1],
+			"Flags":	["Player"],
+			"Components":	[{
+					"Type":	"2D Collision Object",
+					"PrefabComponentID":	0,
+					"Offset":	[0, 0],
+					"PrimitiveType":	"Box",
+					"Static":	0,
+					"FixedRotation":	0,
+					"Density":	1,
+					"IsSensor":	0,
+					"Friction":	0.20000000298023224,
+					"Restitution":	0
+				}, {
+					"Type":	"Sprite",
+					"PrefabComponentID":	0,
+					"Material":	"Megaman",
+					"Texture":	"Data/Textures/Megaman.png",
+					"Shader":	"Shader_Texture",
+					"Color":	[255, 255, 255, 255]
+				}]
+            */
+            cJSON* jComponents = cJSON_GetObjectItem(jObject, "Components");
+            cJSON* jSprite = cJSON_GetArrayItem(jComponents, 1);
+            std::string MaterialName = cJSON_GetObjectItem(jSprite, "Material")->valuestring;
 			//Create Player
 			Mesh* mesh = GetGame()->GetResourceManager()->GetMesh("Box");
-			Material* mat = GetGame()->GetResourceManager()->GetMaterial("MegaMan");
+			Material* mat = GetGame()->GetResourceManager()->GetMaterial(MaterialName);
 			m_pGameObjects.push_back(new Player(this, mesh, mat, pos, 0, nullptr ));  
+
 		}
 
 		else if (Name == "Ground")

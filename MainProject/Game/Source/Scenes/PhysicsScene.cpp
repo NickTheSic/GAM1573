@@ -31,7 +31,7 @@ void PhysicsScene::Init(Game* pGame, ResourceManager* pResourceManager, bool isA
 	Ground->CreatePhysicsBody(false);
 	Ground->MakeBox(vec2(5, 1));
 
-	GameObject* player = AddGameObject(new Player(this, pResourceManager->GetMesh("Box"), pResourceManager->GetMaterial("MegaMan"), vec3(0, 0, 0), 0, m_pPlayerController));
+	GameObject* player = AddGameObject(new Player(this, pResourceManager->GetMesh("Box"), pResourceManager->GetMaterial("Megaman"), vec3(0, 0, 0), 0, m_pPlayerController));
 	m_pPlayer = (Player*)player;
 	m_pPlayer->CreatePhysicsBody(true);
 	m_pPlayer->MakeBox(vec2(1, 1));
