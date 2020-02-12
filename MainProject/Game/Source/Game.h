@@ -40,6 +40,8 @@ protected:
 
     void ImGuiDisplayInformation();
 
+    void LoadObjectLoadedScene(const char* filename, const char* levelName, vec3 scale = vec3(1,1,1));
+
 public:
     Game(fw::Framework* pFramework);
     virtual ~Game();

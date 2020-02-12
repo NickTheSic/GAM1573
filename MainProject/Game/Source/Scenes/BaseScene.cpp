@@ -11,7 +11,7 @@ BaseScene::BaseScene()
     bIsActive = false;
     m_pGame = nullptr;
 	ActiveCamera = nullptr;
-
+    SceneGLFlags = 12;
     //  m_pPhysicsWorld = new PhysicsWorld2D(m_ResourceManager->GetShader("DebugDraw") );
 }
 

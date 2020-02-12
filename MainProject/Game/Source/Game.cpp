@@ -72,6 +72,7 @@ void Game::Init()
 	m_ResourceManager->AddTexture("Ground", new Texture("Data/Textures/Ground.png"));
 	m_ResourceManager->AddTexture("CubeColours", new Texture("Data/Textures/CubeTexture.png"));
     m_ResourceManager->AddTexture("WaterTexture", new Texture("Data/Textures/Water.png"));
+    m_ResourceManager->AddTexture("GreenTexture", new Texture("Data/Textures/green.png"));
 
 	fw::ShaderProgram* textShader = m_ResourceManager->GetShader("TextureShader");
 
@@ -86,6 +87,8 @@ void Game::Init()
 	m_ResourceManager->AddMaterial("CubeMaterial", ColourMat);
 
     m_ResourceManager->AddMaterial("WaterMaterial", new Material(m_ResourceManager->GetShader("WaterShader"), m_ResourceManager->GetTexture("WaterTexture")));
+
+    m_ResourceManager->AddMaterial("GreenMat", new Material(m_ResourceManager->GetShader("TextureShader"), m_ResourceManager->GetTexture("GreenTexture")));
 
 	m_pPhysicsScene->Init(this, m_ResourceManager, false);
 	m_pCubeScene->Init(this, m_ResourceManager, false);
@@ -110,36 +113,10 @@ void Game::Init()
     pStackScene->Init(this, m_ResourceManager, false);
     m_Scenes["StackingScene"] = pStackScene;
     m_SceneNames.push_back("StackingScene");
-    
-    //Making test ladoing scene;
-    BaseScene* pLoadingCubeMesh = new BaseScene();
 
-    Mesh* pLoadCube = new Mesh();
-    pLoadCube->LoadObjectFromFile("Data/3D/cube.obj");
-    m_ResourceManager->AddMesh("LoadedCube", pLoadCube);
-
-    pLoadingCubeMesh->Init(this, m_ResourceManager, false);
-
-    pLoadingCubeMesh->AddGameObject(new GameObject(pLoadingCubeMesh, "LoadedCube", vec3(0, 0, 0), vec3(0, 3, 0), vec3(1, 1, 1), pLoadCube, GroundMat));
-
-    m_Scenes["LoadedCube"] = pLoadingCubeMesh;
-    m_SceneNames.push_back("LoadedCube");
-    //End test loading
-
-        //Making test ladoing scene;
-    BaseScene* pLoadingSphereMesh = new BaseScene();
-
-    Mesh* pLoadSphere = new Mesh();
-    pLoadSphere->LoadObjectFromFile("Data/3D/sphere.obj");
-    m_ResourceManager->AddMesh("LoadedSphere", pLoadSphere);
-
-    pLoadingSphereMesh->Init(this, m_ResourceManager, false);
-
-    pLoadingSphereMesh->AddGameObject(new GameObject(pLoadingSphereMesh, "LoadedSphere", vec3(0, 0, 0), vec3(0, 3, 0), vec3(1, 1, 1), pLoadSphere, ColourMat));
-
-    m_Scenes["Loaded Sphere"] = pLoadingSphereMesh;
-    m_SceneNames.push_back("Loaded Sphere");
-    //End test loading
+    LoadObjectLoadedScene("Data/3D/cube.obj", "Loaded Cube");
+    LoadObjectLoadedScene("Data/3D/sphere.obj", "Loaded Sphere");
+    LoadObjectLoadedScene("Data/3D/Stat.obj", "Loaded Statue", vec3(5,5,5));
 
     m_nSceneNumber = 0;
 
@@ -348,4 +325,20 @@ void Game::ImGuiDisplayInformation()
 	}
 
 	ImGui::End();
+}
+
+void Game::LoadObjectLoadedScene(const char* filename, const char* levelName, vec3 scale)
+{
+    BaseScene* pLoadingMeshScene = new BaseScene();
+
+    Mesh* pLoadedMesh = new Mesh();
+    pLoadedMesh->LoadObjectFromFile(filename);
+    m_ResourceManager->AddMesh(filename, pLoadedMesh);
+
+    pLoadingMeshScene->Init(this, m_ResourceManager, false);
+
+    pLoadingMeshScene->AddGameObject(new GameObject(pLoadingMeshScene, levelName, vec3(0, 0, 0), vec3(0, 3, 0), scale, pLoadedMesh, m_ResourceManager->GetMaterial("GreenMat")));
+
+    m_Scenes[levelName] = pLoadingMeshScene;
+    m_SceneNames.push_back(levelName);
 }
