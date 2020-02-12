@@ -54,7 +54,7 @@ void main()
 			//dist = sqrt(dist);
 
 			//worldPosition.y += 1.f/(dist + 1.f) * sin( (8 * u_Time) + (dist * 1.6f) ) * u_Amplitude ;
-			worldPosition.y += sin(sqrt(dist) / sqrt(dist)) * sin( u_RippleSpeed*u_Time + sqrt(dist)) * u_Amplitude;
+			worldPosition.y += sin( u_RippleSpeed*u_Time + sqrt(dist)) * (dist / u_Amplitude);
 		}
 	}
 
