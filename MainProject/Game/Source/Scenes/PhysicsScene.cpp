@@ -25,9 +25,7 @@ void PhysicsScene::Init(Game* pGame, ResourceManager* pResourceManager, bool isA
 
 	//Bacakground Objects first
 	Mesh* groundMesh = pResourceManager->GetMesh("GroundBox");
-	//Mesh* groundMesh = m_pGame->CreateNewCubeMesh("GroundBox", vec3(5, 2, -1));
 	Ground = AddGameObject(new GameObject(this, "Ground", vec3(0, -4, 0),vec3(0, -0, 0), vec3(1,1,1), groundMesh, pResourceManager->GetMaterial("Ground")));
-	//Ground = AddGameObject(new GameObject(this, groundMesh, pResourceManager->GetMaterial("CubeMaterial"), vec3(0, -4, 0)));
 	Ground->CreatePhysicsBody(false);
 	Ground->MakeBox(vec2(5, 1));
 

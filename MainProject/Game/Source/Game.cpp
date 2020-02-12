@@ -92,19 +92,17 @@ void Game::Init()
 	m_WaterScene->Init(this, m_ResourceManager, false);
 
 
-    //m_Scenes.push_back(m_pPhysicsScene);
 	m_Scenes["PhysicsScene"] = m_pPhysicsScene;
 	m_SceneNames.push_back("PhysicsScene");
-    //m_Scenes.push_back(m_pCubeScene);
+
 	m_Scenes["CubeScene"] = m_pCubeScene;
 	m_SceneNames.push_back("CubeScene");
-    //m_Scenes.push_back(m_WaterScene);
+
 	m_Scenes["WaterScene"] = m_WaterScene;
 	m_SceneNames.push_back("WaterScene");
 
 	BaseScene* loadedSceneOne = new BaseScene();
 	loadedSceneOne->LoadFromFile("Data/JSON/SimpleB2D.json", this, false);
-	//m_Scenes.push_back(loadedSceneOne);
 	m_Scenes["LoadedScene1"] = loadedSceneOne;
 	m_SceneNames.push_back("LoadedScene1");
 
@@ -112,6 +110,36 @@ void Game::Init()
     pStackScene->Init(this, m_ResourceManager, false);
     m_Scenes["StackingScene"] = pStackScene;
     m_SceneNames.push_back("StackingScene");
+    
+    //Making test ladoing scene;
+    BaseScene* pLoadingCubeMesh = new BaseScene();
+
+    Mesh* pLoadCube = new Mesh();
+    pLoadCube->LoadObjectFromFile("Data/3D/cube.obj");
+    m_ResourceManager->AddMesh("LoadedCube", pLoadCube);
+
+    pLoadingCubeMesh->Init(this, m_ResourceManager, false);
+
+    pLoadingCubeMesh->AddGameObject(new GameObject(pLoadingCubeMesh, "LoadedCube", vec3(0, 0, 0), vec3(0, 3, 0), vec3(1, 1, 1), pLoadCube, GroundMat));
+
+    m_Scenes["LoadedCube"] = pLoadingCubeMesh;
+    m_SceneNames.push_back("LoadedCube");
+    //End test loading
+
+        //Making test ladoing scene;
+    BaseScene* pLoadingSphereMesh = new BaseScene();
+
+    Mesh* pLoadSphere = new Mesh();
+    pLoadSphere->LoadObjectFromFile("Data/3D/sphere.obj");
+    m_ResourceManager->AddMesh("LoadedSphere", pLoadSphere);
+
+    pLoadingSphereMesh->Init(this, m_ResourceManager, false);
+
+    pLoadingSphereMesh->AddGameObject(new GameObject(pLoadingSphereMesh, "LoadedSphere", vec3(0, 0, 0), vec3(0, 3, 0), vec3(1, 1, 1), pLoadSphere, ColourMat));
+
+    m_Scenes["Loaded Sphere"] = pLoadingSphereMesh;
+    m_SceneNames.push_back("Loaded Sphere");
+    //End test loading
 
     m_nSceneNumber = 0;
 

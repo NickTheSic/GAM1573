@@ -57,8 +57,10 @@ void BaseScene::Update(float delta)
 {
 	for (GameObject* go : m_pGameObjects)
 	{
-		if (go->GetActive())
-			go->Update(delta);
+        if (go->GetActive())
+        {
+            go->Update(delta);
+        }
 	}
 
     if (ActiveCamera)

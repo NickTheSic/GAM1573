@@ -98,7 +98,7 @@ void Mesh::Draw(Camera* pCamera, GameObject* pDrawObject, Material* pMaterial)
         SetUniform1f(Program, "u_RippleSpeed", pWP->GetRippleSpeed());
     }
 
-    SetUniform1f(Program, "u_Time", fw::GetSystemTimeSinceGameStart());
+    SetUniform1f(Program, "u_Time", (float)fw::GetSystemTimeSinceGameStart());
 
     // Setup the texture.
     int textureUnit = 0;
@@ -124,7 +124,6 @@ void Mesh::Draw(Camera* pCamera, GameObject* pDrawObject, Material* pMaterial)
 
 void Mesh::SetUniformMatrix(GLuint program, const char* name, const mat4& matrix)
 {
-    //TODO Setup reusuable code
     GLint uLoc = glGetUniformLocation(program, name);
     if (uLoc != -1)
     {
@@ -134,7 +133,6 @@ void Mesh::SetUniformMatrix(GLuint program, const char* name, const mat4& matrix
 
 void Mesh::SetUniform1f(GLuint program, const char* name, const float& num)
 {
-   //TODO Setup reuseable code
     GLuint uloc = glGetUniformLocation(program, name);
     if (uloc != -1)
     {
@@ -254,7 +252,7 @@ void Mesh::CreateYPlane(vec2 size, ivec2 vertcount, vec2 offset)
 
 	std::vector<unsigned int> indices;
 
-	float xSize = vertcount.x ;
+	float xSize = (float)vertcount.x ;
 
     //2 Less on the Y since we start at zero and go up,
     //It doesn't need to check past 1 less from the top row since by that point all the vertices will be made
@@ -301,7 +299,7 @@ void Mesh::CreateZPlane(vec2 size, ivec2 vertcount, vec2 offset)
 
     std::vector<unsigned int> indices;
 
-    float xSize = vertcount.x;
+    float xSize = (float)vertcount.x;
 
     //2 Less on the Y since we start at zero and go up,
     //It doesn't need to check past 1 less from the top row since by that point all the vertices will be made
@@ -319,9 +317,76 @@ void Mesh::CreateZPlane(vec2 size, ivec2 vertcount, vec2 offset)
         }
     }
 
-
-
     Init(formats.data(), points, &indices[0], (int)indices.size(), GL_TRIANGLES, GL_STATIC_DRAW);
 
+}
 
+void Mesh::LoadObjectFromFile(const char* objfilename)
+{
+
+    std::vector<VertexFormat> formats;
+    std::vector<vec3> positions;
+    std::vector<vec2> uvs;
+    std::vector<vec3> normals;
+
+    long length = 0;
+    char* buffer = LoadCompleteFile(objfilename, &length);
+    if (buffer == 0 || length == 0)
+    {
+        delete[] buffer;
+        return;
+    }
+
+  
+    float num;
+
+    char* next_token = 0;
+    char* line = strtok_s(buffer, "\n", &next_token);
+    while (line)
+    {
+        if (line[0] == 'v')
+        {
+            if (line[1] == 'n')
+            {
+                vec3 norm;
+                sscanf_s(line, "vn %f %f %f", &norm.x, &norm.y, &norm.z);
+                normals.push_back(norm);
+            }
+            else if (line[1] == 't')
+            {
+                vec2 uv;
+                sscanf_s(line, "vt %f %f", &uv.x, &uv.y);
+                uvs.push_back(uv);
+            }
+            else
+            {
+                vec3 pos;
+                sscanf_s(line, "v %f %f %f", &pos.x, &pos.y, &pos.z);
+                positions.push_back(pos);
+            }
+        }
+           
+        else if (line[0] == 'f')
+        {
+            ivec3 details1;
+            ivec3 details2;
+            ivec3 details3;
+            sscanf_s(line, "f  %d/%d/%d  %d/%d/%d  %d/%d/%d", &details1.x, &details1.y, &details1.z, &details2.x, &details2.y, &details2.z, &details3.x, &details3.y, &details3.z);
+
+            VertexFormat vf1(positions[details1.x - 1], ColorByte(255,255,255,255), uvs[details1.y - 1]) ;
+            VertexFormat vf2(positions[details2.x - 1], ColorByte(255, 255, 255, 255), uvs[details2.y - 1]);
+            VertexFormat vf3(positions[details3.x - 1], ColorByte(255, 255, 255, 255), uvs[details3.y - 1]);
+
+            formats.push_back(vf1);
+            formats.push_back(vf2);
+            formats.push_back(vf3);
+        }
+
+        OutputMessage("%s\n", line);
+        line = strtok_s(0, "\n", &next_token);
+    }
+
+    delete[] buffer;
+
+    Init(formats.data(), formats.size(), GL_TRIANGLES);
 }

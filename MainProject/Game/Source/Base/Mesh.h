@@ -37,6 +37,8 @@ public:
 
     void CreateZPlane(vec2 size, ivec2 vertcount, vec2 offset = vec2(0, 0)); //Create plane on the Z
 
+    void LoadObjectFromFile(const char* filename);
+
 };
 
 
