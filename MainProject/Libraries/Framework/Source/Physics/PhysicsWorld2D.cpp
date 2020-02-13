@@ -92,15 +92,14 @@ namespace fw
     {
          b2RevoluteJointDef jointDef; 
 
-        jointDef.bodyA = dynamic_cast<PhysicsBody2D*>(bodyA)->GetB2Body() ;
-        jointDef.bodyB = dynamic_cast<PhysicsBody2D*>(bodyB)->GetB2Body() ;
+        b2Body* Body2DA = dynamic_cast<PhysicsBody2D*>(bodyA)->GetB2Body() ;
+        b2Body* Body2DB = dynamic_cast<PhysicsBody2D*>(bodyB)->GetB2Body() ;
 
-        if (jointDef.bodyA && jointDef.bodyB)
+        if (Body2DA && Body2DB)
         {
-
             b2Vec2 anchorPos(Anchor.x, Anchor.y);
 
-            jointDef.Initialize(jointDef.bodyA, jointDef.bodyB, anchorPos);
+            jointDef.Initialize(Body2DA, Body2DB, anchorPos);
 
             m_pWorld->CreateJoint(&jointDef);
         }

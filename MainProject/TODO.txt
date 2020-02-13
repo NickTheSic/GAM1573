@@ -11,4 +11,11 @@ Create joint wrapper for Box2D
 
 Pass around a framework* throught the physics manager
 
-Get Ripples working Dynamically
+Get Ripples working Dynamically - Working, need a little more options
+
+Box2D:
+Get Collisions working
+
+Get Rotation working
+
+Get joints working
