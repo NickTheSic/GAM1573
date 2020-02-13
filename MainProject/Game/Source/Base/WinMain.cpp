@@ -17,8 +17,7 @@ void GetDesktopResolution(int& width, int& height)
     height = desktop.bottom;
 }
 
-int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
-{
+int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow){
     Framework* pFramework = new Framework();
     GameCore* pGame = new Game( pFramework );
 

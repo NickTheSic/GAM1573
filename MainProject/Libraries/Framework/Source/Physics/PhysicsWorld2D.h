@@ -19,6 +19,8 @@ namespace fw
         void SetDoesDebug(bool debug) { bDebug = debug; }
 
         virtual void DrawDebugData( MyMatrix* view, MyMatrix* proj);
+        
+        void CreateRevoluteJoint(IPhysicsBody* bodyA, IPhysicsBody* bodyB, Vector3 Anchor) override;
 
     protected:
 

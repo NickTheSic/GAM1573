@@ -197,7 +197,14 @@ void Game::Update(float deltaTime)
 void Game::Draw()
 {
     // Setup the values we will clear to, then actually clear the color and depth buffers.
-    glClearColor( 0.0f, 0.0f, 0.4f, 0.0f ); // dark blue
+   glClearColor( 0.0f, 0.0f, 0.4f, 0.0f ); // dark blue
+    //float red = rand() % 100;
+    //red /= 100;
+    //float blue = rand() % 100;
+    //blue /= 100;
+    //float green = rand() % 100;
+    //green /= 100;
+    //glClearColor(red, green, blue, 0.f);
     glClear( GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT );
 
     // Enable alpha blending.

@@ -39,7 +39,6 @@ void GameObject::Update(float deltaTime)
 
 void GameObject::Draw(Camera* pCamera)
 {
-	//TODO: Change how draw works
     if (m_pMesh != 0)
     {
         m_pMesh->Draw(pCamera, this, m_pMaterial);
@@ -64,9 +63,9 @@ void GameObject::ApplyForce(vec3 dir, float force, vec3 origin)
     }
 }
 
-void GameObject::MakeBox(vec3 size)
+void GameObject::MakePhysicsBox(vec3 size)
 {
-	m_pPhysicsBody->SetBox(size);
+    m_pPhysicsBody->SetBox(size);
 }
 
 bool GameObject::IsColliding(GameObject* pOtherGameObject)

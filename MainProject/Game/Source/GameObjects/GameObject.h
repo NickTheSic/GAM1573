@@ -49,8 +49,8 @@ public:
 
     void ApplyForce(vec3 dir, float force, vec3 origin);
 
-	void MakeBox(vec3 size);
-    void MakeCircle() {}
+    void MakePhysicsBox(vec3 size);
+    void MakePhysicsCircle() {}
 
     virtual bool IsColliding(GameObject* pOtherGameObject);
     virtual void OnCollision(GameObject* pOtherGameObject);

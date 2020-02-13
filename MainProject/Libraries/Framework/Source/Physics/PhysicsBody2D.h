@@ -20,6 +20,8 @@ namespace fw
 
         void AddForce(Vector3 dir, Vector3 origin, bool wake = true) override;
 
+        b2Body* GetB2Body() { return m_pBody; };
+
     protected:
         b2Body* m_pBody;
         float m_Angle;

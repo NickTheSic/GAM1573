@@ -50,4 +50,5 @@ namespace fw
         b2Vec2 point = b2Vec2(origin.x, origin.y);
         m_pBody->ApplyForce(force, point, true);
     }
+
 }

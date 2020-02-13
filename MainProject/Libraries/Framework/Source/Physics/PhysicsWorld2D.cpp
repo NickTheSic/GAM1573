@@ -47,7 +47,7 @@ namespace fw
         m_pDebugDraw = new Box2DDebugDraw(shader, nullptr, nullptr);
 
         uint32 flags = b2Draw::e_shapeBit;
-        //flags |= b2Draw::e_jointBit;
+        flags |= b2Draw::e_jointBit;
         //flags |= b2Draw::e_aabbBit;
         //flags |= b2Draw::e_pairBit;
 
@@ -86,5 +86,23 @@ namespace fw
         m_pDebugDraw->SetViewProjMatrices(view, proj);
 
         m_pWorld->DrawDebugData();
+    }
+
+    void PhysicsWorld2D::CreateRevoluteJoint(IPhysicsBody* bodyA, IPhysicsBody* bodyB, Vector3 Anchor)
+    {
+         b2RevoluteJointDef jointDef; 
+
+        jointDef.bodyA = dynamic_cast<PhysicsBody2D*>(bodyA)->GetB2Body() ;
+        jointDef.bodyB = dynamic_cast<PhysicsBody2D*>(bodyB)->GetB2Body() ;
+
+        if (jointDef.bodyA && jointDef.bodyB)
+        {
+
+            b2Vec2 anchorPos(Anchor.x, Anchor.y);
+
+            jointDef.Initialize(jointDef.bodyA, jointDef.bodyB, anchorPos);
+
+            m_pWorld->CreateJoint(&jointDef);
+        }
     }
 }
