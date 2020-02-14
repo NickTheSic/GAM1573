@@ -39,6 +39,12 @@ void Player::Update(float deltaTime)
 			dir.x = -1;
 		if (m_pController->m_Right)
 			dir.x = 1;
+
+        if (m_pController->m_Reset)
+        {
+            m_pController->m_Reset = false;
+            Reset();
+        }
 	}
     //m_Position += dir * speed * deltaTime;
     ApplyForce(dir, speed, GetPosition());
@@ -51,4 +57,10 @@ void Player::Update(float deltaTime)
     {
         ImGui::Text("%f", m_pPhysicsBody->GetPosition().y);
     }
+}
+
+void Player::Reset()
+{
+    //Have to reset the fall speed on the body too somehow
+    m_Position = vec3(0, 0, 0);
 }

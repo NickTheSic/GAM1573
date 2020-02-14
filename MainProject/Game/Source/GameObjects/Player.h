@@ -19,6 +19,8 @@ public:
     ~Player();
 
     virtual void Update(float deltaTime);
+
+    void Reset();
 };
 
 #endif //__Player_H__
