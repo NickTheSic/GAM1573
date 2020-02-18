@@ -1,6 +1,8 @@
 #ifndef __Game_H__
 #define __Game_H__
 
+#include <future>
+
 class Ball;
 class Camera;
 class GameObject;
@@ -41,6 +43,9 @@ protected:
     void ImGuiDisplayInformation();
 
     void LoadObjectLoadedScene(const char* filename, const char* levelName, vec3 scale = vec3(1,1,1));
+    void LoadJsonLoadedScene(const char* filename, const char* scenename, flagSize sceneFlags);
+
+    std::vector<std::future<void>> m_Futures;
 
 public:
     Game(fw::Framework* pFramework);

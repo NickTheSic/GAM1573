@@ -12,6 +12,8 @@ using namespace fw;
 Mesh::Mesh()
 {
     m_VBO = 0;
+    m_IBO = 0;
+    m_NumIndices = 0;
 
     m_PrimitiveType = -1;
     m_NumVerts = 0;
@@ -386,7 +388,8 @@ void Mesh::LoadObjectFromFile(const char* objfilename)
         line = strtok_s(0, "\n", &next_token);
     }
 
+    Init(formats.data(), formats.size(), GL_TRIANGLES);
+
     delete[] buffer;
 
-    Init(formats.data(), formats.size(), GL_TRIANGLES);
 }

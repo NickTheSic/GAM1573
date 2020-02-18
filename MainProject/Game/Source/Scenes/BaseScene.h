@@ -37,6 +37,8 @@ public:
 
     IPhysicsWorld* GetPhysicsWorld() { return m_pPhysicsWorld; }
 
+    void SetSceneGLFlags(flagSize newFlag) { SceneGLFlags = newFlag; }
+
 protected:
     Game* m_pGame;
     std::vector<GameObject*> m_pGameObjects;

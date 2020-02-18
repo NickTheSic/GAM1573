@@ -13,6 +13,7 @@
 #include "Scenes/BaseScene.h"
 #include "Scenes/WaterScene.h"
 #include "Scenes/BoxStacking.h"
+#include <future>
 
 
 using namespace fw;
@@ -103,20 +104,28 @@ void Game::Init()
 
 	m_Scenes["WaterScene"] = m_WaterScene;
 	m_SceneNames.push_back("WaterScene");
-
-	BaseScene* loadedSceneOne = new BaseScene();
-	loadedSceneOne->LoadFromFile("Data/JSON/SimpleB2D.json", this, false);
-	m_Scenes["LoadedScene1"] = loadedSceneOne;
-	m_SceneNames.push_back("LoadedScene1");
-
+	
     BaseScene* pStackScene = new BoxStacking();
     pStackScene->Init(this, m_ResourceManager, false);
     m_Scenes["StackingScene"] = pStackScene;
     m_SceneNames.push_back("StackingScene");
 
+#define ASYNC 0
+
+#if ASYNC
+	vec3 scale(1, 1, 1);
+	m_Futures.push_back(std::async(std::launch::async, &Game::LoadObjectLoadedScene, this, "Data/3D/cube.obj", "Loaded Cube", scale));
+	m_Futures.push_back(std::async(std::launch::async, &Game::LoadObjectLoadedScene, this, "Data/3D/sphere.obj", "Loaded Sphere", scale));
+	m_Futures.push_back(std::async(std::launch::async, &Game::LoadObjectLoadedScene, this, "Data/3D/Stat.obj", "Loaded Statue", scale));
+	m_Futures.push_back(std::async(std::launch::async, &Game::LoadJsonLoadedScene, this, "Data/JSON/SimpleB2D.json", "Loaded Simple Scene", 4));
+#else
+	
+	LoadJsonLoadedScene("Data/JSON/SimpleB2D.json", "Loaded Simple Scene", 4);
     LoadObjectLoadedScene("Data/3D/cube.obj", "Loaded Cube");
     LoadObjectLoadedScene("Data/3D/sphere.obj", "Loaded Sphere");
     LoadObjectLoadedScene("Data/3D/Stat.obj", "Loaded Statue", vec3(5,5,5));
+
+#endif
 
     m_nSceneNumber = 0;
 
@@ -334,11 +343,19 @@ void Game::ImGuiDisplayInformation()
 	ImGui::End();
 }
 
+static std::mutex MeshLock;
+
 void Game::LoadObjectLoadedScene(const char* filename, const char* levelName, vec3 scale)
 {
+
     BaseScene* pLoadingMeshScene = new BaseScene();
 
     Mesh* pLoadedMesh = new Mesh();
+
+#if ASYNC
+	std::lock_guard<std::mutex> lock(MeshLock);
+#endif
+
     pLoadedMesh->LoadObjectFromFile(filename);
     m_ResourceManager->AddMesh(filename, pLoadedMesh);
 
@@ -348,4 +365,26 @@ void Game::LoadObjectLoadedScene(const char* filename, const char* levelName, ve
 
     m_Scenes[levelName] = pLoadingMeshScene;
     m_SceneNames.push_back(levelName);
+
+#if ASYNC
+	std::lock_guard<std::mutex> unlock(MeshLock);
+#endif
 }
+
+void Game::LoadJsonLoadedScene(const char* filename, const char* scenename, flagSize sceneFlags)
+{
+
+	BaseScene* loadedSceneOne = new BaseScene();
+	loadedSceneOne->LoadFromFile(filename, this, false);
+	loadedSceneOne->SetSceneGLFlags(sceneFlags);
+
+#if ASYNC
+	std::lock_guard<std::mutex> lock(MeshLock);
+#endif
+
+	m_Scenes[scenename] = loadedSceneOne;
+	m_SceneNames.push_back(scenename);
+
+}
+
+
