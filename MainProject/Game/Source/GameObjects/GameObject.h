@@ -44,6 +44,8 @@ public:
 
     void SetActive(bool active) { bIsActive = active; }
     inline bool GetActive() { return bIsActive; }
+    void Activate();
+    void Deactivate();
 
 	void CreatePhysicsBody(bool isDynamic);
 

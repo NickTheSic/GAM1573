@@ -206,7 +206,8 @@ void BaseScene::ActivateScene()
     bIsActive = true;
     for (GameObject* go : m_pGameObjects)
     {
-        go->SetActive(bIsActive);
+		go->Activate();
+        //go->SetActive(bIsActive);
     }
 
 	m_pGame->SetGLFlags(SceneGLFlags);
@@ -218,7 +219,8 @@ void BaseScene::DeactivateScene()
 	bIsActive = false;
 	for (GameObject* go : m_pGameObjects)
 	{
-		go->SetActive(bIsActive);
+		go->Deactivate();
+		//go->SetActive(bIsActive);
 	}
 }
 

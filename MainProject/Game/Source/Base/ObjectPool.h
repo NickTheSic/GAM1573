@@ -11,6 +11,7 @@ public:
     Type GetObjectFromPool()
     {
         Type obj = m_Objects.back();
+        obj->Activate(); //TODO: Note this couold break if object ppool has something other than a gameobject
         m_Objects.pop_back();
         return obj;
     }
@@ -27,6 +28,7 @@ public:
 
     void ReturnObjectToPool(Type obj)
     {
+        obj->Deactivate(); //TODO: Note this couold break if object ppool has something other than a gameobject
         m_Objects.push_back(obj);
     }
 

@@ -29,7 +29,7 @@ GameObject::~GameObject()
 
 void GameObject::Update(float deltaTime)
 {
-    if (m_pPhysicsBody != nullptr)
+    if (m_pPhysicsBody != nullptr && bIsActive)
     {
         vec3 bodyPos = m_pPhysicsBody->GetPosition();
         SetPosition(bodyPos);
@@ -50,6 +50,18 @@ void GameObject::OnEvent(fw::Event* pEvent)
 
 }
 
+void GameObject::Activate()
+{
+    //TODO: Setup activate gameobject
+    SetActive(true);
+}
+
+void GameObject::Deactivate()
+{
+    //TODO: Setup deactivate gameobject
+    SetActive(false);
+}
+
 void GameObject::CreatePhysicsBody(bool isDynamic)
 {
 	m_pPhysicsBody = m_pScene->GetPhysicsWorld()->CreateBody(m_Position, 0, isDynamic, this);
@@ -65,7 +77,9 @@ void GameObject::ApplyForce(vec3 dir, float force, vec3 origin)
 
 void GameObject::MakePhysicsBox(vec3 size)
 {
-    m_pPhysicsBody->SetBox(size);
+    assert(m_pPhysicsBody); //Gotta make sure you have a body before you make a box
+    if (m_pPhysicsBody)
+        m_pPhysicsBody->SetBox(size);
 }
 
 bool GameObject::IsColliding(GameObject* pOtherGameObject)
