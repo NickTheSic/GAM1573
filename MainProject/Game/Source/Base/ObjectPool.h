@@ -29,6 +29,7 @@ public:
     void ReturnObjectToPool(Type obj)
     {
         obj->Deactivate(); //TODO: Note this couold break if object ppool has something other than a gameobject
+        obj->ObjectPoolOwner(this); //TODO: Note this wont work on not gameobjects
         m_Objects.push_back(obj);
     }
 

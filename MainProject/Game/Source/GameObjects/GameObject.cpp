@@ -29,12 +29,12 @@ GameObject::~GameObject()
 
 void GameObject::Update(float deltaTime)
 {
-    if (m_pPhysicsBody != nullptr && bIsActive)
+    if (m_pPhysicsBody != nullptr)
     {
         vec3 bodyPos = m_pPhysicsBody->GetPosition();
-        SetPosition(bodyPos);
+        this->SetPosition(bodyPos);
+       /// m_pPhysicsBody->SetPosition(m_Position);
     }
-
 }
 
 void GameObject::Draw(Camera* pCamera)
@@ -54,12 +54,21 @@ void GameObject::Activate()
 {
     //TODO: Setup activate gameobject
     SetActive(true);
+    if (m_pPhysicsBody)
+    {
+        m_pPhysicsBody->ActivateBody();
+    }
 }
 
 void GameObject::Deactivate()
 {
     //TODO: Setup deactivate gameobject
     SetActive(false);
+    
+    if (m_pPhysicsBody)
+    {
+        m_pPhysicsBody->DeactivateBody();
+    }
 }
 
 void GameObject::CreatePhysicsBody(bool isDynamic)
@@ -90,6 +99,7 @@ bool GameObject::IsColliding(GameObject* pOtherGameObject)
 
 void GameObject::OnCollision(GameObject* pOtherGameObject)
 {
+
 }
 
 void GameObject::ObjectPoolOwner(ObjectPool<GameObject*>* owningPool)

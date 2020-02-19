@@ -7,7 +7,9 @@
 
 BoxStacking::BoxStacking()
 {
+    SceneGLFlags = 4;
 
+    m_TestActivateTimer = 0;
 }
 
 BoxStacking::~BoxStacking()
@@ -26,7 +28,7 @@ void BoxStacking::Init(Game* game, ResourceManager* pResourceManager, bool activ
         std::stringstream Name;
         Name << "Box: " << i;
 
-        GameObject* pBox = new GameObject(this, Name.str() , vec3(0,i,0), vec3(0,0,0), vec3(1,1,1), pResourceManager->GetMesh("Box"), pResourceManager->GetMaterial("Ground"));
+        GameObject* pBox = new GameObject(this, Name.str(), vec3(0, i, 0), vec3(0, 0, 0), vec3(1, 1, 1), pResourceManager->GetMesh("Box"), pResourceManager->GetMaterial("Megaman"));
         pBox->CreatePhysicsBody(true);
         pBox->MakePhysicsBox(vec2(1, 1));
         pBox->Deactivate();
@@ -45,6 +47,15 @@ void BoxStacking::Update(float delta)
 {
     BaseScene::Update(delta);
     ImGuiDisplay();
+
+    m_TestActivateTimer += delta;
+    if (m_TestActivateTimer >= 2)
+    {
+        m_TestActivateTimer = 0;
+        if (m_PhysicsBoxPool.PoolSize() > 0)
+            m_pGameObjects.push_back(m_PhysicsBoxPool.GetObjectFromPool());
+    }
+
 }
 
 void BoxStacking::Draw()
@@ -68,11 +79,21 @@ void BoxStacking::DeactivateScene()
 
 void BoxStacking::ImGuiDisplay()
 {
-    ImGui::Begin("Box Stacking");
+    ImGui::Begin("Box Stacking(Object Pool)");
     for (int i = 0; i < m_PhysicsBoxPool.PoolSize(); i++)
     {
         ImGui::Text(m_PhysicsBoxPool[i]->GetName().c_str());
+        ImGui::Text("Active: %d", m_PhysicsBoxPool[i]->GetActive());
         ImGui::Text("Y: %f", m_PhysicsBoxPool[i]->GetPhysicsBody()->GetPosition().y);
+    }
+    ImGui::End();
+    ImGui::Begin("Box Stacking(In Game)");
+    for (int i = 0; i < m_pGameObjects.size(); i++)
+    {
+        ImGui::Text(m_pGameObjects[i]->GetName().c_str());
+        ImGui::Text("Active: %d", m_pGameObjects[i]->GetActive());
+        ImGui::Text("Physics Y: %f", m_pGameObjects[i]->GetPhysicsBody()->GetPosition().y);
+        ImGui::Text("Object Y: %f", m_pGameObjects[i]->GetPosition().y);
     }
     ImGui::End();
 }

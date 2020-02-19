@@ -51,4 +51,14 @@ namespace fw
         m_pBody->ApplyForce(force, point, true);
     }
 
+	void PhysicsBody2D::ActivateBody()
+	{
+        m_pBody->SetActive(true);
+	}
+
+	void PhysicsBody2D::DeactivateBody()
+	{
+        m_pBody->SetActive(false);
+	}
+
 }

@@ -22,6 +22,9 @@ namespace fw
 
         b2Body* GetB2Body() { return m_pBody; };
 
+        void ActivateBody() ;
+        void DeactivateBody();
+
     protected:
         b2Body* m_pBody;
         float m_Angle;
