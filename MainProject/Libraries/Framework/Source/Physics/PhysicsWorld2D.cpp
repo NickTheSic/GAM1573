@@ -19,8 +19,12 @@ namespace fw
                CollisionEvent pEvent = new CollisionEvent( userDataA, user data b, world normal
 
                Framework-> Get event manager -> Add Event // NEed to add a framework
-
               */
+            void* pUserDataA = contact->GetFixtureA()->GetBody()->GetUserData();
+            void* pUserDataB = contact->GetFixtureB()->GetBody()->GetUserData();
+
+            //CollisionEvent* pCEvent = new CollisionEvent(pUserDataA, pUserDataB);
+            //Framework::GetEventManager()->AddEvent(pCEvent);
         }
 
         virtual void EndContact(b2Contact* contact) override

@@ -18,20 +18,20 @@ void GetDesktopResolution(int& width, int& height)
 }
 
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow){
-    Framework* pFramework = new Framework();
-    GameCore* pGame = new Game( pFramework );
+    Framework* spFramework = new Framework();
+    GameCore* pGame = new Game( spFramework );
 
     GetDesktopResolution(ScreenSizeWidth, ScreenSizeHeight);
 
     ScreenSizeWidth /= 1.5;
     ScreenSizeHeight /= 1.5;
     
-    pFramework->Init(ScreenSizeWidth, ScreenSizeHeight);
-    pFramework->Run( pGame );
-    pFramework->Shutdown();
+    spFramework->Init(ScreenSizeWidth, ScreenSizeHeight);
+    spFramework->Run( pGame );
+    spFramework->Shutdown();
 
     delete pGame;
-    delete pFramework;
+    delete spFramework;
 
     MyMemory_ValidateAllocations( true );
 }
