@@ -31,26 +31,26 @@ void Player::Update(float deltaTime)
 
 	if (m_pController)
 	{
-		if (m_pController->m_Up)
-			dir.y = 1;
-		if (m_pController->m_Down)
-			dir.y = -1;
-		if (m_pController->m_Left)
-			dir.x = -1;
-		if (m_pController->m_Right)
+		if (m_pController->IsHeld(PlayerController::Up ))
+			dir.y = 1;  
+		if (m_pController->IsHeld(PlayerController::Down) )
+			dir.y = -1;  
+		if (m_pController->IsHeld(PlayerController::Left) )
+			dir.x = -1;  
+		if (m_pController->IsHeld(PlayerController::Right) )
 			dir.x = 1;
 
-        if (m_pController->m_Reset)
-        {
-            m_pController->m_Reset = false;
-            Reset();
-        }
+        //if (m_pController->m_Reset)
+        //{
+        //    m_pController->m_Reset = false;
+        //    Reset();
+        //}
 	}
     //m_Position += dir * speed * deltaTime;
     ApplyForce(dir, speed, GetPosition());
     if (m_pPhysicsBody)
     {
-        m_pPhysicsBody->SetPosition(m_Position);
+      // m_pPhysicsBody->SetPosition(m_Position);
     }
 
     if (m_pPhysicsBody != nullptr)

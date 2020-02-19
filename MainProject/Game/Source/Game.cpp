@@ -127,7 +127,7 @@ void Game::Init()
 
 #endif
 
-    m_nSceneNumber = 0;
+    m_nSceneNumber = 3;
 
 	ActiveScene = m_Scenes[m_SceneNames[m_nSceneNumber]];
 	ActiveScene->ActivateScene();

@@ -33,7 +33,8 @@ void GameObject::Update(float deltaTime)
     {
         vec3 bodyPos = m_pPhysicsBody->GetPosition();
         this->SetPosition(bodyPos);
-       /// m_pPhysicsBody->SetPosition(m_Position);
+        m_ObjectMatrix.CreateTranslation(bodyPos);
+        //m_pPhysicsBody->SetPosition(m_Position);
     }
 }
 

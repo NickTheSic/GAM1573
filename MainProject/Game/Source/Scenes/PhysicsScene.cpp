@@ -53,6 +53,9 @@ void PhysicsScene::Update(float delta)
     {
         m_pPlayer->GetMatrix()->CreateTranslation(m_pPlayer->GetPosition());
     }
+
+    //TODO: Change this later
+    m_pPlayerController->SetOldFlags();
 }
 
 void PhysicsScene::ActivateScene()

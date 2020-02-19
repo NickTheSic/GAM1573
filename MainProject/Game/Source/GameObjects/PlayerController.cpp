@@ -6,10 +6,8 @@ using namespace fw;
 
 PlayerController::PlayerController()
 {
-    m_Up = false;
-    m_Down = false;
-    m_Left = false;
-    m_Right = false;
+    m_Flags = None;
+    m_OldFlags = 0;
 }
 
 PlayerController::~PlayerController()
@@ -24,22 +22,38 @@ void PlayerController::OnEvent(fw::Event* pEvent)
     {
         InputEvent* pIE = (InputEvent*)pEvent;
 
-        if( pIE->GetState() == InputState::Pressed )
+        if (pIE->GetState() == InputState::Pressed)
         {
-            if( pIE->GetKeyCode() == 'W' ) m_Up = true;
-            if( pIE->GetKeyCode() == 'S' ) m_Down = true;
-            if( pIE->GetKeyCode() == 'A' ) m_Left = true;
-            if( pIE->GetKeyCode() == 'D' ) m_Right = true;
-            if (pIE->GetKeyCode() == 'R') m_Reset = true;
+            if (pIE->GetKeyCode() == 'W') m_Flags |= Up;
+            if (pIE->GetKeyCode() == 'D') m_Flags |= Right;
+            if (pIE->GetKeyCode() == 'A') m_Flags |= Left;
+            if (pIE->GetKeyCode() == 'S') m_Flags |= Down;
+            //if (pIE->GetKeyCode() == 'R') m_Flags |= true;
+            
         }
 
         if( pIE->GetState() == InputState::Released )
         {
-            if( pIE->GetKeyCode() == 'W' ) m_Up = false;
-            if( pIE->GetKeyCode() == 'S' ) m_Down = false;
-            if( pIE->GetKeyCode() == 'A' ) m_Left = false;
-            if( pIE->GetKeyCode() == 'D' ) m_Right = false;
-            if (pIE->GetKeyCode() == 'R') m_Reset = false;
+            if( pIE->GetKeyCode() == 'W' ) m_Flags &= ~Up;
+            if (pIE->GetKeyCode() == 'D' ) m_Flags &= ~Right;
+            if( pIE->GetKeyCode() == 'A' ) m_Flags &= ~Left;
+            if( pIE->GetKeyCode() == 'S' ) m_Flags &= ~Down;
+            //if (pIE->GetKeyCode() == 'R') m_Reset = false;
         }
     }
+}
+
+bool PlayerController::WasPressed(InputFlags flag)
+{
+    return (m_OldFlags & flag) == 0 && (m_Flags & flag);
+}
+
+bool PlayerController::IsHeld(InputFlags flag)
+{
+    return (m_Flags & flag) == flag;
+}
+
+bool PlayerController::WasReleased(InputFlags flag)
+{
+    return false;
 }
