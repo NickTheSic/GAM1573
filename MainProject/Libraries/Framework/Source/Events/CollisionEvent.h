@@ -9,7 +9,10 @@ namespace fw
 	public:
 		CollisionEvent(void* userDataA, void* userDataB);
 
-		std::string GetType() override;
+        std::string GetType() override
+        {
+            return "CollisionEvent";
+        };
 
 	};
 }

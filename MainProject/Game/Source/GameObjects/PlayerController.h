@@ -12,6 +12,7 @@ public:
         Left = 4,
         Right = 8,
         Action = 16,
+        Reset = 32,
     };
 
 protected:

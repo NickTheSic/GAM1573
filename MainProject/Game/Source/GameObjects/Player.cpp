@@ -40,11 +40,10 @@ void Player::Update(float deltaTime)
 		if (m_pController->IsHeld(PlayerController::Right) )
 			dir.x = 1;
 
-        //if (m_pController->m_Reset)
-        //{
-        //    m_pController->m_Reset = false;
-        //    Reset();
-        //}
+        if (m_pController->WasPressed(PlayerController::Reset))
+        {
+            Reset();
+        }
 	}
     //m_Position += dir * speed * deltaTime;
     ApplyForce(dir, speed, GetPosition());
@@ -63,4 +62,5 @@ void Player::Reset()
 {
     //Have to reset the fall speed on the body too somehow
     m_Position = vec3(0, 0, 0);
+    m_pPhysicsBody->SetPosition(vec3(0,0,0));
 }

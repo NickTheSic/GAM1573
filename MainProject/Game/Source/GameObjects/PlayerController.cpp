@@ -28,8 +28,8 @@ void PlayerController::OnEvent(fw::Event* pEvent)
             if (pIE->GetKeyCode() == 'D') m_Flags |= Right;
             if (pIE->GetKeyCode() == 'A') m_Flags |= Left;
             if (pIE->GetKeyCode() == 'S') m_Flags |= Down;
-            //if (pIE->GetKeyCode() == 'R') m_Flags |= true;
-            
+            if (pIE->GetKeyCode() == 'R') m_Flags |= Reset;
+            if (pIE->GetKeyCode() == ' ') m_Flags |= Action;
         }
 
         if( pIE->GetState() == InputState::Released )
@@ -38,7 +38,8 @@ void PlayerController::OnEvent(fw::Event* pEvent)
             if (pIE->GetKeyCode() == 'D' ) m_Flags &= ~Right;
             if( pIE->GetKeyCode() == 'A' ) m_Flags &= ~Left;
             if( pIE->GetKeyCode() == 'S' ) m_Flags &= ~Down;
-            //if (pIE->GetKeyCode() == 'R') m_Reset = false;
+            if (pIE->GetKeyCode() == 'R' ) m_Flags &= ~Reset;
+            if (pIE->GetKeyCode() == ' ' ) m_Flags &= ~Action;
         }
     }
 }

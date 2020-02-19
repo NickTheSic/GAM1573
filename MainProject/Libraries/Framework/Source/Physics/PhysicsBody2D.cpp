@@ -7,7 +7,7 @@ namespace fw
     PhysicsBody2D::PhysicsBody2D(b2Body* body) 
         : m_pBody(body)
     {
-        
+        m_Angle = 0;
     }
 
     PhysicsBody2D::~PhysicsBody2D()
