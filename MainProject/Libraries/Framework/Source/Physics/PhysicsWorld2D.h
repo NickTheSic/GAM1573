@@ -6,11 +6,12 @@ class b2World;
 namespace fw
 {
     class IPhysicsBody;
+    class Framework;
 
     class PhysicsWorld2D : public IPhysicsWorld
     {
     public:
-        PhysicsWorld2D(ShaderProgram* shader);
+        PhysicsWorld2D(ShaderProgram* shader, Framework* pFramework);
         virtual ~PhysicsWorld2D();
 
         virtual void Update(float delta) override;

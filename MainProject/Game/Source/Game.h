@@ -58,7 +58,7 @@ public:
 
 	//void ChangeScene();
 
-	ResourceManager* GetResourceManager() {return m_ResourceManager;}
+	ResourceManager* GetResourceManager() {return m_ResourceManager;} 
 
 	Mesh* CreateNewBoxMesh(const char* name, const vec2& size, const vec2& offset = vec2(0, 0));
 	Mesh* CreateNewCubeMesh(const char* name, const vec3& size);

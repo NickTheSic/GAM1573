@@ -62,5 +62,7 @@ void Player::Reset()
 {
     //Have to reset the fall speed on the body too somehow
     m_Position = vec3(0, 0, 0);
+    m_pPhysicsBody->DeactivateBody();
+    m_pPhysicsBody->ActivateBody();
     m_pPhysicsBody->SetPosition(vec3(0,0,0));
 }

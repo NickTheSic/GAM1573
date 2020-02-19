@@ -23,7 +23,7 @@ void PhysicsScene::Init(Game* pGame, ResourceManager* pResourceManager, bool isA
 
 	m_pPlayerController = new PlayerController();
 
-    m_pPhysicsWorld = new fw::PhysicsWorld2D(pResourceManager->GetShader("DebugDraw"));
+    m_pPhysicsWorld = new fw::PhysicsWorld2D(pResourceManager->GetShader("DebugDraw"), pGame->GetFramework());
 
 	//Bacakground Objects first
 	Mesh* groundMesh = pResourceManager->GetMesh("GroundBox");

@@ -8,6 +8,16 @@ namespace fw
 
     class Box2DContactListener : public b2ContactListener
     {
+    protected:
+        Framework* m_pFramework;
+
+    public:
+        Box2DContactListener(Framework* pFramework):
+            m_pFramework(pFramework)
+        {
+
+        };
+
         virtual void BeginContact(b2Contact* contact) override
         {
             /*TODO
@@ -23,8 +33,8 @@ namespace fw
             void* pUserDataA = contact->GetFixtureA()->GetBody()->GetUserData();
             void* pUserDataB = contact->GetFixtureB()->GetBody()->GetUserData();
 
-            //CollisionEvent* pCEvent = new CollisionEvent(pUserDataA, pUserDataB);
-            //Framework::GetEventManager()->AddEvent(pCEvent);
+            CollisionEvent* pCEvent = new CollisionEvent(pUserDataA, pUserDataB);
+            m_pFramework->GetEventManager()->AddEventToQueue(pCEvent);
         }
 
         virtual void EndContact(b2Contact* contact) override
@@ -35,7 +45,7 @@ namespace fw
 
 
 
-    PhysicsWorld2D::PhysicsWorld2D(ShaderProgram* shader)
+    PhysicsWorld2D::PhysicsWorld2D(ShaderProgram* shader, Framework* pFramework)
     {
         m_pWorld = new b2World(b2Vec2(0, -10));
 
@@ -43,9 +53,8 @@ namespace fw
         m_VelocityIterations = 8;
         m_PositionIterations = 3;
 
-        m_ContactListener = new Box2DContactListener();
+        m_ContactListener = new Box2DContactListener(pFramework);
         m_pWorld->SetContactListener(m_ContactListener);
-
 
 
         m_pDebugDraw = new Box2DDebugDraw(shader, nullptr, nullptr);

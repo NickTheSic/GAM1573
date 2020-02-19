@@ -17,6 +17,8 @@ public:
     void ActivateScene() override;
     void DeactivateScene() override;
 
+    void PlaceBox();
+
     void ImGuiDisplay();
 
 protected:

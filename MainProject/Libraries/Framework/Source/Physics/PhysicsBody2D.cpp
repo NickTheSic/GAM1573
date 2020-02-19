@@ -59,6 +59,8 @@ namespace fw
 	void PhysicsBody2D::DeactivateBody()
 	{
         m_pBody->SetActive(false);
+        m_pBody->SetAngularVelocity(0);
+        m_pBody->SetLinearVelocity(b2Vec2(0, 0));
 	}
 
 }
