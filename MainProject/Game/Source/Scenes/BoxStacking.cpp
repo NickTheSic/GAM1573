@@ -24,12 +24,12 @@ void BoxStacking::Init(Game* game, ResourceManager* pResourceManager, bool activ
     m_pPhysicsWorld = new fw::PhysicsWorld2D(pResourceManager->GetShader("DebugDraw"), game->GetFramework());
     ActiveCamera = new Camera(this, vec3(0, 10,-25), 50, 1 );
     
-    for (int i = 0; i < 20; i++)
+    for (int i = 0; i < 21; i++)
     {
         std::stringstream Name;
         Name << "Box: " << i;
 
-        GameObject* pBox = new GameObject(this, Name.str(), vec3(0, i, 0), vec3(0, 0, 0), vec3(1, 1, 1), pResourceManager->GetMesh("Box"), pResourceManager->GetMaterial("Megaman"));
+        GameObject* pBox = new GameObject(this, Name.str(), vec3((i%3) - 1, 25, 0), vec3(0, 0, 0), vec3(1, 1, 1), pResourceManager->GetMesh("Box"), pResourceManager->GetMaterial("Megaman"));
         pBox->CreatePhysicsBody(true);
         pBox->MakePhysicsBox(vec2(1, 1));
         pBox->Deactivate();
@@ -50,7 +50,7 @@ void BoxStacking::Update(float delta)
     ImGuiDisplay();
 
     m_TestActivateTimer += delta;
-    if (m_TestActivateTimer >= 2)
+    if (m_TestActivateTimer >= 9)
     {
         m_TestActivateTimer = 0;
         PlaceBox();
