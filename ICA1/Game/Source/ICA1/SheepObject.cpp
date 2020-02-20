@@ -89,7 +89,7 @@ void SheepObject::Die()
     ICA1Scene* scene = dynamic_cast<ICA1Scene*>(m_pScene);
     if (scene)
     {
-        scene->SpawnMeatChunks(this->GetPosition(), 5);
+        scene->SpawnMeatChunks(this->GetPosition(), 10);
     }
 
 }

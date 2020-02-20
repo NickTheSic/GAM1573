@@ -216,8 +216,8 @@ void ICA1Scene::SpawnMeatChunks(vec3 spawnPos, unsigned int numChunks)
         obj->GetBody()->SetTransform(spawnPos, vec3(rand() % 360));
         obj->GetBody()->SetActive(true);
         obj->GetBody()->ApplyTorque(vec3::Random(4));
-        //obj->GetBody()->ApplyLinearImpulseToCenter(vec3::Random(2));
-        obj->GetBody()->ApplyLinearForceToCenter(vec3::Random(4));
+        //obj->GetBody()->ApplyLinearImpulseToCenter(vec3(2));
+        obj->GetBody()->ApplyLinearForceToCenter(vec3::Random(10));
     }
     
 }
