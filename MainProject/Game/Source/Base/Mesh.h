@@ -2,6 +2,13 @@
 
 #include "VertexFormat.h"
 
+//I wanted to add ASYNC stuff
+struct MeshInitData
+{
+    unsigned int Size;
+    VertexFormat* Formats;
+};
+
 class Material;
 class Camera;
 class GameObject;
@@ -23,6 +30,7 @@ public:
 
     void Init(VertexFormat* pVerts, int numVerts, unsigned int* pIndices, int numIndices, GLenum primitiveType, GLenum usage);
     void Init(VertexFormat* pVerts, unsigned int numVerts, GLenum primitiveType);
+    void Init(MeshInitData* data);
     void Draw(Camera* pCamera, GameObject* pDrawObject, Material* pMaterial);
 
     void SetUniformMatrix(GLuint program, const char* name, const mat4& matrix);
@@ -38,6 +46,8 @@ public:
     void CreateZPlane(vec2 size, ivec2 vertcount, vec2 offset = vec2(0, 0)); //Create plane on the Z
 
     void LoadObjectFromFile(const char* filename);
+
+    MeshInitData* ReturnObjectInformation(const char* filename);
 
 };
 

@@ -22,4 +22,4 @@ int ScreenSizeHeight;
 
 #define SafeDelete(p) do{ if (p != nullptr){delete p;} p = nullptr;} while(false);
 
-
+#define ASYNC 0
