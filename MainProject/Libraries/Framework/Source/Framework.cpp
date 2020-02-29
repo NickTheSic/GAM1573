@@ -198,6 +198,8 @@ namespace fw
 
         m_CurrentWindowWidth = width;
         m_CurrentWindowHeight = height;
+
+        glViewport(0, 0, width, height);
     }
 
     bool Framework::CreateGLWindow(char* title, int width, int height, char colorbits, char zbits, char stencilbits, bool fullscreenflag)

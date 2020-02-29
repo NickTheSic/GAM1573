@@ -2,6 +2,7 @@
 #include "PhysicsWorld2D.h"
 #include "box2d/box2d.h"
 #include "Box2DDebugDraw.h"
+#include "../Utility/ShaderProgram.h"
 
 namespace fw
 {
