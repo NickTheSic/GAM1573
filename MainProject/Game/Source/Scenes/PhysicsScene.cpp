@@ -28,7 +28,7 @@ void PhysicsScene::Init(Game* pGame, ResourceManager* pResourceManager, bool isA
 	//Bacakground Objects first
 	Mesh* groundMesh = pResourceManager->GetMesh("GroundBox");
 	Ground = AddGameObject(new GameObject(this, "Ground", vec3(0, -4, 0.1),vec3(0, -0, 0), vec3(1,1,1), groundMesh, pResourceManager->GetMaterial("Ground")));
-	Ground->CreatePhysicsBody(true);
+	Ground->CreatePhysicsBody(false);
 	Ground->MakePhysicsBox(vec2(5, 1));
 
 	GameObject* player = AddGameObject(new Player(this, pResourceManager->GetMesh("Box"), pResourceManager->GetMaterial("Megaman"), vec3(0, 0, 0), 0, m_pPlayerController));
@@ -36,11 +36,11 @@ void PhysicsScene::Init(Game* pGame, ResourceManager* pResourceManager, bool isA
 	player->MakePhysicsBox(vec2(1, 1));
     m_pPlayer = dynamic_cast<Player*>(player);
 
-    GameObject* joint = AddGameObject(new GameObject(this, "Joint", vec3(0, 4, 0.1), vec3(0, -0, 0), vec3(1, 1, 1), groundMesh, pResourceManager->GetMaterial("Ground")));
-    joint->CreatePhysicsBody(false);
+    GameObject* joint = AddGameObject(new GameObject(this, "Joint", vec3(0, 0, 0.1), vec3(0, -0, 0), vec3(1, 1, 1), groundMesh, pResourceManager->GetMaterial("Ground")));
+    joint->CreatePhysicsBody(true);
     joint->MakePhysicsBox(vec2(5, 2));
 
-    m_pPhysicsWorld->CreateRevoluteJoint(joint->GetPhysicsBody(), Ground->GetPhysicsBody(), vec3(0,0,0));
+    m_pPhysicsWorld->CreateRevoluteJoint(joint->GetPhysicsBody(), Ground->GetPhysicsBody(), vec3(0,3,0));
 
     BaseScene::Init(pGame, pResourceManager, isActive);
 }
