@@ -38,9 +38,9 @@ void PhysicsScene::Init(Game* pGame, ResourceManager* pResourceManager, bool isA
 
     GameObject* joint = AddGameObject(new GameObject(this, "Joint", vec3(0, 0, 0.1), vec3(0, -0, 0), vec3(1, 1, 1), groundMesh, pResourceManager->GetMaterial("Ground")));
     joint->CreatePhysicsBody(true);
-    joint->MakePhysicsBox(vec2(5, 2));
+    joint->MakePhysicsBox(vec2(3, 2));
 
-    m_pPhysicsWorld->CreateRevoluteJoint(joint->GetPhysicsBody(), Ground->GetPhysicsBody(), vec3(0,3,0));
+    m_pPhysicsWorld->CreateRevoluteJoint(Ground->GetPhysicsBody(), joint->GetPhysicsBody(), vec3(0,0,0));
 
     BaseScene::Init(pGame, pResourceManager, isActive);
 }
