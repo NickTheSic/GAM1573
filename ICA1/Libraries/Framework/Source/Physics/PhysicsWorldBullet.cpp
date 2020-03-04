@@ -1,18 +1,17 @@
 #include "FrameworkPCH.h"
 
 #include "PhysicsWorldBullet.h"
-//#include "box2d/box2d.h"
 
 namespace fw
 {
 
-    PhysicsWorldBullet::PhysicsWorld2D(Framework* pFramework)
+    PhysicsWorldBullet::PhysicsWorldBullet(Framework* pFramework)
     : PhysicsWorld( pFramework )
     {
 
     }
 
-    PhysicsWorldBullet::~PhysicsWorld2D()
+    PhysicsWorldBullet::~PhysicsWorldBullet()
     {
 
     }

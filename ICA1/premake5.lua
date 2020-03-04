@@ -87,3 +87,6 @@ project "Framework"
 
     filter "files:Libraries/Framework/Libraries/LodePNG/**"
         disablewarnings { "4551", "4334", "4267" }
+
+    filter "files:Libraries/Framework/Libraries/Bullet3D/**"
+        disablewarnings { "4305", "4267", "4244" }
