@@ -13,7 +13,7 @@ namespace fw
 
     PhysicsBodyBullet::~PhysicsBodyBullet()
     {
-        //m_pBody->DestroyBody( m_pBody );
+        delete m_pBody->getCollisionShape();
         m_pWorld->removeRigidBody(m_pBody);
         if (m_pBody != nullptr)
             delete m_pBody;
@@ -21,7 +21,14 @@ namespace fw
 
     void PhysicsBodyBullet::AddBox(Vector3 size, float density)
     {
+        btCollisionShape* Shape = new btBoxShape(btVector3(size.x*0.5, size.y * 0.5, size.z * 0.5));
+        m_pBody->setCollisionShape(Shape);
 
+        btVector3 localInertia(0, 0, 0);
+        Shape->calculateLocalInertia(density, localInertia);
+        m_pWorld->removeRigidBody(m_pBody);
+        m_pBody->setMassProps(density, localInertia);
+        m_pWorld->addRigidBody(m_pBody);
     }
 
     void PhysicsBodyBullet::AddCircle(float radius, float density)
@@ -31,9 +38,9 @@ namespace fw
 
     Vector3 PhysicsBodyBullet::GetPosition()
     {
-        //btVector3 pos = m_pBody->GetPosition();
-        Vector3 pos = Vector3(0, 0, 0);
-        return Vector3( pos.x, pos.y, pos.z );
+        btVector3& pos = m_pBody->getWorldTransform().getOrigin();
+
+        return Vector3( pos.getX(), pos.getY(), pos.getZ() );
     }
 
     Vector3 PhysicsBodyBullet::GetRotation()

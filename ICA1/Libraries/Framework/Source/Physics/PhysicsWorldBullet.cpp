@@ -45,8 +45,6 @@ namespace fw
     PhysicsBody* PhysicsWorldBullet::CreateBody(Vector3 pos, Vector3 rot, bool isDynamic, void* pUserData)
     {
 
-        btCollisionShape* Shape = new btBoxShape(btVector3(btScalar(50.), btScalar(50.), btScalar(50.)));
-
         btTransform Transform;
         Transform.setIdentity();
         Transform.setOrigin(btVector3(pos.x, pos.y, pos.z));
