@@ -2,6 +2,12 @@
 
 #include "PhysicsWorld.h"
 
+class btDefaultCollisionConfiguration;
+class btCollisionDispatcher;
+class btBroadphaseInterface;
+class btSequentialImpulseConstraintSolver;
+class btDiscreteDynamicsWorld;
+
 namespace fw
 {
     class PhysicsBody;
@@ -9,6 +15,12 @@ namespace fw
     class PhysicsWorldBullet : public PhysicsWorld
     {
     protected:
+
+        btDefaultCollisionConfiguration* m_pcollisionConfiguration;
+        btCollisionDispatcher* m_pdispatcher;
+        btBroadphaseInterface* m_poverlappingPairCache;
+        btSequentialImpulseConstraintSolver* m_psolver;
+        btDiscreteDynamicsWorld* m_pdynamicsWorld;
 
     public:
         PhysicsWorldBullet(Framework* pFramework);
