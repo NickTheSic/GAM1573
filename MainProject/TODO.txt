@@ -20,6 +20,9 @@ Get Rotation working
 
 Get joints working
 
+Bullet3D: 
+	Edit the lua file
+
 ASK JIMMY:
 	About setting position of the gameobject and b2body
 		When setting the b2body position to the gameobject position it rotates the b2body
