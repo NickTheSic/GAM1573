@@ -8,7 +8,7 @@
 
 BoxStacking::BoxStacking()
 {
-    SceneGLFlags = 4;
+    SceneGLFlags = 0;
 
     m_TestActivateTimer = 0;
 }
@@ -22,7 +22,7 @@ void BoxStacking::Init(Game* game, ResourceManager* pResourceManager, bool activ
 {
     m_pGame = game;
     m_pPhysicsWorld = new fw::PhysicsWorld2D(pResourceManager->GetShader("DebugDraw"), game->GetFramework());
-    ActiveCamera = new Camera(this, vec3(0, 10,-25), 50, 1 );
+    ActiveCamera = new Camera(this, vec3(0, 0,-15), 50, 1 );
     
     for (int i = 0; i < 21; i++)
     {
@@ -88,19 +88,16 @@ void BoxStacking::PlaceBox()
 void BoxStacking::ImGuiDisplay()
 {
     ImGui::Begin("Box Stacking(Object Pool)");
-
     for (int i = 0; i < m_PhysicsBoxPool.PoolSize(); i++)
     {
         ImGui::Text(m_PhysicsBoxPool[i]->GetName().c_str());
         ImGui::Text("Active: %d", m_PhysicsBoxPool[i]->GetActive());
         ImGui::Text("Y: %f", m_PhysicsBoxPool[i]->GetPhysicsBody()->GetPosition().y);
     }
-
     ImGui::End();
 
 
     ImGui::Begin("Box Stacking(In Game)");
-
     if (ImGui::Button("Send Box"))
     {
         PlaceBox();
@@ -119,6 +116,26 @@ void BoxStacking::ImGuiDisplay()
         ImGui::Text("Physics Y: %f", m_pGameObjects[i]->GetPhysicsBody()->GetPosition().y);
         ImGui::Text("Object Y: %f", m_pGameObjects[i]->GetPosition().y);
     }
-
     ImGui::End();
+
+
+    ImGui::Begin("Box2D Debug Draw");
+    if (ImGui::Button("Debug Active"))
+    {
+        fw::PhysicsWorld2D* pWorld = dynamic_cast<fw::PhysicsWorld2D*>(m_pPhysicsWorld);
+        if (pWorld)
+        {
+            pWorld->SetDoesDebug(true);
+        }
+    }
+    if (ImGui::Button("Debug Deactivate"))
+    {
+        fw::PhysicsWorld2D* pWorld = dynamic_cast<fw::PhysicsWorld2D*>(m_pPhysicsWorld);
+        if (pWorld)
+        {
+            pWorld->SetDoesDebug(false);
+        }
+    }
+    ImGui::End();
+
 }

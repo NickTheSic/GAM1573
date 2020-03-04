@@ -17,7 +17,7 @@ void PhysicsScene::Init(Game* pGame, ResourceManager* pResourceManager, bool isA
 {
 	m_pGame = pGame;
 
-    SceneGLFlags = 4;
+    SceneGLFlags = 0;
 
 	ActiveCamera = new Camera(this, vec3(0, 0, -10), 50, 1, 0.1f, 800.f);
 
@@ -40,7 +40,7 @@ void PhysicsScene::Init(Game* pGame, ResourceManager* pResourceManager, bool isA
     joint->CreatePhysicsBody(true);
     joint->MakePhysicsBox(vec2(3, 2));
 
-    m_pPhysicsWorld->CreateRevoluteJoint(Ground->GetPhysicsBody(), joint->GetPhysicsBody(), vec3(0,0,0));
+    m_pPhysicsWorld->CreateRevoluteJoint(Ground->GetPhysicsBody(), joint->GetPhysicsBody(), vec3(0,3,0));
 
     BaseScene::Init(pGame, pResourceManager, isActive);
 }
@@ -56,6 +56,28 @@ void PhysicsScene::Update(float delta)
 
     //TODO: Change this later
     m_pPlayerController->SetOldFlags();
+
+
+    ImGui::Begin("Box2D Debug Draw");
+
+    if (ImGui::Button("Debug Active"))
+    {
+        fw::PhysicsWorld2D* pWorld = dynamic_cast<fw::PhysicsWorld2D*>(m_pPhysicsWorld);
+        if (pWorld)
+        {
+            pWorld->SetDoesDebug(true);
+        }
+    }
+    if (ImGui::Button("Debug Deactivate"))
+    {
+        fw::PhysicsWorld2D* pWorld = dynamic_cast<fw::PhysicsWorld2D*>(m_pPhysicsWorld);
+        if (pWorld)
+        {
+            pWorld->SetDoesDebug(false);
+        }
+    }
+
+    ImGui::End();
 }
 
 void PhysicsScene::ActivateScene()

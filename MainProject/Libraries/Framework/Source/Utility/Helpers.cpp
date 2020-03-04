@@ -51,7 +51,7 @@ namespace fw
             long size = ftell( filehandle );
             rewind( filehandle );
 
-            filecontents = new char[size+1];
+            filecontents = new char[size + 1];
             fread( filecontents, size, 1, filehandle );
             filecontents[size] = 0;
 

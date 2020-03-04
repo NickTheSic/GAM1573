@@ -65,6 +65,8 @@ namespace fw
         //flags |= b2Draw::e_aabbBit;
         //flags |= b2Draw::e_pairBit;
 
+        bDebug = true;
+
         m_pDebugDraw->SetFlags(flags);
 
         m_pWorld->SetDebugDraw(m_pDebugDraw);
@@ -97,9 +99,11 @@ namespace fw
 
     void PhysicsWorld2D::DrawDebugData(MyMatrix* view, MyMatrix* proj)
     {
-        m_pDebugDraw->SetViewProjMatrices(view, proj);
-
-        m_pWorld->DrawDebugData();
+        if (bDebug)
+        {
+            m_pDebugDraw->SetViewProjMatrices(view, proj);
+            m_pWorld->DrawDebugData();
+        }
     }
 
     void PhysicsWorld2D::CreateRevoluteJoint(IPhysicsBody* bodyA, IPhysicsBody* bodyB, Vector3 Anchor)
@@ -112,6 +116,9 @@ namespace fw
         if (Body2DA && Body2DB)
         {
             b2Vec2 anchorPos(Anchor.x, Anchor.y);
+
+            jointDef.enableMotor = true;
+            jointDef.motorSpeed = 2;
 
             jointDef.Initialize(Body2DA, Body2DB, anchorPos);
 
