@@ -9,6 +9,7 @@
 #include "GameObjects/PlayerController.h"
 #include "Scenes/BaseScene.h"
 #include "ICA1/ICA1Scene.h"
+#include "Trig/TrigScene.h"
 
 using namespace fw;
 
@@ -58,7 +59,8 @@ void Game::Init()
     m_pResourceManager->AddTexture( "Megaman", new fw::Texture( "Data/Textures/Megaman.png" ) );
 
     //m_pPhysicsScene = new BoxStackingScene( this );
-    m_pPhysicsScene = new ICA1Scene( this );
+    //m_pPhysicsScene = new ICA1Scene( this );
+    m_pPhysicsScene = new TrigScene(this);
     m_pPhysicsScene->Init();
     
     m_pActiveScene = m_pPhysicsScene;

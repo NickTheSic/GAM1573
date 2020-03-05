@@ -63,7 +63,8 @@ void BaseScene::Reset()
 
 void BaseScene::Update(float deltaTime)
 {
-    m_pPhysicsWorld->Update( deltaTime );
+    if (m_pPhysicsWorld != nullptr)
+        m_pPhysicsWorld->Update( deltaTime );
 
     for( GameObject* object : m_Objects )
     {
@@ -81,11 +82,13 @@ void BaseScene::Draw()
     }
 }
 
-void BaseScene::AddObjectToScene(GameObject* pObj)
+GameObject* BaseScene::AddObjectToScene(GameObject* pObj)
 {
     assert( std::find( m_Objects.begin(), m_Objects.end(), pObj ) == m_Objects.end() ); // Object isn't already in list.
 
     m_Objects.push_back( pObj );
+
+    return pObj;
 }
 
 bool BaseScene::IsInScene(GameObject* pObj)

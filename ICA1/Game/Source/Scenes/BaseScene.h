@@ -25,7 +25,7 @@ public:
     virtual void Update(float deltaTime);
     virtual void Draw();
 
-    void AddObjectToScene(GameObject* pObj);
+    GameObject* AddObjectToScene(GameObject* pObj);
     bool IsInScene(GameObject* pObj);
     void RemoveObjectFromScene(GameObject* pObj);
 
