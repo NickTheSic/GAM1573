@@ -144,7 +144,7 @@ void Game::Init()
     //m_Scenes["Statue Scene"] = LoadedStatue;
     //m_SceneNames.push_back("Statue Scene");
 
-    m_nSceneNumber = 3;
+    m_nSceneNumber = 4;
 
 	ActiveScene = m_Scenes[m_SceneNames[m_nSceneNumber]];
 	ActiveScene->ActivateScene();

@@ -181,7 +181,13 @@ void BaseScene::LoadFromFile(const char* filename, Game* game, bool active)
 
 		else if (Name == "Ground")
 		{
+            cJSON* jComponents = cJSON_GetObjectItem(jObject, "Components");
+            cJSON* jSprite = cJSON_GetArrayItem(jComponents, 1);
+            std::string MaterialName = cJSON_GetObjectItem(jSprite, "Material")->valuestring;
 			//create empty GO, might just make it an else statement?
+            Mesh* mesh = GetGame()->GetResourceManager()->GetMesh("GroundBox");
+            Material* mat = GetGame()->GetResourceManager()->GetMaterial(MaterialName);
+            m_pGameObjects.push_back(new GameObject(this, "Ground", pos, 0, 1, mesh, mat));
 		}
 
 		else
