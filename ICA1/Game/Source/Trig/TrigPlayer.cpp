@@ -42,4 +42,28 @@ void TrigPlayer::Update(float deltaTime)
         dir.x = 1;
 
     m_Position += dir * speed * deltaTime;
+
+
+    if (m_Pickups.size() == 0)
+        return;
+
+    for (int i = 0; i < m_Pickups.size(); i++)
+    {
+        vec3 origin = GetPosition();
+
+        vec3 dir = m_Pickups[i]->GetPosition() - origin;
+        vec3 dir2 = dir.GetNormalized();
+
+        float orbitAngle = atan2f(dir.z + dir2.z, dir.x + dir2.x);
+        orbitAngle += deltaTime;
+
+        vec3 nPos(cos(orbitAngle) + origin.x, GetPosition().y + origin.y, sin(orbitAngle) + origin.z);
+
+        m_Pickups[i]->SetPosition(nPos);
+    }
 }
+
+void TrigPlayer::AddPickup(GameObject* obj)
+{
+    m_Pickups.push_back(obj);
+};

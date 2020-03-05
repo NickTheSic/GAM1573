@@ -39,10 +39,10 @@ void TrigPickup::OrbitObject(GameObject* Follow)
         m_pOrbitObject = Follow;
 
     vec3 origin = m_pOrbitObject->GetPosition();
-
+    
     vec3 dir = m_Position - origin;
     vec3 dir2 = dir.GetNormalized();
-
+    
     orbitAngle = atan2f(dir2.z + dir.z,dir2.x +  dir.x);
 };
 

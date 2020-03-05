@@ -67,14 +67,15 @@ void TrigScene::Update(float deltaTime)
 {
     BaseScene::Update( deltaTime );
 
-    GameObject* pPlayer = nullptr;
+    TrigPlayer* pPlayer = nullptr;
 
     for (int i = 0; i < m_Objects.size(); i++)
     {
         if (m_Objects[i]->GetName() == "Player")
         {
-            pPlayer = m_Objects[i];
-            break;
+            pPlayer = dynamic_cast<TrigPlayer*>(m_Objects[i]);
+            if (pPlayer != nullptr)
+                break;
         }
     }
 
@@ -90,6 +91,7 @@ void TrigScene::Update(float deltaTime)
         if (mag < 4)
         {
             m_Pickups[i]->OrbitObject(pPlayer);
+            //pPlayer->AddPickup(m_Pickups[i]);
         }
     }
 

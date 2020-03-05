@@ -17,6 +17,10 @@ public:
     void SetController(PlayerController* pController);
 
     virtual void Update(float deltaTime) override;
+
+    void AddPickup(GameObject* obj);
+
+    std::vector<GameObject*> m_Pickups;
 };
 
 #endif //__TrigPlayer_H__
