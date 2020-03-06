@@ -29,7 +29,7 @@ protected:
 
 public:
     GameObject(BaseScene* pScene, std::string name, vec3 pos, vec3 rot, vec3 scale, Mesh* pMesh, fw::ShaderProgram* pShader, fw::Texture* pTexture);
-    ~GameObject();
+    virtual ~GameObject();
 
     std::string GetName() { return m_Name; }
     vec3 GetPosition() { return m_Position; }
