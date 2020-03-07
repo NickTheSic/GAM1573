@@ -14,7 +14,9 @@ namespace fw
         void Update(float delta) override;
 
         Vector3 GetPosition() override;
-        void SetPosition(Vector3 pos) override;
+        Vector3 GetRotation() override;
+        void SetPosition(Vector3 pos) override { SetTransform(pos, Vector3(0, 0, 0)); };
+        void SetTransform(Vector3 pos, Vector3 rot) override;
 
         void SetBox(Vector3 size) override;
 

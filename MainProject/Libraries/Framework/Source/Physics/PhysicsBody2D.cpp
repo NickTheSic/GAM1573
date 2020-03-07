@@ -25,10 +25,16 @@ namespace fw
         return Vector3(m_pBody->GetPosition().x, m_pBody->GetPosition().y, 0);
     }
 
-    void PhysicsBody2D::SetPosition(Vector3 pos)
+	Vector3 PhysicsBody2D::GetRotation()
+	{
+        float z = m_pBody->GetAngle();
+		return Vector3(0,0, z / PI * 180.0f);
+	}
+
+    void PhysicsBody2D::SetTransform(Vector3 pos, Vector3 rot)
     {
         b2Vec2 pos2 = b2Vec2(pos.x, pos.y);
-        m_pBody->SetTransform(pos2, m_Angle);
+        m_pBody->SetTransform(pos2, rot.z / 180.0f * PI);
     }
 
     void PhysicsBody2D::SetBox(Vector3 size)

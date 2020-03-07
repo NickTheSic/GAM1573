@@ -11,7 +11,8 @@ public:
     Type GetObjectFromPool()
     {
         Type obj = m_Objects.back();
-        obj->Activate(); //TODO: Note this couold break if object ppool has something other than a gameobject
+        if (dynamic_cast<GameObject*>(obj)) //Hopefullly wrapping this helps
+            obj->Activate(); //TODO: Note this couold break if object ppool has something other than a gameobject
         m_Objects.pop_back();
         return obj;
     }
@@ -28,8 +29,11 @@ public:
 
     void ReturnObjectToPool(Type obj)
     {
-        obj->Deactivate(); //TODO: Note this couold break if object ppool has something other than a gameobject
-        obj->ObjectPoolOwner(this); //TODO: Note this wont work on not gameobjects
+        if (dynamic_cast<GameObject*>(obj)) //hopefully wrapping this helps
+        {
+            obj->Deactivate(); //TODO: Note this couold break if object ppool has something other than a gameobject
+            obj->ObjectPoolOwner(this); //TODO: Note this wont work on not gameobjects
+        }
         m_Objects.push_back(obj);
     }
 

@@ -18,6 +18,12 @@ protected:
     ObjectPool<GameObject*>* m_OwningPool = nullptr;
 
     vec3 m_Position;
+    vec3 m_Rotation;
+    vec3 m_Scale;
+
+    vec3 m_InitialPosition;
+    vec3 m_InitialRotation;
+    vec3 m_InitialScale;
 
     mat4 m_ObjectMatrix;
 
@@ -30,9 +36,13 @@ public:
     ~GameObject();
 
     vec3 GetPosition() { return m_Position; }
+    vec3 GetRotation() { return m_Rotation; }
+    vec3 GetScale() { return m_Scale; }
     //float GetRadius() { return m_Radius; }
 
     void SetPosition(vec3 pos) { m_Position = pos; }
+    void SetRotation(vec3 rot) { m_Rotation = rot; }
+    void SetScale(vec3 scale) { m_Scale = scale; }
 
     void SetPhysicsBody(IPhysicsBody* body){ m_pPhysicsBody = body;}
     IPhysicsBody* GetPhysicsBody() { return m_pPhysicsBody; }
