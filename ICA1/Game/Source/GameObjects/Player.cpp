@@ -36,5 +36,7 @@ void Player::Update(float deltaTime)
 
     m_Position += dir * speed * deltaTime;
 
+    //m_Rotation.z += deltaTime;
+
     //ImGui::Text( "%f", m_pBody->GetPosition().y );
 }
