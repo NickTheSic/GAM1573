@@ -21,6 +21,8 @@ namespace fw
         void SetBox(Vector3 size) override;
 
         void AddForce(Vector3 dir, Vector3 origin, bool wake = true) override;
+        void ApplyLinearImpulseToCenter(Vector3 impulse);
+        void ApplyTorque(Vector3 torque);
 
         b2Body* GetB2Body() { return m_pBody; };
 
@@ -29,6 +31,6 @@ namespace fw
 
     protected:
         b2Body* m_pBody;
-        float m_Angle;
+        //float m_Angle;
     };
 }

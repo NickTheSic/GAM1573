@@ -10,6 +10,10 @@ protected:
 public:
     Type GetObjectFromPool()
     {
+        if (m_Objects.empty())
+        {
+            return nullptr;
+        }
         Type obj = m_Objects.back();
         if (dynamic_cast<GameObject*>(obj)) //Hopefullly wrapping this helps
             obj->Activate(); //TODO: Note this couold break if object ppool has something other than a gameobject
@@ -19,6 +23,10 @@ public:
 
     Type GetObjectFromPool(int index)
     {
+        if (m_Objects.empty())
+        {
+            return nullptr;
+        }
         return m_Objects.at(index);
     }
 

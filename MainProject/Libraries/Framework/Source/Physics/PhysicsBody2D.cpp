@@ -7,7 +7,7 @@ namespace fw
     PhysicsBody2D::PhysicsBody2D(b2Body* body) 
         : m_pBody(body)
     {
-        m_Angle = 0;
+        //m_Angle = 0;
     }
 
     PhysicsBody2D::~PhysicsBody2D()
@@ -28,13 +28,13 @@ namespace fw
 	Vector3 PhysicsBody2D::GetRotation()
 	{
         float z = m_pBody->GetAngle();
-		return Vector3(0,0, z / PI * 180.0f);
+		return Vector3(0,0, -z / PI * 180.0f);
 	}
 
     void PhysicsBody2D::SetTransform(Vector3 pos, Vector3 rot)
     {
         b2Vec2 pos2 = b2Vec2(pos.x, pos.y);
-        m_pBody->SetTransform(pos2, rot.z / 180.0f * PI);
+        m_pBody->SetTransform(pos2, -rot.z / 180.0f * PI);
     }
 
     void PhysicsBody2D::SetBox(Vector3 size)
@@ -55,6 +55,16 @@ namespace fw
         b2Vec2 force = b2Vec2(dir.x, dir.y);
         b2Vec2 point = b2Vec2(origin.x, origin.y);
         m_pBody->ApplyForce(force, point, true);
+    }
+
+    void PhysicsBody2D::ApplyLinearImpulseToCenter(Vector3 impulse)
+    {
+        m_pBody->ApplyLinearImpulseToCenter(b2Vec2(impulse.x, impulse.y), true);
+    }
+
+    void PhysicsBody2D::ApplyTorque(Vector3 torque)
+    {
+        m_pBody->ApplyTorque(-torque.z, true);
     }
 
 	void PhysicsBody2D::ActivateBody()

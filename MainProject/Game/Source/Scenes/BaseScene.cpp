@@ -236,14 +236,27 @@ GameObject* BaseScene::AddGameObject(GameObject* NewGameObject)
     return NewGameObject;
 }
 
-void BaseScene::RemoveGameObject(GameObject* removedObject)
+void BaseScene::RemoveGameObject(GameObject* pObj)
 {
-    //assert(std::find<GameObject*>S(m_pGameObjects.begin(), m_pGameObjects.end(), removedObject) != false); //Objects exist
-    //
-    //auto it = std::find<GameObject*>(m_pGameObjects.begin, m_pGameObjects.end(), removedObject);
-    //
-    //
-    //assert() //Object still exists
+	assert(std::find(m_pGameObjects.begin(), m_pGameObjects.end(), pObj) != m_pGameObjects.end()); // Object is in list.
+
+	// Remove object.
+	auto it = std::find(m_pGameObjects.begin(), m_pGameObjects.end(), pObj);
+	if (it != m_pGameObjects.end())
+	{
+		m_pGameObjects.erase(it);
+	}
+
+	assert(std::find(m_pGameObjects.begin(), m_pGameObjects.end(), pObj) == m_pGameObjects.end()); // Object isn't still in the list.
+
+}
+
+bool BaseScene::IsInScene(GameObject* pObj)
+{
+	if (std::find(m_pGameObjects.begin(), m_pGameObjects.end(), pObj) != m_pGameObjects.end())
+		return true;
+
+	return false;
 }
 
 void BaseScene::ClearObjects()

@@ -12,6 +12,8 @@ namespace fw
         virtual void SetTransform(Vector3 pos, Vector3 rot = (0,0,0)) = 0;
         virtual void SetBox(Vector3 size) = 0;
         virtual void AddForce(Vector3 dir, Vector3 origin, bool) = 0;
+        virtual void ApplyLinearImpulseToCenter(Vector3 impulse) = 0;
+        virtual void ApplyTorque(Vector3 torque) = 0;
         virtual void ActivateBody() = 0;
         virtual void DeactivateBody() = 0;
     };

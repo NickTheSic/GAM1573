@@ -31,6 +31,8 @@ public:
     GameObject* AddGameObject(GameObject* NewGameObject);
     void RemoveGameObject(GameObject* removedObject);
 
+    bool IsInScene(GameObject* pObj);
+
 	bool GetIsActive() { return bIsActive; }
 
     Camera* GetCamera() { return ActiveCamera; }

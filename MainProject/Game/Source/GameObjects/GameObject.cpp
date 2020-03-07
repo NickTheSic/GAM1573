@@ -17,10 +17,10 @@ GameObject::GameObject(BaseScene* pScene, std::string name, vec3 pos, vec3 rot, 
 , m_Position( pos )
 , m_pPhysicsBody (nullptr)
 {
-    //m_ObjectMatrix.CreateSRT(scale, rot, pos);
     m_InitialPosition = pos;
     m_InitialRotation = rot;
     m_InitialScale = scale;
+    m_Rotation = rot;
 
     m_ObjectMatrix.CreateSRT(scale, rot, pos);
 
@@ -38,10 +38,7 @@ void GameObject::Update(float deltaTime)
     {
         vec3 bodyPos = m_pPhysicsBody->GetPosition();
         m_Position = bodyPos;
-        //m_Rotation = m_pPhysicsBody->GetRotation();
-        //m_ObjectMatrix.CreateTranslation(bodyPos);
-        //m_pPhysicsBody->SetPosition(m_Position);
-        m_Rotation.z += deltaTime * 10;
+        m_Rotation = m_pPhysicsBody->GetRotation();
         m_ObjectMatrix.CreateSRT(m_InitialScale, m_Rotation, m_Position);
     }
 }
