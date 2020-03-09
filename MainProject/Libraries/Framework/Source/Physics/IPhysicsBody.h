@@ -10,7 +10,7 @@ namespace fw
         virtual Vector3 GetRotation() = 0;
         virtual void SetPosition(Vector3 pos) = 0;
         virtual void SetTransform(Vector3 pos, Vector3 rot = (0,0,0)) = 0;
-        virtual void SetBox(Vector3 size) = 0;
+        virtual void SetBox(Vector3 size, bool bisSensor = false) = 0;
         virtual void AddForce(Vector3 dir, Vector3 origin, bool) = 0;
         virtual void ApplyLinearImpulseToCenter(Vector3 impulse) = 0;
         virtual void ApplyTorque(Vector3 torque) = 0;

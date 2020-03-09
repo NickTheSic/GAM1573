@@ -63,3 +63,29 @@ public:
     }
 
 };
+
+#include "GameObjects/GameObject.h"
+//GameObject pool for game objects
+class GameObjectPool : public ObjectPool<GameObject*>
+{
+public:
+    GameObject* GetObjectFromPool()
+    {
+        if (m_Objects.empty())
+        {
+            return nullptr;
+        }
+        GameObject* obj = m_Objects.back();
+        obj->Activate(); 
+        m_Objects.pop_back();
+        return obj;
+    }
+
+    void ReturnObjectToPool(GameObject* obj)
+    {
+        obj->Deactivate();
+        obj->ObjectPoolOwner(this);
+       
+        m_Objects.push_back(obj);
+    }
+};

@@ -7,7 +7,7 @@ namespace fw
     PhysicsBody2D::PhysicsBody2D(b2Body* body) 
         : m_pBody(body)
     {
-        //m_Angle = 0;
+        
     }
 
     PhysicsBody2D::~PhysicsBody2D()
@@ -37,16 +37,18 @@ namespace fw
         m_pBody->SetTransform(pos2, -rot.z / 180.0f * PI);
     }
 
-    void PhysicsBody2D::SetBox(Vector3 size)
+    void PhysicsBody2D::SetBox(Vector3 size, bool bisSensor)
     {
 		b2PolygonShape boxShape;
 		boxShape.SetAsBox(size.x/2, size.y/2);
+
 		b2FixtureDef fixtureDef;
 		fixtureDef.shape = &boxShape;
-		//fixtureDef.density = 1;
-		//fixtureDef.isSensor = false;
-		//fixtureDef.friction = 0.2f;
-		//fixtureDef.restitution = 0.0f;
+		fixtureDef.density = 1;
+		fixtureDef.isSensor = bisSensor;
+		fixtureDef.friction = 0.2f;
+		fixtureDef.restitution = 0.0f;
+
 		m_pBody->CreateFixture(&fixtureDef);
     }
 

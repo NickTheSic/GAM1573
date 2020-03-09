@@ -117,8 +117,9 @@ namespace fw
         {
             b2Vec2 anchorPos(Anchor.x, Anchor.y);
 
-            jointDef.enableMotor = true;
-            jointDef.motorSpeed = 2;
+            //jointDef.enableMotor = true;
+            //jointDef.motorSpeed = 2;
+            jointDef.collideConnected = false;
 
             jointDef.Initialize(Body2DA, Body2DB, anchorPos);
 

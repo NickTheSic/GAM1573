@@ -25,7 +25,7 @@ protected:
 
     float m_TestActivateTimer;
 
-    ObjectPool<GameObject*> m_PhysicsBoxPool;
+    GameObjectPool m_PhysicsBoxPool;
 
 };
 
