@@ -12,7 +12,6 @@ class Player;
 class PlayerController;
 class ResourceManager;
 class PhysicsScene;
-struct MeshInitData;
 
 class Game : public fw::GameCore
 {
@@ -20,9 +19,6 @@ protected:
     fw::ImGuiManager* m_pImGuiManager;
 
 	class BaseScene* ActiveScene;
-    PhysicsScene* m_pPhysicsScene;
-	class CubeScene* m_pCubeScene;
-	class WaterScene* m_WaterScene;
     std::map<std::string, BaseScene*> m_Scenes;
 
 	int m_nSceneNumber;
@@ -47,7 +43,6 @@ protected:
     void LoadJsonLoadedScene(const char* filename, const char* scenename, flagSize sceneFlags);
 
     std::vector<std::future<void>> m_Futures;
-    std::vector<std::future<MeshInitData*>> m_LoadedFutureMeshes;
 
 public:
     Game(fw::Framework* pFramework);

@@ -36,7 +36,7 @@ void Mesh::Init(VertexFormat* pVerts, int numVerts, unsigned int* pIndices, int 
     glBufferData( GL_ARRAY_BUFFER, sizeof(VertexFormat)*numVerts, pVerts, usage );
 
     // Generate and fill buffer with our indices.
-    if( pIndices )
+    if( pIndices != nullptr)
     {
         glGenBuffers( 1, &m_IBO );
         glBindBuffer( GL_ELEMENT_ARRAY_BUFFER, m_IBO );
@@ -47,11 +47,6 @@ void Mesh::Init(VertexFormat* pVerts, int numVerts, unsigned int* pIndices, int 
 void Mesh::Init(VertexFormat* pVerts, unsigned int numVerts, GLenum primitiveType)
 {
     Init( pVerts, numVerts, nullptr, 0, primitiveType, GL_STATIC_DRAW );
-}
-
-void Mesh::Init(MeshInitData* data)
-{
-    Init(data->Formats, data->Size, nullptr, 0, GL_TRIANGLES, GL_STATIC_DRAW);
 }
 
 void Mesh::Draw(Camera* pCamera, GameObject* pDrawObject, Material* pMaterial)
@@ -98,10 +93,16 @@ void Mesh::Draw(Camera* pCamera, GameObject* pDrawObject, Material* pMaterial)
 
     SetUniformMatrix(Program, "u_ProjectionMatrix", pCamera->GetProjectionMatrix());
     
-    if (pDrawObject->GetName() == "WaterPlane")
+    //if (pDrawObject->GetName() == "WaterPlane")
+    //{
+    //    WaterPlane* pWP = static_cast<WaterPlane*>(pDrawObject);
+    //    SetUniform1f(Program, "u_Amplitude", pWP->GetAmplitude()); 
+    //    SetUniform1f(Program, "u_RippleSpeed", pWP->GetRippleSpeed());
+    //}
+
+    if (WaterPlane* pWP = dynamic_cast<WaterPlane*>(pDrawObject))
     {
-        WaterPlane* pWP = static_cast<WaterPlane*>(pDrawObject);
-        SetUniform1f(Program, "u_Amplitude", pWP->GetAmplitude()); 
+        SetUniform1f(Program, "u_Amplitude", pWP->GetAmplitude());
         SetUniform1f(Program, "u_RippleSpeed", pWP->GetRippleSpeed());
     }
 
@@ -399,79 +400,3 @@ void Mesh::LoadObjectFromFile(const char* objfilename)
 
 }
 
-//I Wanted to ASYNC stuff.  Not going to wokr as intended
-MeshInitData* Mesh::ReturnObjectInformation(const char* objfilename)
-{
-
-    std::vector<VertexFormat> formats;
-    std::vector<vec3> positions;
-    std::vector<vec2> uvs;
-    std::vector<vec3> normals;
-
-    long length = 0;
-    char* buffer = LoadCompleteFile(objfilename, &length);
-    if (buffer == 0 || length == 0)
-    {
-        delete[] buffer;
-        return nullptr;
-    }
-
-
-    float num;
-
-    char* next_token = 0;
-    char* line = strtok_s(buffer, "\n", &next_token);
-    while (line)
-    {
-        if (line[0] == 'v')
-        {
-            if (line[1] == 'n')
-            {
-                vec3 norm;
-                sscanf_s(line, "vn %f %f %f", &norm.x, &norm.y, &norm.z);
-                normals.push_back(norm);
-            }
-            else if (line[1] == 't')
-            {
-                vec2 uv;
-                sscanf_s(line, "vt %f %f", &uv.x, &uv.y);
-                uvs.push_back(uv);
-            }
-            else
-            {
-                vec3 pos;
-                sscanf_s(line, "v %f %f %f", &pos.x, &pos.y, &pos.z);
-                positions.push_back(pos);
-            }
-        }
-
-        else if (line[0] == 'f')
-        {
-            ivec3 details1;
-            ivec3 details2;
-            ivec3 details3;
-            sscanf_s(line, "f  %d/%d/%d  %d/%d/%d  %d/%d/%d", &details1.x, &details1.y, &details1.z, &details2.x, &details2.y, &details2.z, &details3.x, &details3.y, &details3.z);
-
-            VertexFormat vf1(positions[details1.x - 1], ColorByte(255, 255, 255, 255), uvs[details1.y - 1]);
-            VertexFormat vf2(positions[details2.x - 1], ColorByte(255, 255, 255, 255), uvs[details2.y - 1]);
-            VertexFormat vf3(positions[details3.x - 1], ColorByte(255, 255, 255, 255), uvs[details3.y - 1]);
-
-            formats.push_back(vf1);
-            formats.push_back(vf2);
-            formats.push_back(vf3);
-        }
-
-        OutputMessage("%s\n", line);
-        line = strtok_s(0, "\n", &next_token);
-    }
-
-    //Init(formats.data(), formats.size(), GL_TRIANGLES);
-
-    delete[] buffer;
-
-    MeshInitData mid;// = new MeshInitData();
-    mid.Size = formats.size();
-    mid.Formats = formats.data();
-
-    return &mid;
-}

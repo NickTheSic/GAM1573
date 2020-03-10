@@ -23,11 +23,11 @@ Game::Game(Framework* pFramework)
 {
     m_pImGuiManager = nullptr;
 
-    m_pPhysicsScene = new PhysicsScene();
-
-	m_pCubeScene = new CubeScene();
-
-	m_WaterScene = new WaterScene();
+    //m_pPhysicsScene = new PhysicsScene();
+	//
+	//m_pCubeScene = new CubeScene();
+	//
+	//m_WaterScene = new WaterScene();
 
 	ActiveScene = nullptr;
 
@@ -51,14 +51,6 @@ Game::~Game()
 
 void Game::Init()
 {
-	//glEnable(GL_CULL_FACE);
-
-   // //DUMB Async testing
-   // std::vector<Mesh*> Meshes;
-   // Meshes.push_back(new Mesh());
-   // m_LoadedFutureMeshes.push_back(std::async(std::launch::async, &Mesh::ReturnObjectInformation, Meshes[0], "Data/3D/Stat.obj"));
-   ////Async testing
-
 
     m_pImGuiManager = new ImGuiManager();
     m_pImGuiManager->Init();
@@ -98,10 +90,12 @@ void Game::Init()
 
     m_ResourceManager->AddMaterial("GreenMat", new Material(m_ResourceManager->GetShader("TextureShader"), m_ResourceManager->GetTexture("GreenTexture")));
 
+	PhysicsScene* m_pPhysicsScene = new PhysicsScene;
 	m_pPhysicsScene->Init(this, m_ResourceManager, false);
+	CubeScene* m_pCubeScene = new CubeScene;
 	m_pCubeScene->Init(this, m_ResourceManager, false);
+	WaterScene* m_WaterScene = new WaterScene;
 	m_WaterScene->Init(this, m_ResourceManager, false);
-
 
 	m_Scenes["PhysicsScene"] = m_pPhysicsScene;
 	m_SceneNames.push_back("PhysicsScene");
@@ -117,32 +111,12 @@ void Game::Init()
     m_Scenes["StackingScene"] = pStackScene;
     m_SceneNames.push_back("StackingScene");
 
-#if ASYNC
-	vec3 scale(1, 1, 1);
-	m_Futures.push_back(std::async(std::launch::async, &Game::LoadObjectLoadedScene, this, "Data/3D/cube.obj", "Loaded Cube", scale));
-	m_Futures.push_back(std::async(std::launch::async, &Game::LoadObjectLoadedScene, this, "Data/3D/sphere.obj", "Loaded Sphere", scale));
-	m_Futures.push_back(std::async(std::launch::async, &Game::LoadObjectLoadedScene, this, "Data/3D/Stat.obj", "Loaded Statue", scale));
-
-#else
-	
-    //LoadJsonLoadedScene("Data/JSON/SimpleB2D.json", "Loaded Simple Scene", 4);
     LoadObjectLoadedScene("Data/3D/cube.obj", "Loaded Cube");
     LoadObjectLoadedScene("Data/3D/sphere.obj", "Loaded Sphere");
-    //LoadObjectLoadedScene("Data/3D/Stat.obj", "Loaded Statue", vec3(5,5,5));
 
-#endif
 
 	m_Futures.push_back(std::async(std::launch::async, &Game::LoadJsonLoadedScene, this, "Data/JSON/SimpleB2D.json", "Loaded Simple Scene", 4));
 	m_Futures.push_back(std::async(std::launch::async, &Game::LoadJsonLoadedScene, this, "Data/JSON/SlopesB2D.json", "Loaded Slope Scene", 0));
-
-    //Meshes[0]->Init(m_LoadedFutureMeshes[0].get());
-    //m_ResourceManager->AddMesh("Staute", Meshes[0]);
-    //BaseScene* LoadedStatue = new BaseScene();
-    //LoadedStatue->Init(this, m_ResourceManager, false);
-    //LoadedStatue->AddGameObject(new GameObject(LoadedStatue, "Statue", vec3(0), vec3(0), vec3(5), Meshes[0], m_ResourceManager->GetMaterial("GreenMat")));
-    //
-    //m_Scenes["Statue Scene"] = LoadedStatue;
-    //m_SceneNames.push_back("Statue Scene");
 
     m_nSceneNumber = 0;
 

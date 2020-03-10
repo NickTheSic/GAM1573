@@ -52,7 +52,7 @@ protected:
     flagSize SceneGLFlags = 0;
     bool bIsActive;
 
-    //vec3 jsonVec3(cJSON* reference);
-    //vec3 jsonVec3(cJSON* ref, std::string itemName);
+    inline vec3 jsonVec3(cJSON* reference); //Used for getting a vec3 from an object
+    inline vec3 jsonVec3(cJSON* ref, std::string itemName); //This gets the vec3 object and then returns
 };
 

@@ -116,7 +116,7 @@ void BaseScene::LoadFromFile(const char* filename, Game* game, bool active)
 			Called components,
 			Will have to rename somethings
 		*/
-
+		TODO("Clean up")
 
 		cJSON* jObject = cJSON_GetArrayItem(jGameObjectArray, i);
 
@@ -128,19 +128,15 @@ void BaseScene::LoadFromFile(const char* filename, Game* game, bool active)
 		"Flags":
 		*/
 
-		cJSON* jPosition = cJSON_GetObjectItem(jObject, "Pos");
+		//cJSON* jPosition = cJSON_GetObjectItem(jObject, "Pos");
 		cJSON* jRot = cJSON_GetObjectItem(jObject, "Rot");
 		cJSON* jScale = cJSON_GetObjectItem(jObject, "Scale");
 
 		std::string Name = cJSON_GetObjectItem(jObject, "Name")->valuestring;
 
-#define JSONVec3(jObj) vec3(cJSON_GetArrayItem(jObj, 0)->valuedouble, cJSON_GetArrayItem(jObj, 1)->valuedouble, cJSON_GetArrayItem(jObj, 2)->valuedouble);
-
-		vec3 pos = JSONVec3(jPosition);
-		vec3 rot = JSONVec3(jRot);
-		vec3 scale = JSONVec3(jScale);
-
-#undef JSONVec3
+		vec3 pos = jsonVec3(jObject, "Pos");
+		vec3 rot = jsonVec3(jRot);
+		vec3 scale = jsonVec3(jScale);
 
 		cJSON* jFlagArray = cJSON_GetObjectItem(jObject, "Flags");
 		//std::vector<std::string> FlagVector;
@@ -199,8 +195,12 @@ void BaseScene::LoadFromFile(const char* filename, Game* game, bool active)
 		}
 		else
 		{
-			//TODO Not the wAY I should be doing this
+			TODO("Not the way I should be doing this")
 			cJSON* jComponents = cJSON_GetObjectItem(jObject, "Components");
+
+			TODO("Change This")
+
+			fw::OutputMessage("Nick, please update this gosh darn JSON loading");
 
 			//Check type first before assuming
 			cJSON* jSprite = cJSON_GetArrayItem(jComponents, 1);
@@ -213,15 +213,12 @@ void BaseScene::LoadFromFile(const char* filename, Game* game, bool active)
 				Mesh* mesh = GetGame()->GetResourceManager()->GetMesh("Box");
 				m_pGameObjects.push_back(new GameObject(this, cJSON_GetObjectItem(jObject, "Name")->valuestring, pos,rot, scale, mesh, mat));
 			}
-			//create empty GO, might just make it an else statement?
-			
 		}
 	}
 
 	cJSON_Delete(jRoot);
 	
     delete[] contents;
-
 
 	bIsActive ? ActivateScene() : DeactivateScene();
 }
@@ -247,7 +244,6 @@ void BaseScene::DeactivateScene()
 	for (GameObject* go : m_pGameObjects)
 	{
 		go->Deactivate();
-		//go->SetActive(bIsActive);
 	}
 }
 
@@ -280,34 +276,35 @@ bool BaseScene::IsInScene(GameObject* pObj)
 	return false;
 }
 
-//vec3 BaseScene::jsonVec3(cJSON* reference)
-//{
-//	//This function could cause issues
-//	//I know how it should be used but it still might fail
-//	assert(cJSON_GetArraySize(reference) > 0);
-//
-//	return vec3(cJSON_GetArrayItem(reference, 0)->valuedouble, cJSON_GetArrayItem(reference, 1)->valuedouble, cJSON_GetArrayItem(reference, 2)->valuedouble);
-//}
-//
-//vec3 BaseScene::jsonVec3(cJSON* ref, std::string itemName)
-//{
-//	//This function could cause issues
-//	//I know how it should be used but it still might fail
-//	cJSON* vec3Array = cJSON_GetObjectItem(ref, itemName.c_str());
-//	if (vec3Array == nullptr)
-//	{
-//		assert(false);
-//		return vec3();
-//	}
-//	return vec3(cJSON_GetArrayItem(vec3Array, 0)->valuedouble, cJSON_GetArrayItem(vec3Array, 1)->valuedouble, cJSON_GetArrayItem(vec3Array, 2)->valuedouble);
-//}
+vec3 BaseScene::jsonVec3(cJSON* reference)
+{
+	//This function could cause issues
+	//I know how it should be used but it still might fail
+	assert(cJSON_GetArraySize(reference) > 0);
+
+	//Uses the reference and returns the vec3
+	return vec3(cJSON_GetArrayItem(reference, 0)->valuedouble, cJSON_GetArrayItem(reference, 1)->valuedouble, cJSON_GetArrayItem(reference, 2)->valuedouble);
+}
+
+vec3 BaseScene::jsonVec3(cJSON* ref, std::string itemName)
+{
+	//This function could cause issues
+	//I know how it should be used but it still might fail
+	cJSON* vec3Array = cJSON_GetObjectItem(ref, itemName.c_str());
+	if (vec3Array == nullptr)
+	{
+		assert(false);
+		return vec3();
+	}
+	//Uses the object to get the object and then get the vec3
+	return vec3(cJSON_GetArrayItem(vec3Array, 0)->valuedouble, cJSON_GetArrayItem(vec3Array, 1)->valuedouble, cJSON_GetArrayItem(vec3Array, 2)->valuedouble);
+}
 
 void BaseScene::ClearObjects()
 {
     for (GameObject* go : m_pGameObjects)
     {
-        delete go;
-        go = nullptr;
+		SafeDelete(go);
     }
     m_pGameObjects.clear();
 }

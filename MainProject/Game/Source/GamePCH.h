@@ -20,6 +20,17 @@ typedef char flagSize; //Custom type in case I start using more than 8 bytes of 
 int ScreenSizeWidth;
 int ScreenSizeHeight;
 
+#if _DEBUG
 #define SafeDelete(p) do{ if (p != nullptr){delete p;} p = nullptr;} while(false);
+#else
+#define SafeDelete(p) do{delete p; p = nullptr;}while(0);
+#endif
 
 #define ASYNC 0
+
+#define DBG_TODO 0;
+#if DBG_TODO
+#define TODO(exp) assert(false && exp);
+#else
+#define TODO(exp) ;
+#endif

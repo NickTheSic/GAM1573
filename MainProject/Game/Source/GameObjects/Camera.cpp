@@ -42,6 +42,7 @@ Camera::Camera(BaseScene* pScene, vec3 position, vec3 rotation, vec3 scale) :
     GameObject(pScene, "Camera_Main", position, rotation, scale, nullptr, nullptr)
 {
     fw::OutputMessage("The Camera from jSON is being used");
+    m_LookAt = vec3(0);
     m_ViewMatrix.CreateSRT(scale, rotation, position);
     m_ProjectionMatrix.CreatePerspectiveVFoV(80.0, 1.0f, 0.01f, 100.f);
 }
