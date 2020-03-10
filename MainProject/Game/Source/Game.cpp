@@ -111,12 +111,11 @@ void Game::Init()
     m_Scenes["StackingScene"] = pStackScene;
     m_SceneNames.push_back("StackingScene");
 
+    m_Futures.push_back(std::async(std::launch::async, &Game::LoadJsonLoadedScene, this, "Data/JSON/SimpleB2D.json", "Loaded Simple Scene", 4));
+    m_Futures.push_back(std::async(std::launch::async, &Game::LoadJsonLoadedScene, this, "Data/JSON/SlopesB2D.json", "Loaded Slope Scene", 0));
+
     LoadObjectLoadedScene("Data/3D/cube.obj", "Loaded Cube");
     LoadObjectLoadedScene("Data/3D/sphere.obj", "Loaded Sphere");
-
-
-	m_Futures.push_back(std::async(std::launch::async, &Game::LoadJsonLoadedScene, this, "Data/JSON/SimpleB2D.json", "Loaded Simple Scene", 4));
-	m_Futures.push_back(std::async(std::launch::async, &Game::LoadJsonLoadedScene, this, "Data/JSON/SlopesB2D.json", "Loaded Slope Scene", 0));
 
     m_nSceneNumber = 0;
 

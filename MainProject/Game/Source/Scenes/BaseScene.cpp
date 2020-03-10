@@ -34,7 +34,7 @@ void BaseScene::Init(Game* game, ResourceManager* pResourceManager,bool active)
     bIsActive = active;
     bIsActive ? ActivateScene() : DeactivateScene();
 
-    if (ActiveCamera == nullptr) ActiveCamera = new Camera(this, vec3(0, 1, -5));
+    if (ActiveCamera == nullptr) ActiveCamera = new Camera(this, vec3(0, 0, -5));
 }
 
 void BaseScene::Draw()
