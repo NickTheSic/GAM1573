@@ -52,6 +52,37 @@ namespace fw
 		m_pBody->CreateFixture(&fixtureDef);
     }
 
+    void PhysicsBody2D::CreateBox(Vector3 size, bool bisSensor)
+    {
+        b2PolygonShape boxShape;
+        boxShape.SetAsBox(size.x / 2, size.y / 2);
+
+        b2FixtureDef fixtureDef;
+        fixtureDef.shape = &boxShape;
+        fixtureDef.density = 1;
+        fixtureDef.isSensor = bisSensor;
+        fixtureDef.friction = 0.2f;
+        fixtureDef.restitution = 0.0f;
+
+        m_pBody->CreateFixture(&fixtureDef);
+    }
+
+    void PhysicsBody2D::CreateCircle(float radius, bool isSensor)
+    {
+        b2CircleShape circleShape;
+        circleShape.m_p.Set(0.0f, 0.0f);
+        circleShape.m_radius = radius;
+
+        b2FixtureDef fixtureDef;
+        fixtureDef.shape = &circleShape;
+        fixtureDef.density = 1;
+        fixtureDef.isSensor = isSensor;
+        fixtureDef.friction = 0.2f;
+        fixtureDef.restitution = 0.0f;
+
+        m_pBody->CreateFixture(&fixtureDef);
+    }
+
     void PhysicsBody2D::AddForce(Vector3 dir, Vector3 origin, bool wake)
     {
         b2Vec2 force = b2Vec2(dir.x, dir.y);

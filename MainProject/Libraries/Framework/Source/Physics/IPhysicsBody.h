@@ -11,6 +11,8 @@ namespace fw
         virtual void SetPosition(Vector3 pos) = 0;
         virtual void SetTransform(Vector3 pos, Vector3 rot = (0,0,0)) = 0;
         virtual void SetBox(Vector3 size, bool bisSensor = false) = 0;
+        virtual void CreateBox(Vector3 size, bool bIsSenor) = 0;
+        virtual void CreateCircle(float radius, bool isSensor) = 0;
         virtual void AddForce(Vector3 dir, Vector3 origin, bool) = 0;
         virtual void ApplyLinearImpulseToCenter(Vector3 impulse) = 0;
         virtual void ApplyTorque(Vector3 torque) = 0;

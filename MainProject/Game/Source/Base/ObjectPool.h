@@ -57,7 +57,7 @@ public:
         m_Objects.clear();
     }
 
-    int PoolSize()
+    size_t PoolSize()
     {
         return m_Objects.size();
     }

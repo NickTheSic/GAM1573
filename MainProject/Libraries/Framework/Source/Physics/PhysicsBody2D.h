@@ -19,6 +19,8 @@ namespace fw
         void SetTransform(Vector3 pos, Vector3 rot) override;
 
         void SetBox(Vector3 size, bool bisSensor = false) override;
+        void CreateBox(Vector3 size, bool bisSensor) override;
+        void CreateCircle(float radius, bool isSensor) override;
 
         void AddForce(Vector3 dir, Vector3 origin, bool wake = true) override;
         void ApplyLinearImpulseToCenter(Vector3 impulse);

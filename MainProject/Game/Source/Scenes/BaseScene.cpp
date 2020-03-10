@@ -129,72 +129,93 @@ void BaseScene::LoadFromFile(const char* filename, Game* game, bool active)
 		*/
 
 		cJSON* jPosition = cJSON_GetObjectItem(jObject, "Pos");
+		cJSON* jRot = cJSON_GetObjectItem(jObject, "Rot");
+		cJSON* jScale = cJSON_GetObjectItem(jObject, "Scale");
 
 		std::string Name = cJSON_GetObjectItem(jObject, "Name")->valuestring;
 
-		vec3 pos(cJSON_GetArrayItem(jPosition, 0)->valuedouble, cJSON_GetArrayItem(jPosition, 1)->valuedouble, cJSON_GetArrayItem(jPosition, 2)->valuedouble);
+#define JSONVec3(jObj) vec3(cJSON_GetArrayItem(jObj, 0)->valuedouble, cJSON_GetArrayItem(jObj, 1)->valuedouble, cJSON_GetArrayItem(jObj, 2)->valuedouble);
 
-		if (Name == "Main Camera")
+		vec3 pos = JSONVec3(jPosition);
+		vec3 rot = JSONVec3(jRot);
+		vec3 scale = JSONVec3(jScale);
+
+#undef JSONVec3
+
+		cJSON* jFlagArray = cJSON_GetObjectItem(jObject, "Flags");
+		//std::vector<std::string> FlagVector;
+		std::string Flag;
+		int flagSize = cJSON_GetArraySize(jFlagArray);
+		//for (int flags = 0; flags < flagSize; flags++)
+		if (flagSize >= 1)
 		{
-			//Create Camera
+				Flag = cJSON_GetArrayItem(jFlagArray,0)->valuestring;
+		}
+		if (Flag == "Camera-Main")
+		{
 			ActiveCamera = new Camera(this, pos);
 		}
-
-		else if (Name == "Player")
+		else if (Flag == "Camera-Hud")
 		{
 
-            /*
-            	"Name":	"Player",
-			"Pos":	[0, 0, 0],
-			"Rot":	[0, 0, 0],
-			"Scale":	[1, 1, 1],
-			"Flags":	["Player"],
-			"Components":	[{
-					"Type":	"2D Collision Object",
-					"PrefabComponentID":	0,
-					"Offset":	[0, 0],
-					"PrimitiveType":	"Box",
-					"Static":	0,
-					"FixedRotation":	0,
-					"Density":	1,
-					"IsSensor":	0,
-					"Friction":	0.20000000298023224,
-					"Restitution":	0
-				}, {
-					"Type":	"Sprite",
-					"PrefabComponentID":	0,
-					"Material":	"Megaman",
-					"Texture":	"Data/Textures/Megaman.png",
-					"Shader":	"Shader_Texture",
-					"Color":	[255, 255, 255, 255]
-				}]
-            */
-            cJSON* jComponents = cJSON_GetObjectItem(jObject, "Components");
-            cJSON* jSprite = cJSON_GetArrayItem(jComponents, 1);
-            std::string MaterialName = cJSON_GetObjectItem(jSprite, "Material")->valuestring;
+		}
+		else if (Flag == "Player")
+		{
+			//
+			//    /*
+			//    	"Name":	"Player",
+			//	"Pos":	[0, 0, 0],
+			//	"Rot":	[0, 0, 0],
+			//	"Scale":	[1, 1, 1],
+			//	"Flags":	["Player"],
+			//	"Components":	[{
+			//			"Type":	"2D Collision Object",
+			//			"PrefabComponentID":	0,
+			//			"Offset":	[0, 0],
+			//			"PrimitiveType":	"Box",
+			//			"Static":	0,
+			//			"FixedRotation":	0,
+			//			"Density":	1,
+			//			"IsSensor":	0,
+			//			"Friction":	0.20000000298023224,
+			//			"Restitution":	0
+			//		}, {
+			//			"Type":	"Sprite",
+			//			"PrefabComponentID":	0,
+			//			"Material":	"Megaman",
+			//			"Texture":	"Data/Textures/Megaman.png",
+			//			"Shader":	"Shader_Texture",
+			//			"Color":	[255, 255, 255, 255]
+			//		}]
+			//    */
+			cJSON* jComponents = cJSON_GetObjectItem(jObject, "Components");
+			cJSON* jSprite = cJSON_GetArrayItem(jComponents, 1);
+			std::string MaterialName = cJSON_GetObjectItem(jSprite, "Material")->valuestring;
 			//Create Player
 			Mesh* mesh = GetGame()->GetResourceManager()->GetMesh("Box");
 			Material* mat = GetGame()->GetResourceManager()->GetMaterial(MaterialName);
 			m_pGameObjects.push_back(new Player(this, mesh, mat, pos, 0, nullptr ));  
-
+			
 		}
-
-		else if (Name == "Ground")
-		{
-            cJSON* jComponents = cJSON_GetObjectItem(jObject, "Components");
-            cJSON* jSprite = cJSON_GetArrayItem(jComponents, 1);
-            std::string MaterialName = cJSON_GetObjectItem(jSprite, "Material")->valuestring;
-			//create empty GO, might just make it an else statement?
-            Mesh* mesh = GetGame()->GetResourceManager()->GetMesh("GroundBox");
-            Material* mat = GetGame()->GetResourceManager()->GetMaterial(MaterialName);
-            m_pGameObjects.push_back(new GameObject(this, "Ground", pos, 0, 1, mesh, mat));
-		}
-
 		else
 		{
+			//TODO Not the wAY I should be doing this
+			cJSON* jComponents = cJSON_GetObjectItem(jObject, "Components");
 
+			//Check type first before assuming
+			cJSON* jSprite = cJSON_GetArrayItem(jComponents, 1);
+			if (jSprite != nullptr)
+			{
+				cJSON* jmaterial = cJSON_GetObjectItem(jSprite, "Material");
+				std::string MaterialName = jmaterial->valuestring;
+
+				Material* mat = GetGame()->GetResourceManager()->GetMaterial(MaterialName);
+				Mesh* mesh = GetGame()->GetResourceManager()->GetMesh("Box");
+				m_pGameObjects.push_back(new GameObject(this, cJSON_GetObjectItem(jObject, "Name")->valuestring, pos,rot, scale, mesh, mat));
+			}
+			//create empty GO, might just make it an else statement?
+			
 		}
-
 	}
 
 	cJSON_Delete(jRoot);
@@ -258,6 +279,28 @@ bool BaseScene::IsInScene(GameObject* pObj)
 
 	return false;
 }
+
+//vec3 BaseScene::jsonVec3(cJSON* reference)
+//{
+//	//This function could cause issues
+//	//I know how it should be used but it still might fail
+//	assert(cJSON_GetArraySize(reference) > 0);
+//
+//	return vec3(cJSON_GetArrayItem(reference, 0)->valuedouble, cJSON_GetArrayItem(reference, 1)->valuedouble, cJSON_GetArrayItem(reference, 2)->valuedouble);
+//}
+//
+//vec3 BaseScene::jsonVec3(cJSON* ref, std::string itemName)
+//{
+//	//This function could cause issues
+//	//I know how it should be used but it still might fail
+//	cJSON* vec3Array = cJSON_GetObjectItem(ref, itemName.c_str());
+//	if (vec3Array == nullptr)
+//	{
+//		assert(false);
+//		return vec3();
+//	}
+//	return vec3(cJSON_GetArrayItem(vec3Array, 0)->valuedouble, cJSON_GetArrayItem(vec3Array, 1)->valuedouble, cJSON_GetArrayItem(vec3Array, 2)->valuedouble);
+//}
 
 void BaseScene::ClearObjects()
 {

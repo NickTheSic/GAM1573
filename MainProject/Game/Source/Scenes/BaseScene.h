@@ -51,5 +51,8 @@ protected:
 
     flagSize SceneGLFlags = 0;
     bool bIsActive;
+
+    //vec3 jsonVec3(cJSON* reference);
+    //vec3 jsonVec3(cJSON* ref, std::string itemName);
 };
 

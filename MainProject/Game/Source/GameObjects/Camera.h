@@ -21,6 +21,7 @@ public:
     Camera(BaseScene* pScene, vec3 position);
     Camera(BaseScene* pScene, vec3 position, float vfovd, float aspect, float nearz = 0.01f, float farz = 100.0f);
     Camera(BaseScene* pScene, vec3 position, GameObject* follow, float distance, float vfovd, float aspect, float nearz = 0.01f, float farz = 100.0f);
+    Camera(BaseScene* pScene, vec3 position, vec3 rotation, vec3 scale);
     ~Camera();
 
     void Update(float delta) override;

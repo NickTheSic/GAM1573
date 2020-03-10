@@ -53,7 +53,6 @@ void Game::Init()
 {
 	//glEnable(GL_CULL_FACE);
 
-
    // //DUMB Async testing
    // std::vector<Mesh*> Meshes;
    // Meshes.push_back(new Mesh());
@@ -120,20 +119,21 @@ void Game::Init()
 
 #if ASYNC
 	vec3 scale(1, 1, 1);
-	//m_Futures.push_back(std::async(std::launch::async, &Game::LoadObjectLoadedScene, this, "Data/3D/cube.obj", "Loaded Cube", scale));
-	//m_Futures.push_back(std::async(std::launch::async, &Game::LoadObjectLoadedScene, this, "Data/3D/sphere.obj", "Loaded Sphere", scale));
-	//m_Futures.push_back(std::async(std::launch::async, &Game::LoadObjectLoadedScene, this, "Data/3D/Stat.obj", "Loaded Statue", scale));
-	m_Futures.push_back(std::async(std::launch::async, &Game::LoadJsonLoadedScene, this, "Data/JSON/SimpleB2D.json", "Loaded Simple Scene", 4));
+	m_Futures.push_back(std::async(std::launch::async, &Game::LoadObjectLoadedScene, this, "Data/3D/cube.obj", "Loaded Cube", scale));
+	m_Futures.push_back(std::async(std::launch::async, &Game::LoadObjectLoadedScene, this, "Data/3D/sphere.obj", "Loaded Sphere", scale));
+	m_Futures.push_back(std::async(std::launch::async, &Game::LoadObjectLoadedScene, this, "Data/3D/Stat.obj", "Loaded Statue", scale));
 
 #else
 	
-    m_Futures.push_back(std::async(std::launch::async, &Game::LoadJsonLoadedScene, this, "Data/JSON/SimpleB2D.json", "Loaded Simple Scene", 4));
-	//LoadJsonLoadedScene("Data/JSON/SimpleB2D.json", "Loaded Simple Scene", 4);
+    //LoadJsonLoadedScene("Data/JSON/SimpleB2D.json", "Loaded Simple Scene", 4);
     LoadObjectLoadedScene("Data/3D/cube.obj", "Loaded Cube");
     LoadObjectLoadedScene("Data/3D/sphere.obj", "Loaded Sphere");
     //LoadObjectLoadedScene("Data/3D/Stat.obj", "Loaded Statue", vec3(5,5,5));
 
 #endif
+
+	m_Futures.push_back(std::async(std::launch::async, &Game::LoadJsonLoadedScene, this, "Data/JSON/SimpleB2D.json", "Loaded Simple Scene", 4));
+	m_Futures.push_back(std::async(std::launch::async, &Game::LoadJsonLoadedScene, this, "Data/JSON/SlopesB2D.json", "Loaded Slope Scene", 0));
 
     //Meshes[0]->Init(m_LoadedFutureMeshes[0].get());
     //m_ResourceManager->AddMesh("Staute", Meshes[0]);
