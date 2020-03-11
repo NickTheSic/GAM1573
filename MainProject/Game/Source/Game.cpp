@@ -70,6 +70,7 @@ void Game::Init()
 	CreateNewBoxMesh("GroundBox", vec2(5, 2), vec2(0, 1));
 	//CreateNewCircleMesh("GroundBox", 2, 36);
 
+#define RMADDT(Name, Path) m_ResourceManager->AddTexture(Name, new Texture(Path));
     // Load our textures.
     m_ResourceManager->AddTexture("MegaMan", new Texture( "Data/Textures/Megaman.png" ));
 	m_ResourceManager->AddTexture("Ground", new Texture("Data/Textures/Ground.png"));
@@ -79,6 +80,11 @@ void Game::Init()
 	m_ResourceManager->AddTexture("redTexture", new Texture("Data/Textures/red.png"));
 	m_ResourceManager->AddTexture("blueTexture", new Texture("Data/Textures/blue.png"));
 	m_ResourceManager->AddTexture("Concrete", new Texture("Data/Textures/Concrete.png"));
+	m_ResourceManager->AddTexture("Spikes", new Texture("Data/Textures/Spikes.png"));
+	//RMADDT("Spike", "Data/Textures/spikes1.png");
+
+#undef RMADDT
+
 
 	fw::ShaderProgram* textShader = m_ResourceManager->GetShader("TextureShader");
 
@@ -98,6 +104,7 @@ void Game::Init()
 	m_ResourceManager->AddMaterial("RedMat", new Material(textShader, m_ResourceManager->GetTexture("redTexture")));
 	m_ResourceManager->AddMaterial("BlueMat", new Material(textShader, m_ResourceManager->GetTexture("blueTexture")));
 	m_ResourceManager->AddMaterial("Concrete", new Material(textShader, m_ResourceManager->GetTexture("Concrete")));
+	m_ResourceManager->AddMaterial("Spikes", new Material(textShader, m_ResourceManager->GetTexture("Spikes")));
 
 	PhysicsScene* m_pPhysicsScene = new PhysicsScene;
 	m_pPhysicsScene->Init(this, m_ResourceManager, false);

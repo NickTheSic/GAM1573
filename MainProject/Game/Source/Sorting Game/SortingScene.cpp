@@ -73,7 +73,9 @@ void SortingScene::ShootBall()
 {
 	if (m_FallingObjects.PoolSize() > 0)
 	{
-		m_pGameObjects.push_back(m_FallingObjects.GetObjectFromPool());
+		GameObject* nFO = m_FallingObjects.GetObjectFromPool();
+		nFO->SetMaterial(mats[rand() % 3]);
+		m_pGameObjects.push_back(nFO);
 	}
 }
 

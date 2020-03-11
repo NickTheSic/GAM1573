@@ -8,6 +8,8 @@ class Material;
 
 template <class t> class ObjectPool;
 
+typedef void (*OnHit)(GameObject* pOtherGameObject);
+
 class GameObject
 {
 protected:
