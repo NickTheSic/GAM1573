@@ -136,7 +136,8 @@ void Game::Init()
 	LoadJsonLoadedScene("Data/JSON/SlopesB2D.json", "Loaded SlopesB2D Scene", 0);
 #endif
     LoadObjectLoadedScene("Data/3D/cube.obj", "Loaded Cube");
-    LoadObjectLoadedScene("Data/3D/sphere.obj", "Loaded Sphere");
+    //LoadObjectLoadedScene("Data/3D/sphere.obj", "Loaded Sphere");
+    LoadObjectLoadedScene("Data/3D/Stat.obj", "Loaded Sphere");
 
 	BaseScene* sortGame = new SortingScene();
 	sortGame->Init(this, m_ResourceManager, false);

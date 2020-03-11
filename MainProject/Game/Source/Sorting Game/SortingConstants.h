@@ -13,6 +13,6 @@ constexpr float SENSOR_SIZE = 2.0f;
 
 constexpr float MOTOR_SPEED = 2.0f;
 
-constexpr int NUM_FALL_OBJECTS = 150;
+constexpr int NUM_FALL_OBJECTS = 550;
 
 constexpr float FALLING_SPHERE_RADIUS = 0.4f;
