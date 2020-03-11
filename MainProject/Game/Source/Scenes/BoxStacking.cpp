@@ -8,7 +8,7 @@
 
 BoxStacking::BoxStacking()
 {
-    SceneGLFlags = 0;
+    SceneGLFlags = 2;
 
     m_TestActivateTimer = 0;
 }

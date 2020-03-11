@@ -14,6 +14,11 @@ void TrigPickup::Update(float deltaTime)
 {
     GameObject::Update( deltaTime );
 
+    vec3 Rot = GetRotation();
+    Rot.x += 30 * deltaTime;
+    Rot.y += 10 * deltaTime;
+    SetRotation(Rot);
+
     if (m_pOrbitObject == nullptr)
         return;
 

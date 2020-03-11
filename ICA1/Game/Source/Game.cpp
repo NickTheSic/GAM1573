@@ -52,7 +52,8 @@ void Game::Init()
 
     // Create our meshes.
     Mesh* pMesh = new Mesh();
-    pMesh->CreateBox( vec2(1,1), vec2(0,0) );
+    //pMesh->CreateBox( vec2(1,1), vec2(0,0) );
+    pMesh->CreateCube(1);
     m_pResourceManager->AddMesh( "Box", pMesh );
 
     // Load our textures.
