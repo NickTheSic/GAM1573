@@ -118,24 +118,4 @@ void BoxStacking::ImGuiDisplay()
     }
     ImGui::End();
 
-
-    ImGui::Begin("Box2D Debug Draw");
-    if (ImGui::Button("Debug Active"))
-    {
-        fw::PhysicsWorld2D* pWorld = dynamic_cast<fw::PhysicsWorld2D*>(m_pPhysicsWorld);
-        if (pWorld)
-        {
-            pWorld->SetDoesDebug(true);
-        }
-    }
-    if (ImGui::Button("Debug Deactivate"))
-    {
-        fw::PhysicsWorld2D* pWorld = dynamic_cast<fw::PhysicsWorld2D*>(m_pPhysicsWorld);
-        if (pWorld)
-        {
-            pWorld->SetDoesDebug(false);
-        }
-    }
-    ImGui::End();
-
 }

@@ -21,7 +21,7 @@ namespace fw
         float y;
 
     public:
-        Vector2() {}
+        Vector2() { x = y = 0; }
         Vector2(float nxy) { x = nxy; y = nxy; }
         Vector2(float nx, float ny) { x = nx; y = ny; }
         //virtual ~Vector2() {}
@@ -84,7 +84,7 @@ namespace fw
         float z;
 
     public:
-        Vector3() {}
+        Vector3() { x = y = z = 0; }
         Vector3(float nxyz) { x = nxyz; y = nxyz; z = nxyz; }
         Vector3(float nx, float ny) { x = nx; y = ny; z = 0; }
         Vector3(float nx, float ny, float nz) { x = nx; y = ny; z = nz; }
@@ -160,7 +160,7 @@ namespace fw
         float w;
 
     public:
-        Vector4() {}
+        Vector4() { x = y = z = w = 0; }
         Vector4(float nx, float ny, float nz, float nw) { x = nx; y = ny; z = nz; w = nw; }
         Vector4(Vector2 vec, float nz, float nw) { x = vec.x; y = vec.y; z = nz; w = nw; }
         Vector4(Vector3 vec, float nw) { x = vec.x; y = vec.y; z = vec.z; w = nw; }
@@ -295,7 +295,7 @@ namespace fw
         int z;
 
     public:
-        Vector3Int() {}
+        Vector3Int() { x = y = z = 0; }
         Vector3Int(int nx, int ny, int nz) { x = nx; y = ny; z = nz; }
         //virtual ~Vector3Int() {}
 
@@ -366,7 +366,7 @@ namespace fw
         int w;
 
     public:
-        Vector4Int() {}
+        Vector4Int() { x = y = z = w = 0; }
         Vector4Int(int nx, int ny, int nz, int nw) { x = nx; y = ny; z = nz; w = nw; }
         //virtual ~Vector4Int() {}
 
@@ -407,7 +407,7 @@ namespace fw
         int h;
 
     public:
-        MyRect() {}
+        MyRect() { x = y = w = h = 0; }
         MyRect(int nx, int ny, int nw, int nh) { x = nx; y = ny; w = nw; h = nh; }
 
         void Set(int nx, int ny, int nw, int nh) { x = nx; y = ny; w = nw; h = nh; }

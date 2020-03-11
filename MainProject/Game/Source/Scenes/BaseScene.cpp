@@ -71,6 +71,7 @@ void BaseScene::Update(float delta)
     if (m_pPhysicsWorld)
     {
         m_pPhysicsWorld->Update(delta);
+		PhysicsDebugImGui();
     }
 }
 
@@ -199,8 +200,7 @@ void BaseScene::LoadFromFile(const char* filename, Game* game, bool active)
 			cJSON* jComponents = cJSON_GetObjectItem(jObject, "Components");
 
 			TODO("Change This")
-
-			fw::OutputMessage("Nick, please update this gosh darn JSON loading");
+			fw::OutputMessage("Nick, please update this gosh darn JSON loading\n");
 
 			//Check type first before assuming
 			cJSON* jSprite = cJSON_GetArrayItem(jComponents, 1);
@@ -274,6 +274,28 @@ bool BaseScene::IsInScene(GameObject* pObj)
 		return true;
 
 	return false;
+}
+
+void BaseScene::PhysicsDebugImGui()
+{
+	ImGui::Begin("Box2D Debug Draw");
+	if (ImGui::Button("Debug Active"))
+	{
+		fw::PhysicsWorld2D* pWorld = dynamic_cast<fw::PhysicsWorld2D*>(m_pPhysicsWorld);
+		if (pWorld)
+		{
+			pWorld->SetDoesDebug(true);
+		}
+	}
+	if (ImGui::Button("Debug Deactivate"))
+	{
+		fw::PhysicsWorld2D* pWorld = dynamic_cast<fw::PhysicsWorld2D*>(m_pPhysicsWorld);
+		if (pWorld)
+		{
+			pWorld->SetDoesDebug(false);
+		}
+	}
+	ImGui::End();
 }
 
 vec3 BaseScene::jsonVec3(cJSON* reference)

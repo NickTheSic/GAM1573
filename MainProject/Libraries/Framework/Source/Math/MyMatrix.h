@@ -23,7 +23,7 @@ namespace fw
         float m11, m12, m13, m14, m21, m22, m23, m24, m31, m32, m33, m34, m41, m42, m43, m44;
 
     public:
-        MyMatrix() {}
+        MyMatrix() { m11 = m12 = m13 = m14 = m21 = m22 = m23 = m24 = m31 = m32 = m33 = m34 = m41 = m42 = m43 = m44 = 0; }
         //MyMatrix(const Vector3& right, const Vector3& up, const Vector3& at, const Vector3& pos) // view axes(inverse)
         //    : m11(right.x), m21(right.y), m31(right.z), m41(pos.x),
         //    , m12(up.x),    m22(up.y),    m32(up.z),    m42(pos.y),

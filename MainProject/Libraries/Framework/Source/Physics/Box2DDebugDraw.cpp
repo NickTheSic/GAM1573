@@ -90,11 +90,34 @@ namespace fw
     void Box2DDebugDraw::DrawCircle(const b2Vec2& center, float radius, const b2Color& color)
     {
         // If you want debug circles, plot the points here and call draw.
+        float theta = (PI * 2) / 16;
+        std::vector<b2Vec2> vertices;
+
+        for (int p = 0; p < 16; p++)
+        {
+            b2Vec2 pos = center;
+            pos.x += cosf(p * theta) * (radius);
+            pos.y += sinf(p * theta) * (radius);
+            vertices.push_back(pos);
+        }
+        Draw(vertices.data(), vertices.size(), color, 255, GL_LINE_LOOP);
     }
 
     void Box2DDebugDraw::DrawSolidCircle(const b2Vec2& center, float radius, const b2Vec2& axis, const b2Color& color)
     {
         // If you want debug circles, plot the points here and call draw.
+        float theta = (PI * 2) / 16;
+        std::vector<b2Vec2> vertices;
+
+        for (int p = 0; p < 16; p++)
+        {
+            b2Vec2 pos = center;
+            pos.x += cosf(p * theta) * (radius);
+            pos.y += sinf(p * theta) * (radius);
+            vertices.push_back(pos);
+        }
+        Draw(vertices.data(), vertices.size(), color, 255, GL_LINE_LOOP);
+        Draw(vertices.data(), vertices.size(), color, 118, GL_TRIANGLE_FAN);
     }
 
     void Box2DDebugDraw::DrawSegment(const b2Vec2& p1, const b2Vec2& p2, const b2Color& color)

@@ -44,6 +44,8 @@ public:
     void SetRotation(vec3 rot) { m_Rotation = rot; }
     void SetScale(vec3 scale) { m_Scale = scale; }
 
+    void SetMaterial(Material* mat) { m_pMaterial = mat; }
+
     void SetPhysicsBody(IPhysicsBody* body){ m_pPhysicsBody = body;}
     IPhysicsBody* GetPhysicsBody() { return m_pPhysicsBody; }
 

@@ -7,13 +7,14 @@ namespace fw
 		public Event
 	{
     protected:
-        void* m_UserDataA;
-        void* m_USerDataB;
+        void* m_UserDataA = nullptr;
+        void* m_UserDataB = nullptr;
 
 	public:
         CollisionEvent(void* userDataA, void* userDataB)
         {
-
+            m_UserDataA = userDataA;
+            m_UserDataB = userDataB;
         }
 
         std::string GetType() override

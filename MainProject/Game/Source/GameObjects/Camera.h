@@ -30,6 +30,8 @@ public:
 
     void SetFollowObject(GameObject* followObj);
 
+    void SetLookAtView(vec3& view) { m_LookAt = view; }
+
     inline mat4 GetViewMatrix() { return m_ViewMatrix; }
     inline mat4 GetProjectionMatrix() { return m_ProjectionMatrix; }
 };

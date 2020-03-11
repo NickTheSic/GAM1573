@@ -21,10 +21,10 @@ public:
 
 protected:
 
-    Player* m_pPlayer;
-	class PlayerController* m_pPlayerController;
+    Player* m_pPlayer = nullptr;
+	class PlayerController* m_pPlayerController = nullptr;
 
-    GameObject* Ground;
+    GameObject* Ground = nullptr;
 
 };
 

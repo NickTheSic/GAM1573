@@ -76,6 +76,9 @@ void Game::Init()
 	m_ResourceManager->AddTexture("CubeColours", new Texture("Data/Textures/CubeTexture.png"));
     m_ResourceManager->AddTexture("WaterTexture", new Texture("Data/Textures/Water.png"));
     m_ResourceManager->AddTexture("GreenTexture", new Texture("Data/Textures/green.png"));
+	m_ResourceManager->AddTexture("redTexture", new Texture("Data/Textures/red.png"));
+	m_ResourceManager->AddTexture("blueTexture", new Texture("Data/Textures/blue.png"));
+	m_ResourceManager->AddTexture("Concrete", new Texture("Data/Textures/Concrete.png"));
 
 	fw::ShaderProgram* textShader = m_ResourceManager->GetShader("TextureShader");
 
@@ -92,6 +95,9 @@ void Game::Init()
     m_ResourceManager->AddMaterial("WaterMaterial", new Material(m_ResourceManager->GetShader("WaterShader"), m_ResourceManager->GetTexture("WaterTexture")));
 
     m_ResourceManager->AddMaterial("GreenMat", new Material(m_ResourceManager->GetShader("TextureShader"), m_ResourceManager->GetTexture("GreenTexture")));
+	m_ResourceManager->AddMaterial("RedMat", new Material(textShader, m_ResourceManager->GetTexture("redTexture")));
+	m_ResourceManager->AddMaterial("BlueMat", new Material(textShader, m_ResourceManager->GetTexture("blueTexture")));
+	m_ResourceManager->AddMaterial("Concrete", new Material(textShader, m_ResourceManager->GetTexture("Concrete")));
 
 	PhysicsScene* m_pPhysicsScene = new PhysicsScene;
 	m_pPhysicsScene->Init(this, m_ResourceManager, false);
@@ -114,9 +120,14 @@ void Game::Init()
     m_Scenes["StackingScene"] = pStackScene;
     m_SceneNames.push_back("StackingScene");
 
+#if ASYNC
     m_Futures.push_back(std::async(std::launch::async, &Game::LoadJsonLoadedScene, this, "Data/JSON/SimpleB2D.json", "Loaded Simple Scene", 4));
     m_Futures.push_back(std::async(std::launch::async, &Game::LoadJsonLoadedScene, this, "Data/JSON/SlopesB2D.json", "Loaded Slope Scene", 0));
 
+#else
+	LoadJsonLoadedScene("Data/JSON/SimpleB2D.json", "Loaded SimpleB2D Scene", 0);
+	LoadJsonLoadedScene("Data/JSON/SlopesB2D.json", "Loaded SlopesB2D Scene", 0);
+#endif
     LoadObjectLoadedScene("Data/3D/cube.obj", "Loaded Cube");
     LoadObjectLoadedScene("Data/3D/sphere.obj", "Loaded Sphere");
 
@@ -125,7 +136,7 @@ void Game::Init()
 	m_Scenes["Sorting Game"] = sortGame;
 	m_SceneNames.push_back("Sorting Game");
 
-    m_nSceneNumber = 0;
+    m_nSceneNumber = 8;
 
 	ActiveScene = m_Scenes[m_SceneNames[m_nSceneNumber]];
 	ActiveScene->ActivateScene();
@@ -355,14 +366,9 @@ static std::mutex MeshLock;
 
 void Game::LoadObjectLoadedScene(const char* filename, const char* levelName, vec3 scale)
 {
-
     BaseScene* pLoadingMeshScene = new BaseScene();
 
     Mesh* pLoadedMesh = new Mesh();
-
-#if ASYNC
-	std::lock_guard<std::mutex> lock(MeshLock);
-#endif
 
     pLoadedMesh->LoadObjectFromFile(filename);
     m_ResourceManager->AddMesh(filename, pLoadedMesh);
@@ -374,9 +380,6 @@ void Game::LoadObjectLoadedScene(const char* filename, const char* levelName, ve
     m_Scenes[levelName] = pLoadingMeshScene;
     m_SceneNames.push_back(levelName);
 
-#if ASYNC
-	std::lock_guard<std::mutex> unlock(MeshLock);
-#endif
 }
 
 void Game::LoadJsonLoadedScene(const char* filename, const char* scenename, flagSize sceneFlags)
@@ -386,10 +389,9 @@ void Game::LoadJsonLoadedScene(const char* filename, const char* scenename, flag
 	loadedSceneOne->LoadFromFile(filename, this, false);
 	loadedSceneOne->SetSceneGLFlags(sceneFlags);
 
-//#if ASYNC
+#if ASYNC
 	std::lock_guard<std::mutex> lock(MeshLock);
-//#endif
-
+#endif
 	m_Scenes[scenename] = loadedSceneOne;
 	m_SceneNames.push_back(scenename);
 

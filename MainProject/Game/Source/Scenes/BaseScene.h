@@ -48,6 +48,7 @@ protected:
 	Camera* ActiveCamera;
 
     IPhysicsWorld* m_pPhysicsWorld = nullptr;
+    void PhysicsDebugImGui();
 
     flagSize SceneGLFlags = 0;
     bool bIsActive;

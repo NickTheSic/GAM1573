@@ -11,9 +11,8 @@ SortingScene::SortingScene()
 	bIsActive = false;
 	m_pGame = nullptr;
 	ActiveCamera = nullptr;
-	SetSceneGLFlags(6);
+	SceneGLFlags = 0;
 
-	for (int sb = 0; sb < 3; sb++) m_SensorBlocks[sb] = nullptr;
 }
 
 SortingScene::~SortingScene()
@@ -21,36 +20,126 @@ SortingScene::~SortingScene()
 	m_FallingObjects.ClearPool();
 }
 
+void SortingScene::OnEvent(fw::Event* pEvent)
+{
+	BaseScene::OnEvent(pEvent);
+	if (fw::InputEvent* pIE = dynamic_cast<fw::InputEvent*>(pEvent))
+	{
+		if (pIE->GetKeyCode() == ' ')
+			ShootBall();
+	}
+}
+
 void SortingScene::Init(Game* game, ResourceManager* pResourceManager, bool active)
 {
 	m_pGame = game;
 
-	ActiveCamera = new Camera(this, vec3(0, 10, 20));
+	ActiveCamera = new Camera(this, vec3(0, 10, -10), 100, 1.0);
+	ActiveCamera->SetLookAtView(vec3(0, 10, 0));
 
 	m_pPhysicsWorld = new fw::PhysicsWorld2D(pResourceManager->GetShader("DebugDraw"), game->GetFramework());
 
-	game->CreateNewBoxMesh("SensorBox", SENSOR_SIZE);
+	mats[0] = pResourceManager->GetMaterial("RedMat");
+	mats[1] = pResourceManager->GetMaterial("BlueMat");
+	mats[2] = pResourceManager->GetMaterial("GreenMat");
+
+	m_pGame->CreateNewBoxMesh("SensorBox", SENSOR_SIZE);
+
+	CreateBoarders();
 
 	//Load Async Populate Pool?
-	m_Futures.push_back(std::async(std::launch::async, &SortingScene::PopulateFallingPool, this));
+	//m_Futures.push_back(std::async(std::launch::async, &SortingScene::PopulateFallingPool, this));
+	PopulateFallingPool();
 
 	//Load Async?
-	m_Futures.push_back(std::async(std::launch::async, &SortingScene::CreateMainSensorBlocks, this));
-
+	//m_Futures.push_back(std::async(std::launch::async, &SortingScene::CreateMainSensorBlocks, this));
+	CreateMainSensorBlocks();
+	SetSceneGLFlags(2);
 	BaseScene::Init(game, pResourceManager, active);
 }
 
 void SortingScene::Update(float delta)
 {
 	BaseScene::Update(delta);
+
+	ImGui::Begin("ShootBall");
+	if (ImGui::Button("Shoot"))
+		ShootBall();
+	ImGui::End();
+
+}
+
+void SortingScene::ShootBall()
+{
+	if (m_FallingObjects.PoolSize() > 0)
+	{
+		m_pGameObjects.push_back(m_FallingObjects.GetObjectFromPool());
+	}
+}
+
+void SortingScene::CreateBoarders()
+{
+	Material* BorderMat = m_pGame->GetResourceManager()->GetMaterial("Concrete");
+	//Full boundaries
+	float BoxHeight = 11;
+	vec2 HeigtBox(1, BoxHeight);
+	GameObject* left =  new GameObject(this, "Left Wall", vec3(-9.5, 5), vec3(0), HeigtBox,
+		m_pGame->GetResourceManager()->GetMesh("Box"),
+		BorderMat);
+
+	left->CreatePhysicsBody(false);
+	left->GetPhysicsBody()->CreateBox(HeigtBox, false);
+
+	GameObject* right = new GameObject(this, "Right Wall", vec3(9.5, 5), vec3(0), HeigtBox,
+		m_pGame->GetResourceManager()->GetMesh("Box"),
+		BorderMat);
+
+	right->CreatePhysicsBody(false);
+	right->GetPhysicsBody()->CreateBox(HeigtBox, false);
+
+	GameObject* bottom = new GameObject(this, "Bottom Wall", vec3(0, -1), vec3(0), vec3(20, 1),
+		m_pGame->GetResourceManager()->GetMesh("Box"),
+		BorderMat);
+
+	bottom->CreatePhysicsBody(false);
+	bottom->GetPhysicsBody()->CreateBox(vec2(20,1), false);
+
+	m_pGameObjects.push_back(left);
+	m_pGameObjects.push_back(right);
+	m_pGameObjects.push_back(bottom);
+
+
+	//TO keep things stacked
+	GameObject* lBorder = new GameObject(this, "Bottom Wall", vec3(-1.75, 2.5), vec3(0), vec3(1, 5),
+		m_pGame->GetResourceManager()->GetMesh("Box"),
+		BorderMat);
+
+	GameObject* rBorder = new GameObject(this, "Bottom Wall", vec3(1.75, 2.5), vec3(0), vec3(1, 5),
+		m_pGame->GetResourceManager()->GetMesh("Box"),
+		BorderMat);
+
+	lBorder->CreatePhysicsBody(false);
+	lBorder->GetPhysicsBody()->CreateBox(vec2(1,5), false);
+	rBorder->CreatePhysicsBody(false);
+	rBorder->GetPhysicsBody()->CreateBox(vec2(1, 5), false);
+
+	m_pGameObjects.push_back(lBorder);
+	m_pGameObjects.push_back(rBorder);
+
 }
 
 void SortingScene::PopulateFallingPool()
 {
 	for (int i = 0; i < NUM_FALL_OBJECTS; i++)
 	{
-		m_FallingObjects.ReturnObjectToPool(new GameObject(this, "AFallingObject", vec3(0, 0, 10), 0, 1,
-			m_pGame->GetResourceManager()->GetMesh("Data/3D/sphere.obj"), nullptr));
+		GameObject* nGO = new GameObject(this, "AFallingObject", vec3(2-i%5, 20, 0), 0, FALLING_SPHERE_RADIUS,
+			m_pGame->GetResourceManager()->GetMesh("Data/3D/sphere.obj"),
+			mats[i%3]);
+
+		nGO->CreatePhysicsBody(true);
+		nGO->GetPhysicsBody()->CreateCircle(FALLING_SPHERE_RADIUS, false);
+
+		m_FallingObjects.ReturnObjectToPool(nGO);
 	}
 }
 
@@ -58,15 +147,15 @@ void SortingScene::CreateMainSensorBlocks()
 {
 	vec2 pos;
 	pos.x = 0;
-	pos.y = 0;
 	for (char s = 0; s < 3; s++)
 	{
+
+		pos.y = 0.5f + SENSOR_SIZE * s;
 		m_SensorBlocks[s] = new SensorBlock(this, "SensorBlock", pos, 0, 1, 
 			m_pGame->GetResourceManager()->GetMesh("SensorBox"), 
-			m_pGame->GetResourceManager()->GetMaterial("GreenMat"), s);
+			mats[s], s);
 
 		m_pGameObjects.push_back(m_SensorBlocks[s]);
 
-		pos.y += SENSOR_SIZE;
 	}
 }
