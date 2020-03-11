@@ -161,43 +161,41 @@ void Mesh::CreateCube(vec3 size)
     VertexFormat vertexAttributes[vf] =
     {
         //Bottom Face?
-           VertexFormat(vec3(-size.x / 2, -size.y / 2, -size.z / 2), red, vec2(0.0f,0.f), vec3(val,0,0)),      //0
-           VertexFormat(vec3(-size.x / 2, -size.y / 2, size.z / 2), red, vec2(0.0f, 1.f), vec3(val,0,0)),        //1
-           VertexFormat(vec3(size.x / 2, -size.y / 2, size.z / 2), red, vec2(uvinc,1.f),  vec3(val,0,0)),      //2
-           VertexFormat(vec3(size.x / 2, -size.y / 2, -size.z / 2), red, vec2(uvinc,0.f), vec3(val,0,0)),       //3
+           VertexFormat(vec3(-size.x / 2, -size.y / 2, -size.z / 2), red, vec2(0.0f,0.f), vec3(0)),      //0
+           VertexFormat(vec3(-size.x / 2, -size.y / 2, size.z / 2), red, vec2(0.0f, 1.f), vec3(0)),        //1
+           VertexFormat(vec3(size.x / 2, -size.y / 2, size.z / 2), red, vec2(uvinc,1.f),  vec3(0)),      //2
+           VertexFormat(vec3(size.x / 2, -size.y / 2, -size.z / 2), red, vec2(uvinc,0.f), vec3(0)),       //3
 
            //Front?
-           VertexFormat(vec3(-size.x / 2, -size.y / 2, size.z / 2), red, vec2(uvinc,0.f),   vec3(0,val,0)),     //4
-           VertexFormat(vec3(-size.x / 2, size.y / 2, size.z / 2), red, vec2(uvinc, 1.f),   vec3(0,val,0)),     //5
-           VertexFormat(vec3(size.x / 2, size.y / 2, size.z / 2), red, vec2(uvinc * 2,1.f), vec3(0,val,0)),        //6
-           VertexFormat(vec3(size.x / 2, -size.y / 2, size.z / 2), red, vec2(uvinc * 2,0.f),vec3(0,val,0)),        //7
+           VertexFormat(vec3(-size.x / 2, -size.y / 2, size.z / 2), red, vec2(uvinc,0.f),   vec3(0)),     //4
+           VertexFormat(vec3(-size.x / 2, size.y / 2, size.z / 2), red, vec2(uvinc, 1.f),   vec3(0)),     //5
+           VertexFormat(vec3(size.x / 2, size.y / 2, size.z / 2), red, vec2(uvinc * 2,1.f), vec3(0)),        //6
+           VertexFormat(vec3(size.x / 2, -size.y / 2, size.z / 2), red, vec2(uvinc * 2,0.f),vec3(0)),        //7
 
            //Right?
-           VertexFormat(vec3(size.x / 2, -size.y / 2, size.z / 2), red, vec2(uvinc * 2,0.f),  vec3(1,0,1)),        //8
-           VertexFormat(vec3(size.x / 2, size.y / 2, size.z / 2), red, vec2(uvinc * 2, 1.f),  vec3(1,0,1)),        //9
-           VertexFormat(vec3(size.x / 2, size.y / 2, -size.z / 2), red, vec2(uvinc * 3,1.f),  vec3(1,0,1)),      //10
-           VertexFormat(vec3(size.x / 2, -size.y / 2, -size.z / 2), red, vec2(uvinc * 3,0.f), vec3(1,0,1)),     //11
+           VertexFormat(vec3(size.x / 2, -size.y / 2, size.z / 2), red, vec2(uvinc * 2,0.f),  vec3(0)),        //8
+           VertexFormat(vec3(size.x / 2, size.y / 2, size.z / 2), red, vec2(uvinc * 2, 1.f),  vec3(0)),        //9
+           VertexFormat(vec3(size.x / 2, size.y / 2, -size.z / 2), red, vec2(uvinc * 3,1.f),  vec3(0)),      //10
+           VertexFormat(vec3(size.x / 2, -size.y / 2, -size.z / 2), red, vec2(uvinc * 3,0.f), vec3(0)),     //11
 
            //Top?
-           VertexFormat(vec3(-size.x / 2,  size.y / 2, -size.z / 2), red, vec2(uvinc * 3,0.f),vec3(0.6,0.6,0.6)),      //12
-           VertexFormat(vec3(-size.x / 2, size.y / 2, size.z / 2), red, vec2(uvinc * 3, 1.f), vec3(0.6,0.6,0.6)),       //13
-           VertexFormat(vec3(size.x / 2,  size.y / 2, size.z / 2), red, vec2(uvinc * 4,1.f),  vec3(0.6,0.6,0.6)),        //14
-           VertexFormat(vec3(size.x / 2,  size.y / 2, -size.z / 2), red, vec2(uvinc * 4,0.f), vec3(0.6,0.6,0.6)),       //15
+           VertexFormat(vec3(-size.x / 2,  size.y / 2, -size.z / 2), red, vec2(uvinc * 3,0.f),vec3(0)),      //12
+           VertexFormat(vec3(-size.x / 2, size.y / 2, size.z / 2), red, vec2(uvinc * 3, 1.f), vec3(0)),       //13
+           VertexFormat(vec3(size.x / 2,  size.y / 2, size.z / 2), red, vec2(uvinc * 4,1.f),  vec3(0)),        //14
+           VertexFormat(vec3(size.x / 2,  size.y / 2, -size.z / 2), red, vec2(uvinc * 4,0.f), vec3(0)),       //15
 
            //Left?
-           VertexFormat(vec3(-size.x / 2, -size.y / 2, size.z / 2), red, vec2(uvinc * 4,0.f), vec3(0.8,0.8,0.8)),     //16
-           VertexFormat(vec3(-size.x / 2, size.y / 2, size.z / 2), red, vec2(uvinc * 4, 1.f), vec3(0.8,0.8,0.8)),     //17
-           VertexFormat(vec3(-size.x / 2, size.y / 2, -size.z / 2), red, vec2(uvinc * 5,1.f), vec3(0.8,0.8,0.8)),     //18
-           VertexFormat(vec3(-size.x / 2, -size.y / 2, -size.z / 2), red, vec2(uvinc * 5,0.f),vec3(0.8,0.8,0.8)),        //19
+           VertexFormat(vec3(-size.x / 2, -size.y / 2, size.z / 2), red, vec2(uvinc * 4,0.f)),     //16
+           VertexFormat(vec3(-size.x / 2, size.y / 2, size.z / 2), red, vec2(uvinc * 4, 1.f)),     //17
+           VertexFormat(vec3(-size.x / 2, size.y / 2, -size.z / 2), red, vec2(uvinc * 5,1.f)),     //18
+           VertexFormat(vec3(-size.x / 2, -size.y / 2, -size.z / 2), red, vec2(uvinc * 5,0.f)),        //19
 
            //Back?
-           VertexFormat(vec3(-size.x / 2, size.y / 2, -size.z / 2), red, vec2(uvinc * 6,0.f),  vec3(0.5,0,1)),     //20
-           VertexFormat(vec3(size.x / 2, size.y / 2, -size.z / 2), red, vec2(uvinc * 6, 1.f),  vec3(0.5,0,1)),     //21
-           VertexFormat(vec3(size.x / 2, -size.y / 2, -size.z / 2), red, vec2(uvinc * 5,1.f),  vec3(0.5,0,1)),     //22
-           VertexFormat(vec3(-size.x / 2, -size.y / 2, -size.z / 2), red, vec2(uvinc * 5,0.f), vec3(0.5,0,1)),        //23
+           VertexFormat(vec3(-size.x / 2, size.y / 2, -size.z / 2), red, vec2(uvinc * 6,0.f)),     //20
+           VertexFormat(vec3(size.x / 2, size.y / 2, -size.z / 2), red, vec2(uvinc * 6, 1.f)),     //21
+           VertexFormat(vec3(size.x / 2, -size.y / 2, -size.z / 2), red, vec2(uvinc * 5,1.f)),     //22
+           VertexFormat(vec3(-size.x / 2, -size.y / 2, -size.z / 2), red, vec2(uvinc * 5,0.f)),        //23
     };
-
-
 
     const int n = 36;
     unsigned int indices[n] =
@@ -209,6 +207,19 @@ void Mesh::CreateCube(vec3 size)
         18,17,16,   19,18,16,
         22,21,20,   23,22,20,
     };
+
+    for (int i = 0; i < n; i += 3)
+    {
+        VertexFormat* f1 = &vertexAttributes[indices[i]];
+        VertexFormat* f2 = &vertexAttributes[indices[i + 1]];
+        VertexFormat* f3 = &vertexAttributes[indices[i + 2]];
+
+        vec3 AB = f2->pos - f1->pos;
+        vec3 AC = f3->pos - f1->pos;
+        vec3 acb = AB.Cross(AC).Normalize();
+
+        f1->Normal = f2->Normal = f3->Normal = acb.FlipNormal();
+    }
 
     Init(vertexAttributes, vf, indices, n, GL_TRIANGLES, GL_STATIC_DRAW);
 }

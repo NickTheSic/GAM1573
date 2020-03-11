@@ -88,6 +88,15 @@ namespace fw
         inline Vector3 Sub(const Vector3& o) const { return Vector3(this->x - o.x, this->y - o.y, this->z - o.z); }
         inline Vector3 Scale(const float o) const { return Vector3(this->x * o, this->y * o, this->z * o); }
 
+        inline Vector3 FlipNormal() const
+        {
+            Vector3 n = *this;
+            if (this->x < 0) n.x = this->x *-1.0f;
+            if (this->y < 0) n.y = this->y *-1.0f;
+            if (this->z < 0) n.z = this->z *-1.0f;
+            return n;
+        }
+
         inline bool operator ==(const Vector3& o) const { return fequal(this->x, o.x) && fequal(this->y, o.y) && fequal(this->z, o.z); }
         inline bool operator !=(const Vector3& o) const { return !fequal(this->x, o.x) || !fequal(this->y, o.y) || !fequal(this->z, o.z); }
 

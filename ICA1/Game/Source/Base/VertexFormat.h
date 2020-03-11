@@ -32,11 +32,6 @@ struct VertexFormat
         Normal = nnormal;
     }
 
-    void SetNormal(vec3 norm)
-    {
-        Normal = norm;
-    }
-
 };
 
 #endif //__VertexFormat_H__
