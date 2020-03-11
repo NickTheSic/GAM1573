@@ -1,4 +1,4 @@
- #include "GamePCH.h"
+#include "GamePCH.h"
 
 #include "Game.h"
 #include "Base/ResourceManager.h"
@@ -65,7 +65,9 @@ void Game::Init()
 
     // Create our meshes.
 	CreateNewBoxMesh("Box", vec2(1, 1));
+	//CreateNewCircleMesh("Box", 1, 6);
 	CreateNewBoxMesh("GroundBox", vec2(5, 2), vec2(0, 1));
+	//CreateNewCircleMesh("GroundBox", 2, 36);
 
     // Load our textures.
     m_ResourceManager->AddTexture("MegaMan", new Texture( "Data/Textures/Megaman.png" ));
@@ -228,6 +230,16 @@ Mesh* Game::CreateNewBoxMesh(const char* name, const vec2& size, const vec2& off
 	m_ResourceManager->AddMesh(name, m_pMeshBox);
 
 	return m_pMeshBox;
+}
+
+Mesh* Game::CreateNewCircleMesh(const char* name, float radius, float segments, ColorByte col)
+{
+	Mesh* circleMesh = new Mesh();
+	circleMesh->CreateCircle(radius, segments, col);
+
+	m_ResourceManager->AddMesh(name, circleMesh);
+
+	return circleMesh;
 }
 
 Mesh* Game::CreateNewCubeMesh(const char* name, const vec3& size)

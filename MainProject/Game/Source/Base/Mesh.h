@@ -30,6 +30,7 @@ public:
     inline void SetUniform1f(GLuint program, const char* name, const float& num);
 
     void CreateBox(vec2 size, vec2 offset);
+    void CreateCircle(float radius, float divisions, ColorByte col = ColorByte(255,255,255,255));
 
 	void CreateCube(vec3 size);
 

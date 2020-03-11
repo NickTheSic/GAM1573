@@ -166,6 +166,23 @@ void Mesh::CreateBox(vec2 size, vec2 offset)
     Init( vertexAttributes, 4, indices, 6, GL_TRIANGLES, GL_STATIC_DRAW );
 }
 
+void Mesh::CreateCircle(float radius, float divisions, ColorByte col)
+{
+    float theta = (PI * 2) / divisions;
+
+    std::vector<VertexFormat> formats;
+
+    for (int p = 0; p < divisions; p++)
+    {
+        vec2 pos;
+        pos.x = cosf(p * theta) * (radius);
+        pos.y = sinf(p * theta) * (radius);
+        formats.push_back(VertexFormat(pos, col, pos)); TODO("Not properly UV'd");
+    }
+
+    Init(formats.data(), formats.size(), GL_TRIANGLE_FAN);
+}
+
 void Mesh::CreateCube(vec3 size)
 {
 	ColorByte red(255, 0, 0, 255);
