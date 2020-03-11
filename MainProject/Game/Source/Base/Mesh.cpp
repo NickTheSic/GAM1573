@@ -67,22 +67,29 @@ void Mesh::Draw(Camera* pCamera, GameObject* pDrawObject, Material* pMaterial)
     GLint locPosition = glGetAttribLocation(Program, "a_Position" );
     if( locPosition != -1 )
     {
-        glVertexAttribPointer( locPosition, 3, GL_FLOAT, GL_FALSE, 24, (void*)0 );
+        glVertexAttribPointer( locPosition, 3, GL_FLOAT, GL_FALSE, 36, (void*)0 );
         glEnableVertexAttribArray( locPosition );
     }
 
     GLint locColor = glGetAttribLocation( Program, "a_Color" );
     if( locColor != -1 )
     {
-        glVertexAttribPointer( locColor, 4, GL_UNSIGNED_BYTE, GL_TRUE, 24, (void*)12 );
+        glVertexAttribPointer( locColor, 4, GL_UNSIGNED_BYTE, GL_TRUE, 36, (void*)12 );
         glEnableVertexAttribArray( locColor );
     }
 
     GLint locUV = glGetAttribLocation( Program, "a_UV" );
     if( locUV != -1 )
     {
-        glVertexAttribPointer( locUV, 2, GL_FLOAT, GL_FALSE, 24, (void*)16 );
+        glVertexAttribPointer( locUV, 2, GL_FLOAT, GL_FALSE, 36, (void*)16 );
         glEnableVertexAttribArray( locUV );
+    }
+
+    GLint locNorm = glGetAttribLocation(Program, "a_Normal");
+    if (locNorm != -1)
+    {
+        glVertexAttribPointer(locNorm, 3, GL_FLOAT, GL_FALSE, 36, (void*)24);
+        glEnableVertexAttribArray(locNorm);
     }
 
     // Enable shader and setup uniforms.
@@ -399,9 +406,9 @@ void Mesh::LoadObjectFromFile(const char* objfilename)
             ivec3 details3;
             sscanf_s(line, "f  %d/%d/%d  %d/%d/%d  %d/%d/%d", &details1.x, &details1.y, &details1.z, &details2.x, &details2.y, &details2.z, &details3.x, &details3.y, &details3.z);
 
-            VertexFormat vf1(positions[details1.x - 1], ColorByte(255,255,255,255), uvs[details1.y - 1]) ;
-            VertexFormat vf2(positions[details2.x - 1], ColorByte(255, 255, 255, 255), uvs[details2.y - 1]);
-            VertexFormat vf3(positions[details3.x - 1], ColorByte(255, 255, 255, 255), uvs[details3.y - 1]);
+            VertexFormat vf1(positions[details1.x - 1], ColorByte(255,255,255,255), uvs[details1.y - 1], normals[details1.z - 1]) ;
+            VertexFormat vf2(positions[details2.x - 1], ColorByte(255, 255, 255, 255), uvs[details2.y - 1], normals[details2.z - 1]);
+            VertexFormat vf3(positions[details3.x - 1], ColorByte(255, 255, 255, 255), uvs[details3.y - 1], normals[details3.z - 1]);
 
             formats.push_back(vf1);
             formats.push_back(vf2);
