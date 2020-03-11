@@ -13,6 +13,7 @@
 #include "Scenes/BaseScene.h"
 #include "Scenes/WaterScene.h"
 #include "Scenes/BoxStacking.h"
+#include "Sorting Game/SortingScene.h"
 #include <future>
 
 
@@ -118,6 +119,11 @@ void Game::Init()
 
     LoadObjectLoadedScene("Data/3D/cube.obj", "Loaded Cube");
     LoadObjectLoadedScene("Data/3D/sphere.obj", "Loaded Sphere");
+
+	BaseScene* sortGame = new SortingScene();
+	sortGame->Init(this, m_ResourceManager, false);
+	m_Scenes["Sorting Game"] = sortGame;
+	m_SceneNames.push_back("Sorting Game");
 
     m_nSceneNumber = 0;
 

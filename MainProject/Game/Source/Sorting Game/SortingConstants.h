@@ -4,12 +4,12 @@
 
 enum class SortColour
 {
-	Red,
-	Blue,
-	Green,
+	Red = 0,
+	Blue = 1,
+	Green = 2,
 };
 
-constexpr float SENSOR_SIZE = 5.0f;
+constexpr float SENSOR_SIZE = 2.0f;
 
 constexpr float MOTOR_SPEED = 2.0f;
 
