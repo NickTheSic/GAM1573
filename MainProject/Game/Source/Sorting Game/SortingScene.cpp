@@ -135,8 +135,9 @@ void SortingScene::PopulateFallingPool()
 {
 	for (int i = 0; i < NUM_FALL_OBJECTS; i++)
 	{
-		GameObject* nGO = new GameObject(this, "AFallingObject", vec3(2-i%5, 20, 0), 0, 1,
-			/*m_pGame->GetResourceManager()->GetMesh("Data/3D/sphere.obj")*/m_pGame->GetResourceManager()->GetMesh("Data/3D/Stat.obj"),
+		GameObject* nGO = new GameObject(this, "AFallingObject", vec3(2-i%5, 20, 0), 0, FALLING_SPHERE_RADIUS,
+			m_pGame->GetResourceManager()->GetMesh("Data/3D/sphere.obj")
+            /*m_pGame->GetResourceManager()->GetMesh("Data/3D/Stat.obj")*/,
 			mats[i%3]);
 
 		nGO->CreatePhysicsBody(true);

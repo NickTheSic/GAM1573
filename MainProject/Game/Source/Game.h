@@ -24,6 +24,10 @@ protected:
 	int m_nSceneNumber;
 	std::vector<std::string> m_SceneNames; //I don't want to completly change my code right now but also add maps
 
+    fw::SoundPlayer* m_pSoundPlayer = nullptr;
+    //std::vector<fw::SoundObject*> m_SFXs;
+    //std::vector<std::string> m_SFXKey;
+
     ResourceManager* m_ResourceManager;
 
     flagSize MyGLFlags = 0;
@@ -56,6 +60,8 @@ public:
 	//void ChangeScene();
 
 	ResourceManager* GetResourceManager() {return m_ResourceManager;} 
+    
+    fw::SoundPlayer* GetSoundPlayer() { return m_pSoundPlayer; }
 
 	Mesh* CreateNewBoxMesh(const char* name, const vec2& size, const vec2& offset = vec2(0, 0));
     Mesh* CreateNewCircleMesh(const char* name, float radius, float segments = 6, ColorByte col = ColorByte(255,255,255,255));

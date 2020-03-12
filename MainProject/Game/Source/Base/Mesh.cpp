@@ -188,7 +188,7 @@ void Mesh::CreateCircle(float radius, float divisions, ColorByte col)
         formats.push_back(VertexFormat(pos, col, pos)); TODO("Not properly UV'd");
     }
 
-    Init(formats.data(), formats.size(), GL_TRIANGLE_FAN);
+    Init(formats.data(), (unsigned int)formats.size(), GL_TRIANGLE_FAN);
 }
 
 void Mesh::CreateCube(vec3 size)
@@ -285,7 +285,7 @@ void Mesh::CreateYPlane(vec2 size, ivec2 vertcount, vec2 offset)
 
 	std::vector<unsigned int> indices;
 
-	float xSize = (float)vertcount.x ;
+	int xSize = vertcount.x ;
 
     //2 Less on the Y since we start at zero and go up,
     //It doesn't need to check past 1 less from the top row since by that point all the vertices will be made
@@ -332,7 +332,7 @@ void Mesh::CreateZPlane(vec2 size, ivec2 vertcount, vec2 offset)
 
     std::vector<unsigned int> indices;
 
-    float xSize = (float)vertcount.x;
+    int xSize = vertcount.x;
 
     //2 Less on the Y since we start at zero and go up,
     //It doesn't need to check past 1 less from the top row since by that point all the vertices will be made
@@ -370,8 +370,7 @@ void Mesh::LoadObjectFromFile(const char* objfilename)
         return;
     }
 
-  
-    float num;
+    //float num;
 
     char* next_token = 0;
     char* line = strtok_s(buffer, "\n", &next_token);
@@ -419,7 +418,7 @@ void Mesh::LoadObjectFromFile(const char* objfilename)
         line = strtok_s(0, "\n", &next_token);
     }
 
-    Init(formats.data(), formats.size(), GL_TRIANGLES);
+    Init(formats.data(), (unsigned int)formats.size(), GL_TRIANGLES);
 
     delete[] buffer;
 

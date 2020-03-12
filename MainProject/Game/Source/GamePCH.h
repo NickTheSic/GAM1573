@@ -28,7 +28,7 @@ int ScreenSizeHeight;
 
 #define ASYNC 0
 
-#define DBG_TODO 0;
+#define DBG_TODO 0
 #if DBG_TODO
 #define TODO(exp) assert(false && exp);
 #else

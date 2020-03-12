@@ -21,6 +21,7 @@ void ResourceManager::ClearAll()
     ClearMeshes();
     ClearShaders();
 	ClearMaterials();
+    ClearSounds();
 }
 
 void ResourceManager::ClearShaders()
@@ -43,6 +44,11 @@ void ResourceManager::ClearMaterials()
 	MapDelete(m_Materials);
 }
 
+void ResourceManager::ClearSounds()
+{
+    MapDelete(m_Sounds);
+}
+
 void ResourceManager::AddMaterial(std::string Name, Material* material)
 {
 	m_Materials[Name] = material;
@@ -61,4 +67,9 @@ void ResourceManager::AddMesh(std::string Name, Mesh* mesh)
 void ResourceManager::AddTexture(std::string Name, fw::Texture* texture)
 {
     m_Textures[Name] = texture;
+}
+
+void ResourceManager::AddSound(std::string Name, fw::SoundObject* sound)
+{
+    m_Sounds[Name] = sound;
 }

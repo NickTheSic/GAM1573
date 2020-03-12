@@ -305,7 +305,7 @@ vec3 BaseScene::jsonVec3(cJSON* reference)
 	assert(cJSON_GetArraySize(reference) > 0);
 
 	//Uses the reference and returns the vec3
-	return vec3(cJSON_GetArrayItem(reference, 0)->valuedouble, cJSON_GetArrayItem(reference, 1)->valuedouble, cJSON_GetArrayItem(reference, 2)->valuedouble);
+	return vec3((float)cJSON_GetArrayItem(reference, 0)->valuedouble, (float)cJSON_GetArrayItem(reference, 1)->valuedouble, (float)cJSON_GetArrayItem(reference, 2)->valuedouble);
 }
 
 vec3 BaseScene::jsonVec3(cJSON* ref, std::string itemName)
@@ -319,7 +319,7 @@ vec3 BaseScene::jsonVec3(cJSON* ref, std::string itemName)
 		return vec3();
 	}
 	//Uses the object to get the object and then get the vec3
-	return vec3(cJSON_GetArrayItem(vec3Array, 0)->valuedouble, cJSON_GetArrayItem(vec3Array, 1)->valuedouble, cJSON_GetArrayItem(vec3Array, 2)->valuedouble);
+	return vec3((float)cJSON_GetArrayItem(vec3Array, 0)->valuedouble, (float)cJSON_GetArrayItem(vec3Array, 1)->valuedouble, (float)cJSON_GetArrayItem(vec3Array, 2)->valuedouble);
 }
 
 void BaseScene::ClearObjects()

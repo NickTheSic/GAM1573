@@ -28,6 +28,9 @@ Game::Game(Framework* pFramework)
 
 Game::~Game()
 {
+    delete m_SFX[0];
+    delete m_SoundPlayer;
+
     delete m_pController;
 
     delete m_pResourceManager;
@@ -41,6 +44,9 @@ void Game::Init()
 {
     m_pImGuiManager = new ImGuiManager();
     m_pImGuiManager->Init();
+
+    m_SoundPlayer = new SoundPlayer();
+    m_SFX.push_back(m_SoundPlayer->LoadSound("Data/Sound/sfx.wav"));
 
     // Turn on v-sync.
     wglSwapInterval( 1 );
@@ -105,6 +111,16 @@ void Game::Update(float deltaTime)
     //ImGui::End();
 
     m_pController->StoreOldFlags();
+
+    ImGui::Begin("SFX");
+    for (int i = 0 ; i < m_SFX.size(); i++)
+    {
+        if (ImGui::Button("Play"))
+        {
+            m_SoundPlayer->PlaySound(m_SFX[i]);
+        }
+    }
+    ImGui::End();
 }
 
 void Game::Draw()

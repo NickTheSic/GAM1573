@@ -2,6 +2,7 @@
 #define __Game_H__
 
 #include "Base/ObjectPool.h"
+#include "Audio/SoundPlayerXAudio.h"
 
 class Ball;
 class BaseScene;
@@ -23,6 +24,9 @@ protected:
     BaseScene* m_pActiveScene;
 
     PlayerController* m_pController;
+
+    SoundPlayer* m_SoundPlayer;
+    std::vector<SoundObject*> m_SFX;
 
 public:
     Game(fw::Framework* pFramework);

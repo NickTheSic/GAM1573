@@ -9,7 +9,7 @@ namespace fw
         virtual Vector3 GetPosition() = 0;
         virtual Vector3 GetRotation() = 0;
         virtual void SetPosition(Vector3 pos) = 0;
-        virtual void SetTransform(Vector3 pos, Vector3 rot = (0,0,0)) = 0;
+        virtual void SetTransform(Vector3 pos, Vector3 rot = (0.0f,0.0f,0.0f)) = 0;
         virtual void SetBox(Vector3 size, bool bisSensor = false) = 0;
         virtual void CreateBox(Vector3 size, bool bIsSenor) = 0;
         virtual void CreateCircle(float radius, bool isSensor) = 0;

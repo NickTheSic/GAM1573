@@ -23,8 +23,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
     GetDesktopResolution(ScreenSizeWidth, ScreenSizeHeight);
 
-    ScreenSizeWidth /= 1.2;
-    ScreenSizeHeight /= 1.2;
+    ScreenSizeWidth /= 1.2f;
+    ScreenSizeHeight /= 1.2f;
     TODO("I wanted a perfect Square")
     spFramework->Init(ScreenSizeHeight, ScreenSizeHeight);
     spFramework->Run( pGame );

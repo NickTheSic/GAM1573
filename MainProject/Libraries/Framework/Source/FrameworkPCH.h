@@ -49,6 +49,9 @@
 #include "Physics/PhysicsWorld2D.h"
 #include "Physics/PhysicsBody2D.h"
 
+#include "Audio/SoundPlayerXAudio.h"
+#include "Audio/WaveLoader.h"
+
 #include "Framework.h"
 #include "GameCore.h"
 

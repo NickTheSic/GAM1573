@@ -116,8 +116,8 @@ namespace fw
             pos.y += sinf(p * theta) * (radius);
             vertices.push_back(pos);
         }
-        Draw(vertices.data(), vertices.size(), color, 255, GL_LINE_LOOP);
-        Draw(vertices.data(), vertices.size(), color, 118, GL_TRIANGLE_FAN);
+        Draw(vertices.data(), (int32)vertices.size(), color, 255, GL_LINE_LOOP);
+        Draw(vertices.data(), (int32)vertices.size(), color, 118, GL_TRIANGLE_FAN);
     }
 
     void Box2DDebugDraw::DrawSegment(const b2Vec2& p1, const b2Vec2& p2, const b2Color& color)

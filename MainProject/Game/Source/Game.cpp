@@ -70,6 +70,9 @@ void Game::Init()
 	CreateNewBoxMesh("GroundBox", vec2(5, 2), vec2(0, 1));
 	//CreateNewCircleMesh("GroundBox", 2, 36);
 
+    m_pSoundPlayer = new SoundPlayer();
+    m_ResourceManager->AddSound("SFX1", m_pSoundPlayer->LoadSound("Data/Wav/SFX1.wav"));
+
 #define RMADDT(Name, Path) m_ResourceManager->AddTexture(Name, new Texture(Path));
     // Load our textures.
     m_ResourceManager->AddTexture("MegaMan", new Texture( "Data/Textures/Megaman.png" ));
@@ -85,21 +88,16 @@ void Game::Init()
 
 #undef RMADDT
 
-
 	fw::ShaderProgram* textShader = m_ResourceManager->GetShader("TextureShader");
 
 	//Load Materials
 	Material* MegamanMat = new Material(textShader, m_ResourceManager->GetTexture("MegaMan"));
 	m_ResourceManager->AddMaterial("Megaman", MegamanMat);
-
 	Material* GroundMat = new Material(textShader, m_ResourceManager->GetTexture("Ground"));
-	m_ResourceManager->AddMaterial("Ground", GroundMat);
-
+    m_ResourceManager->AddMaterial("Ground", GroundMat);
 	Material* ColourMat = new Material(textShader, m_ResourceManager->GetTexture("CubeColours"));
 	m_ResourceManager->AddMaterial("CubeMaterial", ColourMat);
-
     m_ResourceManager->AddMaterial("WaterMaterial", new Material(m_ResourceManager->GetShader("WaterShader"), m_ResourceManager->GetTexture("WaterTexture")));
-
     m_ResourceManager->AddMaterial("GreenMat", new Material(m_ResourceManager->GetShader("TextureShader"), m_ResourceManager->GetTexture("GreenTexture")));
 	m_ResourceManager->AddMaterial("RedMat", new Material(textShader, m_ResourceManager->GetTexture("redTexture")));
 	m_ResourceManager->AddMaterial("BlueMat", new Material(textShader, m_ResourceManager->GetTexture("blueTexture")));
@@ -132,19 +130,19 @@ void Game::Init()
     m_Futures.push_back(std::async(std::launch::async, &Game::LoadJsonLoadedScene, this, "Data/JSON/SlopesB2D.json", "Loaded Slope Scene", 0));
 
 #else
-	LoadJsonLoadedScene("Data/JSON/SimpleB2D.json", "Loaded SimpleB2D Scene", 0);
-	LoadJsonLoadedScene("Data/JSON/SlopesB2D.json", "Loaded SlopesB2D Scene", 0);
+	//LoadJsonLoadedScene("Data/JSON/SimpleB2D.json", "Loaded SimpleB2D Scene", 2);
+	//LoadJsonLoadedScene("Data/JSON/SlopesB2D.json", "Loaded SlopesB2D Scene", 2);
 #endif
-    LoadObjectLoadedScene("Data/3D/cube.obj", "Loaded Cube");
-    //LoadObjectLoadedScene("Data/3D/sphere.obj", "Loaded Sphere");
-    LoadObjectLoadedScene("Data/3D/Stat.obj", "Loaded Sphere");
+    //LoadObjectLoadedScene("Data/3D/cube.obj", "Loaded Cube");
+    LoadObjectLoadedScene("Data/3D/sphere.obj", "Loaded Sphere");
+    //LoadObjectLoadedScene("Data/3D/Stat.obj", "Loaded Statue");
 
 	BaseScene* sortGame = new SortingScene();
 	sortGame->Init(this, m_ResourceManager, false);
 	m_Scenes["Sorting Game"] = sortGame;
 	m_SceneNames.push_back("Sorting Game");
 
-    m_nSceneNumber = 8;
+    m_nSceneNumber = (int)m_Scenes.size() - 1;
 
 	ActiveScene = m_Scenes[m_SceneNames[m_nSceneNumber]];
 	ActiveScene->ActivateScene();
@@ -169,7 +167,7 @@ void Game::OnEvent(Event* pEvent)
 		{
 			ActiveScene->DeactivateScene();
             m_nSceneNumber--;
-            if (m_nSceneNumber < 0) m_nSceneNumber = m_Scenes.size() - 1;
+            if (m_nSceneNumber < 0) m_nSceneNumber = (int)m_Scenes.size() - 1;
             ActiveScene = m_Scenes[m_SceneNames[m_nSceneNumber]];
 			ActiveScene->ActivateScene();
 		}
@@ -209,7 +207,7 @@ void Game::Update(float deltaTime)
 	{
 		//ChangeScene();
 		if (m_nSceneNumber < 0)
-			m_nSceneNumber = m_Scenes.size() - 1;
+			m_nSceneNumber = (int)m_Scenes.size() - 1;
 
 		if (m_nSceneNumber >= m_Scenes.size())
 			m_nSceneNumber = 0;
