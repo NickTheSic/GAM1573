@@ -73,7 +73,7 @@ namespace fw
         SoundChannelStates GetState() { return m_CurrentState; }
         void SetState(SoundChannelStates state) { m_CurrentState = state; }
 
-        double GetTimePlaybackStarted() { return m_TimePlaybackStarted; }
+         double GetTimePlaybackStarted() { return m_TimePlaybackStarted; }
     };
 
     class VoiceCallback : public IXAudio2VoiceCallback

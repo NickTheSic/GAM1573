@@ -77,6 +77,8 @@ void SortingScene::ShootBall()
         
 		//nFO->SetMaterial(mats[rand() % 3]);
 		m_pGameObjects.push_back(nFO);
+
+        m_pGame->GetSoundPlayer()->PlaySound(m_pGame->GetResourceManager()->GetSound("SFX1"));
 	}
 }
 

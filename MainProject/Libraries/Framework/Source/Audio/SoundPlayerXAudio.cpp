@@ -197,7 +197,7 @@ namespace fw
     {
         int channelIndex = 0;
 
-        for (; channelIndex <= MAX_CHANNELS; )
+        for (; channelIndex < MAX_CHANNELS; )
         {
             if (m_pChannels[channelIndex]->GetState() == SoundChannel::SoundChannelState_Free)
                 break;
@@ -216,9 +216,9 @@ namespace fw
     {
         int channelIndex = 0;
 
-        for (int i = 0; i <= MAX_CHANNELS; i++)
+        for (int i = 0; i <MAX_CHANNELS; i++)
         {
-            if (m_pChannels[channelIndex]->GetTimePlaybackStarted() > m_pChannels[i]->GetTimePlaybackStarted())
+            if (m_pChannels[channelIndex]->GetTimePlaybackStarted() < m_pChannels[i]->GetTimePlaybackStarted())
                 channelIndex = i;
         }
 
