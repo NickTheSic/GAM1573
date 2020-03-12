@@ -61,6 +61,8 @@ public:
     void Activate();
     void Deactivate();
 
+    void Reset();
+
 	void CreatePhysicsBody(bool isDynamic);
 
     void ApplyForce(vec3 dir, float force, vec3 origin);

@@ -3,6 +3,7 @@
 #include "Base/ObjectPool.h"
 
 class SensorBlock;
+class fw::SoundObject;
 
 class SortingScene :
 	public BaseScene
@@ -19,6 +20,8 @@ public:
 	void ShootBall();
 
 protected:
+
+    fw::SoundObject* m_SFX;
 
 	Material* mats[3];
 

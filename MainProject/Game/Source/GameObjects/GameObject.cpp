@@ -4,6 +4,7 @@
 #include "Base/Mesh.h"
 #include "Scenes/BaseScene.h"
 #include "Base/Material.h"
+#include "Base/ObjectPool.h"
 #include "GameObjects/Camera.h"
 #include "GameObjects/GameObject.h"
 
@@ -74,6 +75,24 @@ void GameObject::Deactivate()
     if (m_pPhysicsBody)
     {
         m_pPhysicsBody->DeactivateBody();
+    }
+}
+
+void GameObject::Reset()
+{
+    m_Position = m_InitialPosition;
+    m_Rotation = m_InitialRotation;
+    m_Scale = m_InitialScale;
+
+    if (m_pPhysicsBody != nullptr)
+        m_pPhysicsBody->SetPosition(m_Position);
+
+    m_ObjectMatrix.CreateSRT(m_InitialScale, m_InitialRotation, m_InitialPosition);
+
+    if (m_OwningPool != nullptr)
+    {
+        m_pScene->RemoveGameObject(this);
+        m_OwningPool->ReturnObjectToPool(this);
     }
 }
 

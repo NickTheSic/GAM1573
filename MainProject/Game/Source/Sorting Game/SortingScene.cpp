@@ -27,6 +27,14 @@ void SortingScene::OnEvent(fw::Event* pEvent)
 	{
 		if (pIE->GetKeyCode() == ' ')
 			ShootBall();
+
+        if (pIE->GetKeyCode() == 'R')
+        {
+            for (auto g : m_pGameObjects)
+            {
+                g->Reset();
+            }
+        }
 	}
 }
 
@@ -38,6 +46,8 @@ void SortingScene::Init(Game* game, ResourceManager* pResourceManager, bool acti
 	ActiveCamera->SetLookAtView(vec3(0, 10, 0));
 
 	m_pPhysicsWorld = new fw::PhysicsWorld2D(pResourceManager->GetShader("DebugDraw"), game->GetFramework());
+
+    m_SFX = m_pGame->GetResourceManager()->GetSound("SFX1");
 
 	mats[0] = pResourceManager->GetMaterial("RedMat");
 	mats[1] = pResourceManager->GetMaterial("BlueMat");
@@ -75,10 +85,9 @@ void SortingScene::ShootBall()
 	{
 		GameObject* nFO = m_FallingObjects.GetObjectFromPool();
         
-		//nFO->SetMaterial(mats[rand() % 3]);
 		m_pGameObjects.push_back(nFO);
 
-        m_pGame->GetSoundPlayer()->PlaySound(m_pGame->GetResourceManager()->GetSound("SFX1"));
+        m_pGame->GetSoundPlayer()->PlaySound(m_SFX);
 	}
 }
 
