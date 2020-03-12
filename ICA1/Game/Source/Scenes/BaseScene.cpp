@@ -76,7 +76,7 @@ void BaseScene::Update(float deltaTime)
 
 void BaseScene::Draw()
 {
-    //std::sort<GameObject>()
+    //std::sort(m_Objects.begin(), m_Objects.end(), &BaseScene::ZOrder);
 
     for( GameObject* object : m_Objects )
     {
@@ -115,10 +115,16 @@ void BaseScene::RemoveObjectFromScene(GameObject* pObj)
     assert( std::find( m_Objects.begin(), m_Objects.end(), pObj ) == m_Objects.end() ); // Object isn't still in the list.
 }
 
-int BaseScene::ZOrder(GameObject* goA, GameObject* goB)
+bool BaseScene::ZOrder(GameObject* goA,GameObject* goB)
 {
-    if (goA->GetPosition().z < goB->GetPosition().z)
+    mat4* view = m_pCamera->GetView();
+
+    vec3 vA = *view * goA->GetPosition();
+    vec3 vB = *view * goB->GetPosition();
+
+
+    if (vA.z < vB.z)
         return 1;
 
-    return -1;
+    return 0;
 }

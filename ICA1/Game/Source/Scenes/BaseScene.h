@@ -29,7 +29,7 @@ public:
     bool IsInScene(GameObject* pObj);
     void RemoveObjectFromScene(GameObject* pObj);
 
-    int ZOrder(GameObject* goA, GameObject* goB);
+    bool ZOrder(GameObject* goA, GameObject* goB);
 
     Game* GetGame() { return m_pGame; }
     fw::PhysicsWorld* GetPhysicsWorld() { return m_pPhysicsWorld; }
