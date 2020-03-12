@@ -47,6 +47,8 @@ Game::~Game()
 
     delete m_ResourceManager;
 
+    delete m_pSoundPlayer;
+
     delete m_pImGuiManager;
 }
 
