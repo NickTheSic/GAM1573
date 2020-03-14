@@ -101,6 +101,11 @@ void GameObject::CreatePhysicsBody(bool isDynamic)
 	m_pPhysicsBody = m_pScene->GetPhysicsWorld()->CreateBody(m_Position, 0, isDynamic, this);
 }
 
+void GameObject::CreateKinematicPhysicsBody()
+{
+    m_pPhysicsBody = m_pScene->GetPhysicsWorld()->CreateKinematicBody(m_Position, 0, this);
+}
+
 void GameObject::ApplyForce(vec3 dir, float force, vec3 origin)
 {
     if (m_pPhysicsBody)

@@ -97,6 +97,19 @@ namespace fw
         return pPhysicsBody;
     }
 
+    IPhysicsBody* PhysicsWorld2D::CreateKinematicBody(Vector3 pos, float angle, void* pUserData)
+    {
+        b2BodyDef bodydef;
+        bodydef.position = b2Vec2(pos.x, pos.y);
+        bodydef.angle = angle;
+        bodydef.type = b2_kinematicBody;
+        bodydef.userData = this;
+        b2Body* pBody = m_pWorld->CreateBody(&bodydef);
+        PhysicsBody2D* pPhysicsBody = new PhysicsBody2D(pBody);
+
+        return pPhysicsBody;
+    }
+
     void PhysicsWorld2D::DrawDebugData(MyMatrix* view, MyMatrix* proj)
     {
         if (bDebug)
@@ -117,9 +130,34 @@ namespace fw
         {
             b2Vec2 anchorPos(Anchor.x, Anchor.y);
 
-            //jointDef.enableMotor = true;
-            //jointDef.motorSpeed = 2;
             jointDef.collideConnected = false;
+
+            jointDef.Initialize(Body2DA, Body2DB, anchorPos);
+
+            m_pWorld->CreateJoint(&jointDef);
+        }
+    }
+
+    void PhysicsWorld2D::CreateRevoluteMotorJoint(IPhysicsBody* bodyA, IPhysicsBody* bodyB, Vector3 Anchor, float motorSpeed)
+    {
+        b2RevoluteJointDef jointDef;
+
+        b2Body* Body2DA = dynamic_cast<PhysicsBody2D*>(bodyA)->GetB2Body();
+        b2Body* Body2DB = dynamic_cast<PhysicsBody2D*>(bodyB)->GetB2Body();
+
+        if (Body2DA && Body2DB)
+        {
+            b2Vec2 anchorPos(Anchor.x, Anchor.y);
+
+            jointDef.enableMotor = true;
+            jointDef.motorSpeed = motorSpeed;
+            jointDef.maxMotorTorque = motorSpeed;
+            jointDef.enableLimit = false;
+            jointDef.collideConnected = false;
+            jointDef.bodyA = Body2DA;
+            //jointDef.bodyA->GetLocalPoint(b2Vec2(0.5, 5));
+            jointDef.bodyB = Body2DB;
+            //jointDef.bodyB->GetLocalPoint(b2Vec2(0.5, 5));
 
             jointDef.Initialize(Body2DA, Body2DB, anchorPos);
 

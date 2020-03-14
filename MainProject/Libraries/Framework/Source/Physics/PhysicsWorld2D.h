@@ -16,12 +16,14 @@ namespace fw
 
         virtual void Update(float delta) override;
         IPhysicsBody* CreateBody(Vector3 pos, float angle, bool isDynamic, void* pUserData) override;
+        IPhysicsBody* CreateKinematicBody(Vector3 pos, float angle, void* pUserData) override;
 
         void SetDoesDebug(bool debug) { bDebug = debug; }
 
         virtual void DrawDebugData( MyMatrix* view, MyMatrix* proj);
         
         void CreateRevoluteJoint(IPhysicsBody* bodyA, IPhysicsBody* bodyB, Vector3 Anchor) override;
+        void CreateRevoluteMotorJoint(IPhysicsBody* bodyA, IPhysicsBody* bodyB, Vector3 Anchor, float motorSpeed = 2) override;
 
     protected:
 
@@ -38,6 +40,5 @@ namespace fw
 
         bool bDebug;
     };
-
 }
 

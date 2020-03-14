@@ -87,32 +87,32 @@ void SortingScene::ShootBall()
         
 		m_pGameObjects.push_back(nFO);
 
-        m_pGame->GetSoundPlayer()->PlaySound(m_SFX);
+        //m_pGame->GetSoundPlayer()->PlaySound(m_SFX);
 	}
 }
 
 void SortingScene::CreateBoarders()
 {
 	Material* BorderMat = m_pGame->GetResourceManager()->GetMaterial("Concrete");
+	Mesh* box = m_pGame->GetResourceManager()->GetMesh("Box");
 	//Full boundaries
 	float BoxHeight = 11;
 	vec2 HeigtBox(1, BoxHeight);
 	GameObject* left =  new GameObject(this, "Left Wall", vec3(-9.5, 5), vec3(0), HeigtBox,
-		m_pGame->GetResourceManager()->GetMesh("Box"),
-		BorderMat);
+		box, BorderMat);
 
 	left->CreatePhysicsBody(false);
 	left->GetPhysicsBody()->CreateBox(HeigtBox, false);
 
 	GameObject* right = new GameObject(this, "Right Wall", vec3(9.5, 5), vec3(0), HeigtBox,
-		m_pGame->GetResourceManager()->GetMesh("Box"),
+		box,
 		BorderMat);
 
 	right->CreatePhysicsBody(false);
 	right->GetPhysicsBody()->CreateBox(HeigtBox, false);
 
 	GameObject* bottom = new GameObject(this, "Bottom Wall", vec3(0, -1), vec3(0), vec3(20, 1),
-		m_pGame->GetResourceManager()->GetMesh("Box"),
+		box,
 		BorderMat);
 
 	bottom->CreatePhysicsBody(false);
@@ -125,11 +125,11 @@ void SortingScene::CreateBoarders()
 
 	//TO keep things stacked
 	GameObject* lBorder = new GameObject(this, "Bottom Wall", vec3(-1.75, 2.5), vec3(0), vec3(1, 5),
-		m_pGame->GetResourceManager()->GetMesh("Box"),
+		box,
 		BorderMat);
 
 	GameObject* rBorder = new GameObject(this, "Bottom Wall", vec3(1.75, 2.5), vec3(0), vec3(1, 5),
-		m_pGame->GetResourceManager()->GetMesh("Box"),
+		box,
 		BorderMat);
 
 	lBorder->CreatePhysicsBody(false);
@@ -137,8 +137,26 @@ void SortingScene::CreateBoarders()
 	rBorder->CreatePhysicsBody(false);
 	rBorder->GetPhysicsBody()->CreateBox(vec2(1, 5), false);
 
+	GameObject* LRotator = new GameObject(this, "Left Rotator", vec3(-1.75, 5), vec3(0), vec3(3, 0.75),
+		box, BorderMat);
+
+	//LRotator->CreateKinematicPhysicsBody(); 
+	LRotator->CreatePhysicsBody(true);
+	LRotator->GetPhysicsBody()->CreateBox(vec2(3, 0.75), false);
+
+	//GameObject* RRotator = new GameObject(this, "Right Rotator", vec3(1.75, 4), vec3(0,0,90), vec3(2, 0.5),
+	//	box, BorderMat);
+	//
+	//RRotator->CreatePhysicsBody(true);
+	//RRotator->GetPhysicsBody()->CreateBox(vec2(2,0.5), false);
+
+	m_pPhysicsWorld->CreateRevoluteMotorJoint(LRotator->GetPhysicsBody(), lBorder->GetPhysicsBody(), vec3(-1.75, 5), 4);
+	//m_pPhysicsWorld->CreateRevoluteMotorJoint(RRotator->GetPhysicsBody(), rBorder->GetPhysicsBody(), vec3(1.25, 5), 5);
+
 	m_pGameObjects.push_back(lBorder);
 	m_pGameObjects.push_back(rBorder);
+	m_pGameObjects.push_back(LRotator);
+	//m_pGameObjects.push_back(RRotator);
 
 }
 

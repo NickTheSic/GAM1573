@@ -8,7 +8,7 @@ protected:
     std::vector<Type> m_Objects;
 
 public:
-    Type GetObjectFromPool()
+    virtual Type GetObjectFromPool()
     {
         if (m_Objects.empty())
         {

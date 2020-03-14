@@ -7,7 +7,7 @@ class Camera;
 class Material;
 
 template <class t> class ObjectPool;
-
+class GameObjectPool;
 //typedef void (*OnHit)(GameObject* pOtherGameObject);
 
 class GameObject
@@ -18,6 +18,7 @@ protected:
 	Material* m_pMaterial;
     fw::IPhysicsBody* m_pPhysicsBody;
     ObjectPool<GameObject*>* m_OwningPool = nullptr;
+    //GameObjectPool* m_OwningPool = nullptr;
 
     vec3 m_Position;
     vec3 m_Rotation;
@@ -64,6 +65,7 @@ public:
     void Reset();
 
 	void CreatePhysicsBody(bool isDynamic);
+    void CreateKinematicPhysicsBody();
 
     void ApplyForce(vec3 dir, float force, vec3 origin);
 
