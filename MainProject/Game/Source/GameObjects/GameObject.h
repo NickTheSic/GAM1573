@@ -36,7 +36,7 @@ protected:
 
 public:
     GameObject(BaseScene* pScene, std::string name, vec3 pos, vec3 rot, vec3 scale, Mesh* pMesh, Material* pMaterial);
-    ~GameObject();
+    virtual ~GameObject();
 
     vec3 GetPosition() { return m_Position; }
     vec3 GetRotation() { return m_Rotation; }

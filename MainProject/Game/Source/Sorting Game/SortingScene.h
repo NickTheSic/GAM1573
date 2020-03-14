@@ -4,6 +4,7 @@
 
 class SensorBlock;
 class fw::SoundObject;
+class PlayerController;
 
 class SortingScene :
 	public BaseScene
@@ -21,13 +22,15 @@ public:
 
 protected:
 
+	PlayerController* m_pController;
+
     fw::SoundObject* m_SFX;
 
 	Material* mats[3];
 
 	void CreateBoarders();
 
-	std::vector<std::future<void>> m_Futures;
+	//std::vector<std::future<void>> m_Futures;
 
 	void PopulateFallingPool();
 	GameObjectPool m_FallingObjects;

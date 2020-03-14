@@ -15,5 +15,7 @@ namespace fw
         virtual void CreateRevoluteJoint(IPhysicsBody* bodyA, IPhysicsBody* bodyB, Vector3 Anchor) = 0;
         virtual void CreateRevoluteMotorJoint(IPhysicsBody* bodyA, IPhysicsBody* bodyB, Vector3 Anchor, float motorSpeed = 2) = 0;
 
+		virtual void CreatePrismaticJoint(IPhysicsBody* bodyA, IPhysicsBody* bodyB, Vector3 Anchor, Vector3 axis ) = 0;
+		virtual void CreateWeldJoint(IPhysicsBody* bodyA, IPhysicsBody* bodyB, Vector3 Anchor) = 0;
     };
 }

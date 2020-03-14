@@ -155,13 +155,58 @@ namespace fw
             jointDef.enableLimit = false;
             jointDef.collideConnected = false;
             jointDef.bodyA = Body2DA;
-            //jointDef.bodyA->GetLocalPoint(b2Vec2(0.5, 5));
             jointDef.bodyB = Body2DB;
-            //jointDef.bodyB->GetLocalPoint(b2Vec2(0.5, 5));
 
             jointDef.Initialize(Body2DA, Body2DB, anchorPos);
 
             m_pWorld->CreateJoint(&jointDef);
         }
     }
+
+	void PhysicsWorld2D::CreatePrismaticJoint(IPhysicsBody* bodyA, IPhysicsBody* bodyB, Vector3 Anchor, Vector3 axis)
+	{
+		b2PrismaticJointDef jointDef;
+
+		b2Body* Body2DA = dynamic_cast<PhysicsBody2D*>(bodyA)->GetB2Body();
+		b2Body* Body2DB = dynamic_cast<PhysicsBody2D*>(bodyB)->GetB2Body();
+
+		if (Body2DA && Body2DB)
+		{
+			b2Vec2 anchorPos(Anchor.x, Anchor.y);
+			b2Vec2 b2axis(axis.x, axis.y);
+
+			jointDef.enableMotor = true;
+			jointDef.motorSpeed = 0;
+			jointDef.enableLimit = false;
+			jointDef.collideConnected = false;
+			jointDef.bodyA = Body2DA;
+			jointDef.bodyB = Body2DB;
+
+			jointDef.Initialize(Body2DA, Body2DB, anchorPos, b2axis);
+
+			m_pWorld->CreateJoint(&jointDef);
+		}
+
+	}
+
+	void PhysicsWorld2D::CreateWeldJoint(IPhysicsBody* bodyA, IPhysicsBody* bodyB, Vector3 Anchor)
+	{
+		b2WeldJointDef jointDef;
+
+		b2Body* Body2DA = dynamic_cast<PhysicsBody2D*>(bodyA)->GetB2Body();
+		b2Body* Body2DB = dynamic_cast<PhysicsBody2D*>(bodyB)->GetB2Body();
+
+		if (Body2DA && Body2DB)
+		{
+			b2Vec2 anchorPos(Anchor.x, Anchor.y);
+
+			jointDef.collideConnected = false;
+			jointDef.bodyA = Body2DA;
+			jointDef.bodyB = Body2DB;
+
+			jointDef.Initialize(Body2DA, Body2DB, anchorPos);
+
+			m_pWorld->CreateJoint(&jointDef);
+		}
+	}
 }

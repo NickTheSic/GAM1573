@@ -5,6 +5,8 @@
 #include "SensorBlock.h"
 #include "SortingConstants.h"
 #include "SortingScene.h"
+#include "SortingPlayer.h"
+#include "GameObjects/PlayerController.h"
 
 SortingScene::SortingScene()
 {
@@ -18,11 +20,15 @@ SortingScene::SortingScene()
 SortingScene::~SortingScene()
 {
 	m_FallingObjects.ClearPool();
+	delete m_pController;
 }
 
 void SortingScene::OnEvent(fw::Event* pEvent)
 {
 	BaseScene::OnEvent(pEvent);
+
+	m_pController->OnEvent(pEvent);
+
 	if (fw::InputEvent* pIE = dynamic_cast<fw::InputEvent*>(pEvent))
 	{
 		if (pIE->GetKeyCode() == ' ')
@@ -60,6 +66,9 @@ void SortingScene::Init(Game* game, ResourceManager* pResourceManager, bool acti
 	//Load Async Populate Pool?
 	//m_Futures.push_back(std::async(std::launch::async, &SortingScene::PopulateFallingPool, this));
 	PopulateFallingPool();
+
+	m_pController = new PlayerController();
+	m_pGameObjects.push_back(new SortingPlayer(this, m_pGame->GetResourceManager()->GetMesh("Data/3D/cube.obj"), mats[1], vec3(0, 9), 0, m_pController));
 
 	//Load Async?
 	//m_Futures.push_back(std::async(std::launch::async, &SortingScene::CreateMainSensorBlocks, this));
@@ -137,26 +146,18 @@ void SortingScene::CreateBoarders()
 	rBorder->CreatePhysicsBody(false);
 	rBorder->GetPhysicsBody()->CreateBox(vec2(1, 5), false);
 
-	GameObject* LRotator = new GameObject(this, "Left Rotator", vec3(-1.75, 5), vec3(0), vec3(3, 0.75),
+	GameObject* LRotator = new GameObject(this, "Left Rotator", vec3(1.75f, 5), vec3(0), vec3(3.5f, 0.6f),
 		box, BorderMat);
 
 	//LRotator->CreateKinematicPhysicsBody(); 
 	LRotator->CreatePhysicsBody(true);
-	LRotator->GetPhysicsBody()->CreateBox(vec2(3, 0.75), false);
+	LRotator->GetPhysicsBody()->CreateBox(vec2(3.5f, 0.6f), false);
 
-	//GameObject* RRotator = new GameObject(this, "Right Rotator", vec3(1.75, 4), vec3(0,0,90), vec3(2, 0.5),
-	//	box, BorderMat);
-	//
-	//RRotator->CreatePhysicsBody(true);
-	//RRotator->GetPhysicsBody()->CreateBox(vec2(2,0.5), false);
-
-	m_pPhysicsWorld->CreateRevoluteMotorJoint(LRotator->GetPhysicsBody(), lBorder->GetPhysicsBody(), vec3(-1.75, 5), 4);
-	//m_pPhysicsWorld->CreateRevoluteMotorJoint(RRotator->GetPhysicsBody(), rBorder->GetPhysicsBody(), vec3(1.25, 5), 5);
+	m_pPhysicsWorld->CreateRevoluteMotorJoint(LRotator->GetPhysicsBody(), rBorder->GetPhysicsBody(), vec3(1.75f, 5), 4);
 
 	m_pGameObjects.push_back(lBorder);
 	m_pGameObjects.push_back(rBorder);
 	m_pGameObjects.push_back(LRotator);
-	//m_pGameObjects.push_back(RRotator);
 
 }
 
@@ -164,7 +165,7 @@ void SortingScene::PopulateFallingPool()
 {
 	for (int i = 0; i < NUM_FALL_OBJECTS; i++)
 	{
-		GameObject* nGO = new GameObject(this, "AFallingObject", vec3(2-i%5, 20, 0), 0, FALLING_SPHERE_RADIUS,
+		GameObject* nGO = new GameObject(this, "AFallingObject", vec3(2.f-i%5, 20.f, 0), 0, FALLING_SPHERE_RADIUS,
 			m_pGame->GetResourceManager()->GetMesh("Data/3D/sphere.obj")
             /*m_pGame->GetResourceManager()->GetMesh("Data/3D/Stat.obj")*/,
 			mats[i%3]);

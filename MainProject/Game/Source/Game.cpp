@@ -135,7 +135,7 @@ void Game::Init()
 	//LoadJsonLoadedScene("Data/JSON/SimpleB2D.json", "Loaded SimpleB2D Scene", 2);
 	//LoadJsonLoadedScene("Data/JSON/SlopesB2D.json", "Loaded SlopesB2D Scene", 2);
 #endif
-    //LoadObjectLoadedScene("Data/3D/cube.obj", "Loaded Cube");
+    LoadObjectLoadedScene("Data/3D/cube.obj", "Loaded Cube");
     LoadObjectLoadedScene("Data/3D/sphere.obj", "Loaded Sphere");
     //LoadObjectLoadedScene("Data/3D/Stat.obj", "Loaded Statue");
 
