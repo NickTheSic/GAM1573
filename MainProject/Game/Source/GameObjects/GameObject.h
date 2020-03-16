@@ -8,7 +8,8 @@ class Material;
 
 template <class t> class ObjectPool;
 class GameObjectPool;
-//typedef void (*OnHit)(GameObject* pOtherGameObject);
+
+//typedef void (*OnHit)(class GameObject* objectA, class GameObject* objectB);
 
 class GameObject
 {
@@ -27,6 +28,8 @@ protected:
     vec3 m_InitialPosition;
     vec3 m_InitialRotation;
     vec3 m_InitialScale;
+
+    //OnHit m_OnHit = 0;
 
     mat4 m_ObjectMatrix;
 
@@ -61,6 +64,8 @@ public:
     inline bool GetActive() { return bIsActive; }
     void Activate();
     void Deactivate();
+
+    virtual void OnHitFunction(GameObject* objA, GameObject* objB);
 
     void Reset();
 

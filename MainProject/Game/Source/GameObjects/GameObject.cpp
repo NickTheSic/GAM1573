@@ -11,12 +11,12 @@
 using namespace fw;
 
 GameObject::GameObject(BaseScene* pScene, std::string name, vec3 pos, vec3 rot, vec3 scale, Mesh* pMesh, Material* pMaterial)
-: m_pScene( pScene )
-, Name (name)
-, m_pMesh( pMesh )
-, m_pMaterial ( pMaterial )
-, m_Position( pos )
-, m_pPhysicsBody (nullptr)
+    : m_pScene(pScene)
+    , Name(name)
+    , m_pMesh(pMesh)
+    , m_pMaterial(pMaterial)
+    , m_Position(pos)
+    , m_pPhysicsBody(nullptr)
 {
     m_InitialPosition = pos;
     m_InitialRotation = rot;
@@ -54,7 +54,16 @@ void GameObject::Draw(Camera* pCamera)
 
 void GameObject::OnEvent(fw::Event* pEvent)
 {
+    CollisionEvent* pcE = dynamic_cast<CollisionEvent*>(pEvent);
+    if (pcE != nullptr)
+    {
+        GameObject* objA = static_cast<GameObject*>(pcE->GetDataA());
+        GameObject* objB = static_cast<GameObject*>(pcE->GetDataB());
 
+        OnHitFunction(objA, objB);
+       //if (m_OnHit != 0)
+       //    (m_OnHit)(objA, objB);
+    }
 }
 
 void GameObject::Activate()
@@ -76,6 +85,11 @@ void GameObject::Deactivate()
     {
         m_pPhysicsBody->DeactivateBody();
     }
+}
+
+void GameObject::OnHitFunction(GameObject* objA, GameObject* objB)
+{
+
 }
 
 void GameObject::Reset()

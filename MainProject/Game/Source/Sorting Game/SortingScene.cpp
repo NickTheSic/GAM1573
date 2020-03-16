@@ -68,8 +68,17 @@ void SortingScene::Init(Game* game, ResourceManager* pResourceManager, bool acti
 	PopulateFallingPool();
 
 	m_pController = new PlayerController();
-	m_pGameObjects.push_back(new SortingPlayer(this, m_pGame->GetResourceManager()->GetMesh("Data/3D/cube.obj"), mats[1], vec3(0, 9), 0, m_pController));
+	SortingPlayer* sPlayer = new SortingPlayer(this, m_pGame->GetResourceManager()->GetMesh("Data/3D/cube.obj"),
+		mats[1], vec3(0, 15), 0, m_pController);
+	m_pGameObjects.push_back(sPlayer);
 
+	GameObject* playerBarrier = new GameObject(this, "Player Barrier", vec2(-9.5, 13), vec3(0), 1,
+		m_pGame->GetResourceManager()->GetMesh("Box"), mats[0]);
+	playerBarrier->CreatePhysicsBody(false);
+
+	m_pPhysicsWorld->CreatePrismaticJoint(sPlayer->GetPhysicsBody(), playerBarrier->GetPhysicsBody(), vec2(-9.5, 13), vec2(1, 0));
+
+	m_pGameObjects.push_back(playerBarrier);
 	//Load Async?
 	//m_Futures.push_back(std::async(std::launch::async, &SortingScene::CreateMainSensorBlocks, this));
 	CreateMainSensorBlocks();

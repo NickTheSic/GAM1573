@@ -19,7 +19,7 @@ SortingPlayer::SortingPlayer(BaseScene* pScene, Mesh* pMesh, Material* pMaterial
 
 SortingPlayer::~SortingPlayer()
 {
-	delete WeldedObject;
+	//delete WeldedObject;
 }
 
 void SortingPlayer::Update(float delta)

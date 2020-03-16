@@ -22,5 +22,15 @@ namespace fw
             return "CollisionEvent";
         };
 
+        void* GetDataA()
+        {
+            return m_UserDataA;
+        }
+
+        void* GetDataB()
+        {
+            return m_UserDataB;
+        }
+
 	};
 }

@@ -177,7 +177,9 @@ namespace fw
 
 			jointDef.enableMotor = true;
 			jointDef.motorSpeed = 0;
-			jointDef.enableLimit = false;
+            jointDef.lowerTranslation = -10;
+            jointDef.upperTranslation = 10;
+			jointDef.enableLimit = true;
 			jointDef.collideConnected = false;
 			jointDef.bodyA = Body2DA;
 			jointDef.bodyB = Body2DB;

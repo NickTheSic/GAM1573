@@ -1,6 +1,7 @@
 #pragma once
 #include "../GameObjects/GameObject.h"
 #include "SortingConstants.h"
+
 class SensorBlock :
 	public GameObject
 {
