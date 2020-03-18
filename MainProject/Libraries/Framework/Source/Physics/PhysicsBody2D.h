@@ -22,6 +22,9 @@ namespace fw
         void CreateBox(Vector3 size, bool bisSensor) override;
         void CreateCircle(float radius, bool isSensor) override;
 
+        void AddBox(Vector3 size, float density);
+        void AddCircle(float radius, float density);
+
         void AddForce(Vector3 dir, Vector3 origin, bool wake = true) override;
         void ApplyLinearImpulseToCenter(Vector3 impulse);
         void ApplyTorque(Vector3 torque);

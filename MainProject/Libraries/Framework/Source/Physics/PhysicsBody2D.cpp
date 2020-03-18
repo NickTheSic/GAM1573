@@ -83,6 +83,14 @@ namespace fw
         m_pBody->CreateFixture(&fixtureDef);
     }
 
+	void PhysicsBody2D::AddBox(Vector3 size, float density)
+	{
+	}
+
+	void PhysicsBody2D::AddCircle(float radius, float density)
+	{
+	}
+
     void PhysicsBody2D::AddForce(Vector3 dir, Vector3 origin, bool wake)
     {
         b2Vec2 force = b2Vec2(dir.x, dir.y);

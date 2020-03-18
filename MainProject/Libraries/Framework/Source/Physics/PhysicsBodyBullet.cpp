@@ -33,22 +33,22 @@ namespace fw
    //     m_pWorld->addRigidBody(m_pBody);
    // }
 
-   // void PhysicsBodyBullet::AddBox(Vector3 size, float density)
-   // {
-   //     btCollisionShape* Shape = new btBoxShape(btVector3(size.x*0.5, size.y * 0.5, size.z * 0.5));
-   //     m_pBody->setCollisionShape(Shape);
-   //
-   //     btVector3 localInertia(0, 0, 0);
-   //     Shape->calculateLocalInertia(density, localInertia);
-   //     m_pWorld->removeRigidBody(m_pBody);
-   //     m_pBody->setMassProps(density, localInertia);
-   //     m_pWorld->addRigidBody(m_pBody);
-   // }
-   //
-   // void PhysicsBodyBullet::AddCircle(float radius, float density)
-   // {
-   //
-   // }
+    void PhysicsBodyBullet::AddBox(Vector3 size, float density)
+    {
+        btCollisionShape* Shape = new btBoxShape(btVector3(size.x*0.5, size.y * 0.5, size.z * 0.5));
+        m_pBody->setCollisionShape(Shape);
+   
+        btVector3 localInertia(0, 0, 0);
+        Shape->calculateLocalInertia(density, localInertia);
+        m_pWorld->removeRigidBody(m_pBody);
+        m_pBody->setMassProps(density, localInertia);
+        m_pWorld->addRigidBody(m_pBody);
+    }
+   
+    void PhysicsBodyBullet::AddCircle(float radius, float density)
+    {
+   
+    }
 
     Vector3 PhysicsBodyBullet::GetPosition()
     {

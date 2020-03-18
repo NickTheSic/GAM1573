@@ -17,9 +17,9 @@ namespace fw
         PhysicsBodyBullet(btRigidBody* pBody, btDiscreteDynamicsWorld* world);
         virtual ~PhysicsBodyBullet();
 
-        //virtual void AddBox(Vector3 size, float density) override;
+        void AddBox(Vector3 size, float density) override;
         //virtual void CreateBox(Vector3 size, bool isSensor) override;
-        //virtual void AddCircle(float radius, float density) override;
+        void AddCircle(float radius, float density) override;
 
         virtual Vector3 GetPosition() override;
 
