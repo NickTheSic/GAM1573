@@ -26,6 +26,8 @@ protected:
 
     fw::SoundObject* m_SFX;
 
+	Player* m_pPlayer = nullptr;
+	
 	Material* mats[3];
 
 	void CreateBoarders();

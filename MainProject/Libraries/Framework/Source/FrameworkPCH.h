@@ -48,6 +48,8 @@
 #include "Physics/IPhysicsBody.h"
 #include "Physics/PhysicsWorld2D.h"
 #include "Physics/PhysicsBody2D.h"
+#include "Physics/PhysicsWorldBullet.h"
+#include "Physics/PhysicsBodyBullet.h"
 
 #include "Audio/SoundPlayerXAudio.h"
 #include "Audio/WaveLoader.h"

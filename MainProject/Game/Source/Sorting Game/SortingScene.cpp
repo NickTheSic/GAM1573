@@ -6,6 +6,7 @@
 #include "SortingConstants.h"
 #include "SortingScene.h"
 #include "SortingPlayer.h"
+#include "SpikeBlocks.h"
 #include "GameObjects/PlayerController.h"
 
 SortingScene::SortingScene()
@@ -61,6 +62,11 @@ void SortingScene::Init(Game* game, ResourceManager* pResourceManager, bool acti
 
 	m_pGame->CreateNewBoxMesh("SensorBox", SENSOR_SIZE);
 
+	SpikeBlocks* SpikeLeft = new SpikeBlocks(this, "Spike Left", vec2(-5, 0.8), 0, vec2(4,2),
+		pResourceManager->GetMesh("Box"), pResourceManager->GetMaterial("Spikes"));
+
+	m_pGameObjects.push_back(SpikeLeft);
+
 	CreateBoarders();
 
 	//Load Async Populate Pool?
@@ -70,6 +76,7 @@ void SortingScene::Init(Game* game, ResourceManager* pResourceManager, bool acti
 	m_pController = new PlayerController();
 	SortingPlayer* sPlayer = new SortingPlayer(this, m_pGame->GetResourceManager()->GetMesh("Data/3D/cube.obj"),
 		mats[1], vec3(0, 15), 0, m_pController);
+	m_pPlayer = sPlayer;
 	m_pGameObjects.push_back(sPlayer);
 
 	GameObject* playerBarrier = new GameObject(this, "Player Barrier", vec2(-9.5, 13), vec3(0), 1,
@@ -102,6 +109,11 @@ void SortingScene::ShootBall()
 	if (m_FallingObjects.PoolSize() > 0)
 	{
 		GameObject* nFO = m_FallingObjects.GetObjectFromPool();
+
+		vec3 pos = m_pPlayer->GetPosition();
+		pos.y -= 1;
+		nFO->GetPhysicsBody()->SetPosition(pos);
+		nFO->SetPosition(pos);
         
 		m_pGameObjects.push_back(nFO);
 
