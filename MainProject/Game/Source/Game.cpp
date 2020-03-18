@@ -132,8 +132,8 @@ void Game::Init()
     m_Futures.push_back(std::async(std::launch::async, &Game::LoadJsonLoadedScene, this, "Data/JSON/SlopesB2D.json", "Loaded Slope Scene", 0));
 
 #else
-	//LoadJsonLoadedScene("Data/JSON/SimpleB2D.json", "Loaded SimpleB2D Scene", 2);
-	//LoadJsonLoadedScene("Data/JSON/SlopesB2D.json", "Loaded SlopesB2D Scene", 2);
+	LoadJsonLoadedScene("Data/JSON/SimpleB2D.json", "Loaded SimpleB2D Scene", 2);
+	LoadJsonLoadedScene("Data/JSON/SlopesB2D.json", "Loaded SlopesB2D Scene", 2);
 #endif
     LoadObjectLoadedScene("Data/3D/cube.obj", "Loaded Cube");
     LoadObjectLoadedScene("Data/3D/sphere.obj", "Loaded Sphere");
@@ -368,6 +368,35 @@ void Game::ImGuiDisplayInformation()
 	}
 
 	ImGui::End();
+
+	ImGui::Begin("Notice: Marks");
+
+	ImGui::Text("These scenes are worth marks:");
+	ImGui::Text("These aren't fully complete but exists:");
+
+	if (ImGui::Button("Json Loading 1"))
+	{
+		ActiveScene->DeactivateScene();
+		ActiveScene = m_Scenes["Loaded SimpleB2D Scene"];
+		ActiveScene->ActivateScene();
+	}			 
+
+	if (ImGui::Button("Json Loading 2"))
+	{
+		ActiveScene->DeactivateScene();
+		ActiveScene = m_Scenes["Loaded SlopesB2D Scene"];
+		ActiveScene->ActivateScene();
+	}
+
+	if (ImGui::Button("Sorting Scene 2D"))
+	{
+		ActiveScene->DeactivateScene();
+		ActiveScene = m_Scenes["Sorting Game"];
+		ActiveScene->ActivateScene();
+	}
+
+	ImGui::End();
+
 }
 
 static std::mutex MeshLock;
