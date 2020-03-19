@@ -5,6 +5,7 @@ SpikeBlocks::SpikeBlocks(BaseScene* pScene, std::string name, vec3 pos, vec3 rot
 	: GameObject(pScene, name, pos, rot, scale, pMesh, pMaterial)
 {
 	CreatePhysicsBody(false);
+	//CreateKinematicPhysicsBody();
 	m_pPhysicsBody->CreateBox(scale, true);
 }
 
@@ -14,11 +15,15 @@ SpikeBlocks::~SpikeBlocks()
 
 void SpikeBlocks::OnHitFunction(GameObject* objA, GameObject* objB)
 {
-	if (this == dynamic_cast<SpikeBlocks*>(objA))
+	SpikeBlocks* thisOBJ = this;
+	SpikeBlocks* sA = dynamic_cast<SpikeBlocks*>(objA);
+	SpikeBlocks* sB = dynamic_cast<SpikeBlocks*>(objB);
+
+	if (thisOBJ == sA)
 	{
 		objB->Reset();
 	}
-	else if (this == dynamic_cast<SpikeBlocks*>(objB))
+	else if (thisOBJ == sB)
 	{
 		objA->Reset();
 	}

@@ -90,7 +90,7 @@ namespace fw
         bodydef.position = b2Vec2(pos.x, pos.y); 
         bodydef.angle = angle; 
         bodydef.type = isDynamic ? b2_dynamicBody : b2_staticBody; 
-        bodydef.userData = this; 
+        bodydef.userData = pUserData; 
         b2Body* pBody = m_pWorld->CreateBody(&bodydef);
         PhysicsBody2D* pPhysicsBody = new PhysicsBody2D(pBody);
 

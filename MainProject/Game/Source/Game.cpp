@@ -399,8 +399,6 @@ void Game::ImGuiDisplayInformation()
 
 }
 
-static std::mutex MeshLock;
-
 void Game::LoadObjectLoadedScene(const char* filename, const char* levelName, vec3 scale)
 {
     BaseScene* pLoadingMeshScene = new BaseScene();
