@@ -62,10 +62,15 @@ void SortingScene::Init(Game* game, ResourceManager* pResourceManager, bool acti
 
 	m_pGame->CreateNewBoxMesh("SensorBox", SENSOR_SIZE);
 
-	SpikeBlocks* SpikeLeft = new SpikeBlocks(this, "Spike Left", vec2(-5, 0.8), 0, vec2(4,2),
+	SpikeBlocks* SpikeLeft = new SpikeBlocks(this, "Spike Left", vec2(-5.5, 0.8), 0, vec2(6,2),
 		pResourceManager->GetMesh("Box"), pResourceManager->GetMaterial("Spikes"));
 
 	m_pGameObjects.push_back(SpikeLeft);
+
+	SpikeBlocks* SpikeRight = new SpikeBlocks(this, "Spike Right", vec2(5.5, 0.8), 0, vec2(6, 2),
+		pResourceManager->GetMesh("Box"), pResourceManager->GetMaterial("Spikes"));
+
+	m_pGameObjects.push_back(SpikeRight);
 
 	CreateBoarders();
 

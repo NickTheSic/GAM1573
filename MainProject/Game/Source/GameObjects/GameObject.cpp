@@ -35,6 +35,10 @@ GameObject::~GameObject()
 
 void GameObject::Update(float deltaTime)
 {
+    //TODO NOTE: This is temporry
+    TODO("Change this later");
+    if (m_Position.y < -100) Reset();
+
     if (m_pPhysicsBody != nullptr)
     {
         vec3 bodyPos = m_pPhysicsBody->GetPosition();
@@ -61,8 +65,6 @@ void GameObject::OnEvent(fw::Event* pEvent)
         GameObject* objB = static_cast<GameObject*>(pcE->GetDataB());
 
         OnHitFunction(objA, objB);
-       //if (m_OnHit != 0)
-       //    (m_OnHit)(objA, objB);
     }
 }
 
