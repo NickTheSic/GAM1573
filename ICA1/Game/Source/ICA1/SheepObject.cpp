@@ -73,10 +73,6 @@ void SheepObject::Update(float deltaTime)
             m_pBody->ApplyLinearImpulseToCenter(vec3(x,y, 0));
         }
     }
-
-
-
-
 }
 
 void SheepObject::Die()

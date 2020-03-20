@@ -102,11 +102,6 @@ void SortingScene::Update(float delta)
 {
 	BaseScene::Update(delta);
 
-	ImGui::Begin("ShootBall");
-	if (ImGui::Button("Shoot"))
-		ShootBall();
-	ImGui::End();
-
 }
 
 void SortingScene::ShootBall()
