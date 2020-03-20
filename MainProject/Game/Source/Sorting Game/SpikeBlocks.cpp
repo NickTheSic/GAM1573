@@ -1,5 +1,6 @@
 #include "GamePCH.h"
 #include "SpikeBlocks.h"
+#include "FallingObject.h"
 
 SpikeBlocks::SpikeBlocks(BaseScene* pScene, std::string name, vec3 pos, vec3 rot, vec3 scale, Mesh* pMesh, Material* pMaterial)
 	: GameObject(pScene, name, pos, rot, scale, pMesh, pMaterial)
@@ -21,10 +22,14 @@ void SpikeBlocks::OnHitFunction(GameObject* objA, GameObject* objB)
 
 	if (thisOBJ == sA)
 	{
-		objB->Reset();
+		FallingObject* fo = dynamic_cast<FallingObject*>(objB);
+		
+		if (fo) fo->Reset();
 	}
 	else if (thisOBJ == sB)
 	{
-		objA->Reset();
+		FallingObject* fo = dynamic_cast<FallingObject*>(objA);
+
+		if (fo) fo->Reset();
 	}
 }

@@ -8,6 +8,7 @@
 #include "SortingPlayer.h"
 #include "SpikeBlocks.h"
 #include "GameObjects/PlayerController.h"
+#include "FallingObject.h"
 
 SortingScene::SortingScene()
 {
@@ -74,8 +75,6 @@ void SortingScene::Init(Game* game, ResourceManager* pResourceManager, bool acti
 
 	CreateBoarders();
 
-	//Load Async Populate Pool?
-	//m_Futures.push_back(std::async(std::launch::async, &SortingScene::PopulateFallingPool, this));
 	PopulateFallingPool();
 
 	m_pController = new PlayerController();
@@ -84,15 +83,15 @@ void SortingScene::Init(Game* game, ResourceManager* pResourceManager, bool acti
 	m_pPlayer = sPlayer;
 	m_pGameObjects.push_back(sPlayer);
 
-	GameObject* playerBarrier = new GameObject(this, "Player Barrier", vec2(-9.5, 13), vec3(0), 1,
+	GameObject* playerBarrier = new GameObject(this, "Player Barrier", vec2( 0, 13), vec3(0), 1,
 		m_pGame->GetResourceManager()->GetMesh("Box"), mats[0]);
 	playerBarrier->CreatePhysicsBody(false);
 
-	m_pPhysicsWorld->CreatePrismaticJoint(sPlayer->GetPhysicsBody(), playerBarrier->GetPhysicsBody(), vec2(-9.5, 13), vec2(1, 0));
+	m_pPhysicsWorld->CreatePrismaticJoint(sPlayer->GetPhysicsBody(), 
+		playerBarrier->GetPhysicsBody(), vec2(0, 13),vec2(1, 0));
 
 	m_pGameObjects.push_back(playerBarrier);
-	//Load Async?
-	//m_Futures.push_back(std::async(std::launch::async, &SortingScene::CreateMainSensorBlocks, this));
+
 	CreateMainSensorBlocks();
 	SetSceneGLFlags(2);
 	BaseScene::Init(game, pResourceManager, active);
@@ -170,7 +169,6 @@ void SortingScene::CreateBoarders()
 	GameObject* LRotator = new GameObject(this, "Left Rotator", vec3(1.75f, 5), vec3(0), vec3(3.5f, 0.6f),
 		box, BorderMat);
 
-	//LRotator->CreateKinematicPhysicsBody(); 
 	LRotator->CreatePhysicsBody(true);
 	LRotator->GetPhysicsBody()->CreateBox(vec2(3.5f, 0.6f), false);
 
@@ -186,13 +184,9 @@ void SortingScene::PopulateFallingPool()
 {
 	for (int i = 0; i < NUM_FALL_OBJECTS; i++)
 	{
-		GameObject* nGO = new GameObject(this, "AFallingObject", vec3(2.f-i%5, 20.f, 0), 0, FALLING_SPHERE_RADIUS,
-			m_pGame->GetResourceManager()->GetMesh("Data/3D/sphere.obj")
-            /*m_pGame->GetResourceManager()->GetMesh("Data/3D/Stat.obj")*/,
-			mats[i%3]);
-
-		nGO->CreatePhysicsBody(true);
-		nGO->GetPhysicsBody()->CreateCircle(FALLING_SPHERE_RADIUS, false);
+		FallingObject* nGO = new FallingObject(this, "AFallingObject", vec3(2.f-i%5, 20.f, 0), 0, FALLING_SPHERE_RADIUS,
+			m_pGame->GetResourceManager()->GetMesh("Data/3D/sphere.obj"),
+			mats[i%3], FALLING_SPHERE_RADIUS);
 
 		m_FallingObjects.ReturnObjectToPool(nGO);
 	}
