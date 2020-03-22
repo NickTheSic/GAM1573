@@ -105,6 +105,7 @@ void SortingScene::Update(float delta)
 
 	ImGui::Begin("Score Stuff");
 	ImGui::Text("Score: %i", CurrentScore);
+	ImGui::Text("Deaths: %i", DeadBalls);
 	ImGui::End();
 
 }

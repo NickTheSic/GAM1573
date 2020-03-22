@@ -24,6 +24,8 @@ public:
 	void IncreaseScore() { CurrentScore++; };
 	void DecreaseScore() { CurrentScore--; };
 
+	void IncreaseDeathCount() { DeadBalls++; };
+
 protected:
 
 	PlayerController* m_pController;
