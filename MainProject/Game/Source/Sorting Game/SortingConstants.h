@@ -2,11 +2,11 @@
 
 //Things that are all part of the sorting game
 
-enum class SortColour
+enum class SortColour : char
 {
-	Red = 0,
-	Blue = 1,
-	Green = 2,
+	Red = 0x00,
+	Blue = 0x01,
+	Green = 0x02,
 };
 
 constexpr float SENSOR_SIZE = 2.0f;
