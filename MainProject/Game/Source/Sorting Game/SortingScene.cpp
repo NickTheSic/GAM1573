@@ -16,7 +16,9 @@ SortingScene::SortingScene()
 	m_pGame = nullptr;
 	ActiveCamera = nullptr;
 	SceneGLFlags = 0;
-
+	m_SFX = nullptr;
+	m_pController = nullptr;
+	mats[0] = mats[1] = mats[2] = nullptr;
 }
 
 SortingScene::~SortingScene()
@@ -101,6 +103,10 @@ void SortingScene::Update(float delta)
 {
 	BaseScene::Update(delta);
 
+	ImGui::Begin("Score Stuff");
+	ImGui::Text("Score: %i", CurrentScore);
+	ImGui::End();
+
 }
 
 void SortingScene::ShootBall()
@@ -124,6 +130,7 @@ void SortingScene::CreateBoarders()
 {
 	Material* BorderMat = m_pGame->GetResourceManager()->GetMaterial("Concrete");
 	Mesh* box = m_pGame->GetResourceManager()->GetMesh("Box");
+
 	//Full boundaries
 	float BoxHeight = 11;
 	vec2 HeigtBox(1, BoxHeight);

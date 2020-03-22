@@ -3,6 +3,7 @@
 
 namespace fw
 {
+
     class Event
     {
     public:

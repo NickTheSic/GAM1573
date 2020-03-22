@@ -25,6 +25,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
     ScreenSizeWidth /= 1.2f;
     ScreenSizeHeight /= 1.2f;
+
     TODO("I wanted a perfect Square")
     spFramework->Init(ScreenSizeHeight, ScreenSizeHeight);
     spFramework->Run( pGame );

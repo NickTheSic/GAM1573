@@ -34,13 +34,18 @@ namespace fw
             void* pUserDataA = contact->GetFixtureA()->GetBody()->GetUserData();
             void* pUserDataB = contact->GetFixtureB()->GetBody()->GetUserData();
 
-            CollisionEvent* pCEvent = new CollisionEvent(pUserDataA, pUserDataB);
+            CollisionEvent* pCEvent = new CollisionEvent(pUserDataA, pUserDataB, fw::CollisionType::Begin);
             m_pFramework->GetEventManager()->AddEventToQueue(pCEvent);
         }
 
         virtual void EndContact(b2Contact* contact) override
         {
             //Probably gotta send an event back TODO
+            void* pUserDataA = contact->GetFixtureA()->GetBody()->GetUserData();
+            void* pUserDataB = contact->GetFixtureB()->GetBody()->GetUserData();
+
+            CollisionEvent* pCEvent = new CollisionEvent(pUserDataA, pUserDataB, fw::CollisionType::End);
+            m_pFramework->GetEventManager()->AddEventToQueue(pCEvent);
         }
     };
 

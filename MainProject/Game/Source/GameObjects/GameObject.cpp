@@ -64,7 +64,11 @@ void GameObject::OnEvent(fw::Event* pEvent)
         GameObject* objA = static_cast<GameObject*>(pcE->GetDataA());
         GameObject* objB = static_cast<GameObject*>(pcE->GetDataB());
 
-        OnHitFunction(objA, objB);
+        if (pcE->GetCollisionType() == fw::CollisionType::Begin)
+            OnHitFunction(objA, objB);
+
+        if (pcE->GetCollisionType() == fw::CollisionType::End)
+            OnCollisionEnd(objA, objB);
     }
 }
 
@@ -92,6 +96,10 @@ void GameObject::Deactivate()
 void GameObject::OnHitFunction(GameObject* objA, GameObject* objB)
 {
 
+}
+
+void GameObject::OnCollisionEnd(GameObject* objA, GameObject* objB)
+{
 }
 
 void GameObject::Reset()

@@ -66,6 +66,7 @@ public:
     void Deactivate();
 
     virtual void OnHitFunction(GameObject* objA, GameObject* objB);
+    virtual void OnCollisionEnd(GameObject* objA, GameObject* objB);
 
     void Reset();
 

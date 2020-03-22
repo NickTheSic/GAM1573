@@ -35,7 +35,7 @@ namespace fw
 
     void PhysicsBodyBullet::AddBox(Vector3 size, float density)
     {
-        btCollisionShape* Shape = new btBoxShape(btVector3(size.x*0.5, size.y * 0.5, size.z * 0.5));
+        btCollisionShape* Shape = new btBoxShape(btVector3(size.x*0.5f, size.y * 0.5f, size.z * 0.5f));
         m_pBody->setCollisionShape(Shape);
    
         btVector3 localInertia(0, 0, 0);

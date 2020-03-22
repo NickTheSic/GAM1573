@@ -1,6 +1,8 @@
 #include "GamePCH.h"
 #include "Scenes/BaseScene.h"
 #include "SensorBlock.h"
+#include "FallingObject.h"
+#include "SortingScene.h"
 
 SensorBlock::SensorBlock(BaseScene* pScene, std::string name, vec3 pos, vec3 rot, vec3 scale, Mesh* pMesh, Material* pMaterial, char col)
 	: GameObject(pScene, name, pos, rot,scale, pMesh, pMaterial)
@@ -17,4 +19,50 @@ SensorBlock::SensorBlock(BaseScene* pScene, std::string name, vec3 pos, vec3 rot
 SensorBlock::~SensorBlock()
 {
 
+}
+
+void SensorBlock::OnHitFunction(GameObject* objA, GameObject* objB)
+{
+	if (this == objA)
+	{
+		if (FallingObject* fo = dynamic_cast<FallingObject*>(objB))
+		{
+			SortingScene* psScene = dynamic_cast<SortingScene*>(m_pScene);
+			m_ContainingBalls++;
+			psScene->IncreaseScore();
+		}
+	}
+
+	if (this == objB)
+	{
+		if (FallingObject* fo = dynamic_cast<FallingObject*>(objA))
+		{
+			SortingScene* psScene = dynamic_cast<SortingScene*>(m_pScene);
+			psScene->IncreaseScore();
+			m_ContainingBalls++;
+		}
+	}
+}
+
+void SensorBlock::OnCollisionEnd(GameObject* objA, GameObject* objB)
+{
+	if (this == objA)
+	{
+		if (FallingObject* fo = dynamic_cast<FallingObject*>(objB))
+		{
+			SortingScene* psScene = dynamic_cast<SortingScene*>(m_pScene);
+			psScene->DecreaseScore();
+			m_ContainingBalls--;
+		}
+	}
+
+	if (this == objB)
+	{
+		if (FallingObject* fo = dynamic_cast<FallingObject*>(objA))
+		{
+			SortingScene* psScene = dynamic_cast<SortingScene*>(m_pScene);
+			psScene->DecreaseScore();
+			m_ContainingBalls++;
+		}
+	}
 }

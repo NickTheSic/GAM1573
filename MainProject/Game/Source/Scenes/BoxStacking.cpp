@@ -29,7 +29,9 @@ void BoxStacking::Init(Game* game, ResourceManager* pResourceManager, bool activ
         std::stringstream Name;
         Name << "Box: " << i;
 
-        GameObject* pBox = new GameObject(this, Name.str(), vec3((i%3) - 1, 25, 0), vec3(0, 0, 0), vec3(1, 1, 1), pResourceManager->GetMesh("Box"), pResourceManager->GetMaterial("Megaman"));
+        GameObject* pBox = new GameObject(this, Name.str(), vec3((float)((i%3) - 1), 25.f, 0.f), 
+            vec3(0.f, 0.f, 0.f), vec3(1.f, 1.f, 1.f), 
+            pResourceManager->GetMesh("Box"), pResourceManager->GetMaterial("Megaman"));
         pBox->CreatePhysicsBody(true);
         pBox->MakePhysicsBox(vec2(1, 1));
         pBox->Deactivate();

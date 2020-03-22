@@ -5,6 +5,7 @@
 class SensorBlock;
 class fw::SoundObject;
 class PlayerController;
+class Player;
 
 class SortingScene :
 	public BaseScene
@@ -19,6 +20,9 @@ public:
 	void Update(float delta) override;
 
 	void ShootBall();
+
+	void IncreaseScore() { CurrentScore++; };
+	void DecreaseScore() { CurrentScore--; };
 
 protected:
 
@@ -41,5 +45,7 @@ protected:
 	void CreateMainSensorBlocks();
 	SensorBlock* m_SensorBlocks[3] = {}; //3 Colour of blocks, so 3 blocks
 
+	int CurrentScore = 0;
+	int DeadBalls = 0;
 };
 
