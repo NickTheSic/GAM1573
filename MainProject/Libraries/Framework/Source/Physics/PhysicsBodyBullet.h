@@ -26,6 +26,8 @@ namespace fw
         virtual Vector3 GetRotation() override;
         //virtual float GetMass() override;
 
+        void SetCollisionFilter(unsigned short mask, unsigned short category) override;
+
         virtual void SetTransform(Vector3 pos, Vector3 rot) override;
         //virtual void SetLinearVelocity(Vector3 vel) override;
         //virtual void SetAngularVelocity(Vector3 vel) override;

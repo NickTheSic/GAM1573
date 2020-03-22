@@ -31,11 +31,24 @@ namespace fw
 
                Framework-> Get event manager -> Add Event // NEed to add a framework
               */
-            void* pUserDataA = contact->GetFixtureA()->GetBody()->GetUserData();
-            void* pUserDataB = contact->GetFixtureB()->GetBody()->GetUserData();
 
-            CollisionEvent* pCEvent = new CollisionEvent(pUserDataA, pUserDataB, fw::CollisionType::Begin);
-            m_pFramework->GetEventManager()->AddEventToQueue(pCEvent);
+            b2Fixture* fixA = contact->GetFixtureA();
+            b2Fixture* fixB = contact->GetFixtureB();
+
+            b2Filter filtA = fixA->GetFilterData();
+            b2Filter filtB = fixB->GetFilterData();
+
+            //This is collision filtering right?
+            if ((filtA.maskBits & filtB.categoryBits) != 0
+                && (filtB.maskBits & filtA.maskBits) != 0)
+            {
+
+                void* pUserDataA = fixA->GetBody()->GetUserData();
+                void* pUserDataB = fixB->GetBody()->GetUserData();
+
+                CollisionEvent* pCEvent = new CollisionEvent(pUserDataA, pUserDataB, fw::CollisionType::Begin);
+                m_pFramework->GetEventManager()->AddEventToQueue(pCEvent);
+            }
         }
 
         virtual void EndContact(b2Contact* contact) override

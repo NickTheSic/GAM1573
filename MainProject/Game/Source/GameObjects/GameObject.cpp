@@ -33,6 +33,11 @@ GameObject::~GameObject()
     SafeDelete(m_pPhysicsBody);
 }
 
+void GameObject::SetMaterial(Material* mat)
+{
+    m_pMaterial = mat;
+}
+
 void GameObject::Update(float deltaTime)
 {
     //TODO NOTE: This is temporry

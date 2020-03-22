@@ -22,6 +22,8 @@ namespace fw
         void CreateBox(Vector3 size, bool bisSensor) override;
         void CreateCircle(float radius, bool isSensor) override;
 
+        void SetCollisionFilter(unsigned short mask, unsigned short category) override;
+
         void AddBox(Vector3 size, float density);
         void AddCircle(float radius, float density);
 

@@ -4,9 +4,9 @@
 
 enum class SortColour : char
 {
-	Red = 0x00,
-	Blue = 0x01,
-	Green = 0x02,
+	Red   = 0x01,
+	Blue  = 0x02,
+	Green = 0x04,
 };
 
 constexpr float SENSOR_SIZE = 2.0f;

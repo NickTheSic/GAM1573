@@ -50,6 +50,11 @@ namespace fw
    
     }
 
+    void PhysicsBodyBullet::SetCollisionFilter(unsigned short mask, unsigned short category)
+    {
+
+    }
+
     Vector3 PhysicsBodyBullet::GetPosition()
     {
         btVector3& pos = m_pBody->getWorldTransform().getOrigin();

@@ -190,11 +190,12 @@ void SortingScene::CreateBoarders()
 
 void SortingScene::PopulateFallingPool()
 {
+	unsigned char cols[3] = { 1,2,4 };
 	for (int i = 0; i < NUM_FALL_OBJECTS; i++)
 	{
 		FallingObject* nGO = new FallingObject(this, "AFallingObject", vec3(2.f-i%5, 20.f, 0), 0, FALLING_SPHERE_RADIUS,
 			m_pGame->GetResourceManager()->GetMesh("Data/3D/sphere.obj"),
-			mats[i%3], FALLING_SPHERE_RADIUS);
+			mats[i%3], FALLING_SPHERE_RADIUS, cols[i%3]);
 
 		m_FallingObjects.ReturnObjectToPool(nGO);
 	}

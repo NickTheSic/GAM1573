@@ -11,7 +11,8 @@ SensorBlock::SensorBlock(BaseScene* pScene, std::string name, vec3 pos, vec3 rot
 	//Setup Physics Body
 	m_pPhysicsBody = pScene->GetPhysicsWorld()->CreateBody(pos, 0, false, this);
 	m_pPhysicsBody->CreateBox(SENSOR_SIZE, true);
-
+	unsigned char color[3] = { 1,2,4 };
+	m_pPhysicsBody->SetCollisionFilter(color[col], color[col]);
 	Colour = col;
 
 }

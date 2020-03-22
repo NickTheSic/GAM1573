@@ -83,6 +83,15 @@ namespace fw
         m_pBody->CreateFixture(&fixtureDef);
     }
 
+    void PhysicsBody2D::SetCollisionFilter(unsigned short mask, unsigned short category)
+    {
+        b2Fixture* def = m_pBody->GetFixtureList();
+        b2Filter filter;
+        filter.maskBits = mask;
+        filter.categoryBits = category;
+        def->SetFilterData(filter);
+    }
+
 	void PhysicsBody2D::AddBox(Vector3 size, float density)
 	{
 	}

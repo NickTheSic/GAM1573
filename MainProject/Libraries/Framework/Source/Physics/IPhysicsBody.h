@@ -24,6 +24,8 @@ namespace fw
         virtual void ApplyLinearImpulseToCenter(Vector3 impulse) = 0;
         virtual void ApplyTorque(Vector3 torque) = 0;
 
+        virtual void SetCollisionFilter(unsigned short mask, unsigned short category) = 0;
+
         virtual void ActivateBody() = 0;
         virtual void DeactivateBody() = 0;
     };
