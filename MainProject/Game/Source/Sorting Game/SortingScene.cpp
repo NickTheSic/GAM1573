@@ -103,9 +103,29 @@ void SortingScene::Update(float delta)
 {
 	BaseScene::Update(delta);
 
+	int rayCheck = 0;
+	for (char sb = 0; sb < 3; sb++)
+	{
+		rayCheck += m_SensorBlocks[sb]->GetContainingBalls() ;
+	}
+
+	if (rayCheck > 10)
+	{
+		//int b = 0; 
+		m_pPhysicsWorld->RaycastLineAll(0, vec3(0, 10, 0));
+		//This is when we cast a ray and return some of the balls to the pool
+	}
+
 	ImGui::Begin("Score Stuff");
 	ImGui::Text("Score: %i", CurrentScore);
 	ImGui::Text("Deaths: %i", DeadBalls);
+	ImGui::Text("Ray Check: %i", rayCheck);
+	ImGui::End();
+
+	ImGui::Begin("Rules");
+	ImGui::Text("The spikes kill");
+	ImGui::Text("Only the coloured balls\nin the right box\ncount towards score");
+	ImGui::Text("Prismatic and revolute joint\nSensors, Object pooling objects\nCollision Filtering");
 	ImGui::End();
 
 }

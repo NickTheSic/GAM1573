@@ -14,7 +14,7 @@ SensorBlock::SensorBlock(BaseScene* pScene, std::string name, vec3 pos, vec3 rot
 	unsigned char color[3] = { 1,2,4 };
 	m_pPhysicsBody->SetCollisionFilter(color[col], color[col]);
 	Colour = col;
-
+	m_ContainingBalls = 0;
 }
 
 SensorBlock::~SensorBlock()
@@ -53,7 +53,6 @@ void SensorBlock::OnCollisionEnd(GameObject* objA, GameObject* objB)
 		{
 			SortingScene* psScene = dynamic_cast<SortingScene*>(m_pScene);
 			psScene->DecreaseScore();
-			m_ContainingBalls--;
 		}
 	}
 
@@ -63,7 +62,13 @@ void SensorBlock::OnCollisionEnd(GameObject* objA, GameObject* objB)
 		{
 			SortingScene* psScene = dynamic_cast<SortingScene*>(m_pScene);
 			psScene->DecreaseScore();
-			m_ContainingBalls++;
 		}
 	}
+}
+
+void SensorBlock::Reset()
+{
+	GameObject::Reset();
+
+	m_ContainingBalls = 0;
 }

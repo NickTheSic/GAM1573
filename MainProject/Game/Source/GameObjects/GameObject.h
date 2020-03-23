@@ -68,7 +68,7 @@ public:
     virtual void OnHitFunction(GameObject* objA, GameObject* objB);
     virtual void OnCollisionEnd(GameObject* objA, GameObject* objB);
 
-    void Reset();
+    virtual void Reset();
 
 	void CreatePhysicsBody(bool isDynamic);
     void CreateKinematicPhysicsBody();

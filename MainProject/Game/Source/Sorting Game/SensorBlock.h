@@ -12,11 +12,13 @@ public:
 	void OnHitFunction(GameObject* objA, GameObject* objB) override;
 	void OnCollisionEnd(GameObject* objA, GameObject* objB) override;
 
+	void Reset() override;
+
 	int GetContainingBalls() { return m_ContainingBalls; };
 
 protected:
 	char Colour;
 
-	int m_ContainingBalls;
+	int m_ContainingBalls = 0;
 };
 

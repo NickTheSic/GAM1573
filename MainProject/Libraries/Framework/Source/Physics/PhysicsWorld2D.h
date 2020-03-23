@@ -28,6 +28,7 @@ namespace fw
 		void CreatePrismaticJoint(IPhysicsBody* bodyA, IPhysicsBody* bodyB, Vector3 Anchor, Vector3 axis);
 		void CreateWeldJoint(IPhysicsBody* bodyA, IPhysicsBody* bodyB, Vector3 Anchor);
 
+        void RaycastLineAll(Vector3 begin, Vector3 end) override;
 
     protected:
 

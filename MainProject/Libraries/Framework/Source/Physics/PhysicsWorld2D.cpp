@@ -4,6 +4,7 @@
 #include "Box2DDebugDraw.h"
 #include "../Utility/ShaderProgram.h"
 
+
 namespace fw
 {
 
@@ -229,4 +230,12 @@ namespace fw
 			m_pWorld->CreateJoint(&jointDef);
 		}
 	}
+
+    void PhysicsWorld2D::RaycastLineAll(Vector3 begin, Vector3 end)
+    {
+        b2Vec2 point1(begin.x, begin.y);
+        b2Vec2 point2(begin.x, begin.y);
+
+        //m_pWorld->RayCast(&rcallback, point1, point2);
+    }
 }
