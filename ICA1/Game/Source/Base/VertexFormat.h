@@ -21,7 +21,7 @@ struct VertexFormat
         pos = npos;
         color = ncolor;
         uv = nuv;
-        Normal.Set(0, 0, 0);
+        Normal.Set(1,1,1);
     }
 
     VertexFormat(vec3 npos, ColorByte ncolor, vec2 nuv, vec3 nnormal )

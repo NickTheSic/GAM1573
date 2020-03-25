@@ -6,6 +6,7 @@ class Mesh;
 template<class T> class ObjectPool;
 class BaseScene;
 class Camera;
+class Light;
 
 class GameObject
 {
@@ -41,7 +42,7 @@ public:
     void SetScale(vec3 scale) { m_Scale = scale; }
 
     virtual void Update(float deltaTime);
-    virtual void Draw(Camera* pCamera);
+    virtual void Draw(Camera* pCamera, Light* lightCol);
 
     virtual void Reset();
     void RemoveFromSceneAndReturnToPool();

@@ -6,6 +6,7 @@
 #include "GameObjects/Camera.h"
 #include "GameObjects/GameObject.h"
 #include "Events/GameEvents.h"
+#include "Light.h"
 
 BaseScene::BaseScene(Game* pGame)
 : m_pGame( pGame )
@@ -22,12 +23,14 @@ BaseScene::~BaseScene()
     {
         delete object;
     }
-
+    delete m_Light;
     delete m_pPhysicsWorld;
+    
 }
 
 void BaseScene::Init()
 {
+    m_Light = new Light( vec3(1), vec3(0,2,0));
 }
 
 void BaseScene::OnEvent(fw::Event* pEvent)
@@ -71,6 +74,11 @@ void BaseScene::Update(float deltaTime)
         object->Update( deltaTime );
     }
 
+    ImGui::Begin("Light");
+    ImGui::DragFloat3("Pos", &m_Light->LightPosition[0]);
+    ImGui::ColorEdit3("Color", &m_Light->Color[0]);
+    ImGui::End();
+
     m_pCamera->Update( deltaTime );
 }
 
@@ -80,7 +88,7 @@ void BaseScene::Draw()
 
     for( GameObject* object : m_Objects )
     {
-        object->Draw( m_pCamera );
+        object->Draw( m_pCamera, m_Light);
     }
 }
 

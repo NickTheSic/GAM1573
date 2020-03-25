@@ -4,6 +4,7 @@
 #include "Base/VertexFormat.h"
 #include "GameObjects/Camera.h"
 #include "GameObjects/GameObject.h"
+#include "Light.h"
 
 using namespace fw;
 
@@ -54,7 +55,7 @@ void SetUniformMatrix(ShaderProgram* pShader, char* name, mat4* pMat)
     }
 }
 
-void Mesh::Draw(Camera* pCamera, ShaderProgram* pShader, mat4* worldMat, fw::Texture* pTexture)
+void Mesh::Draw(Camera* pCamera, ShaderProgram* pShader, mat4* worldMat, fw::Texture* pTexture, Light* lightCol)
 {
     assert( m_PrimitiveType != -1 );
     assert( m_NumVerts != 0 );
@@ -99,6 +100,18 @@ void Mesh::Draw(Camera* pCamera, ShaderProgram* pShader, mat4* worldMat, fw::Tex
     SetUniformMatrix( pShader, "u_ProjMat", pCamera->GetProj() );
     //SetUniformTexture( "u_Texture", 0, pTexture->GetTextureID() );
     //SetUniform1f( "u_Time", fw::GetSystemTimeSinceGameStart() );
+
+    GLint uLightCol = glGetUniformLocation(pShader->GetProgram(), "u_LightColor");
+    if (uLightCol != -1)
+    {
+        glUniform3fv(uLightCol, 1, &lightCol->Color[0] );
+    }
+
+    GLint uLightPos = glGetUniformLocation(pShader->GetProgram(), "u_LightPosition");
+    if (uLightPos != -1)
+    {
+        glUniform3fv(uLightPos, 1, &lightCol->LightPosition[0]);
+    }
 
     GLint u_Time = glGetUniformLocation( pShader->GetProgram(), "u_Time" );
     if( u_Time != -1 )

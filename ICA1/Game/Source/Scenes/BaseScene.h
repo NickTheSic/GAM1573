@@ -4,6 +4,7 @@
 class GameObject;
 class Camera;
 class Game;
+class Light;
 
 class BaseScene
 {
@@ -14,6 +15,8 @@ protected:
     Camera* m_pCamera;
 
     std::vector<GameObject*> m_Objects;
+
+    Light* m_Light;
 
 public:
     BaseScene(Game* pGame);
