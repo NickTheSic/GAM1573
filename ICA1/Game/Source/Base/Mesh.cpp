@@ -152,10 +152,10 @@ void Mesh::CreateBox(vec2 size, vec2 offset)
 
     VertexFormat vertexAttributes[] =
     {
-        VertexFormat( vec2( -size.x/2, -size.y/2 ) + offset, Red, vec2( 0.0f, 0.0f ) ),
-        VertexFormat( vec2( -size.x/2,  size.y/2 ) + offset, Blue, vec2( 0.0f, 1.0f ) ),
-        VertexFormat( vec2(  size.x/2,  size.y/2 ) + offset, Green, vec2( 1.0f, 1.0f ) ),
-        VertexFormat( vec2(  size.x/2, -size.y/2 ) + offset, Clear, vec2( 1.0f, 0.0f ) ),
+        VertexFormat( vec2( -size.x/2, -size.y/2 ) + offset, Red, vec2( 0.0f, 0.0f )  , vec3(0,0,-1) ),
+        VertexFormat( vec2( -size.x/2,  size.y/2 ) + offset, Blue, vec2( 0.0f, 1.0f ) , vec3(0,0,-1) ),
+        VertexFormat( vec2(  size.x/2,  size.y/2 ) + offset, Green, vec2( 1.0f, 1.0f ), vec3(0,0,-1) ),
+        VertexFormat( vec2(  size.x/2, -size.y/2 ) + offset, Clear, vec2( 1.0f, 0.0f ), vec3(0,0,-1) ),
     };
 
     unsigned int indices[6] = { 0,2,1, 0,3,2 };
@@ -163,11 +163,11 @@ void Mesh::CreateBox(vec2 size, vec2 offset)
     Init( vertexAttributes, 4, indices, 6, GL_TRIANGLES, GL_STATIC_DRAW );
 }
 
-void Mesh::CreateCube(vec3 size)
+void Mesh::CreateCube(vec3 size, float uvDivision)
 {
     ColorByte red(255, 0, 0, 255);
 
-    float uvinc = 1.f / 6.f; //UV Increment
+    float uvinc = 1.f / uvDivision; //UV Increment
 
     const int vf = 24;
     constexpr float val = 1;

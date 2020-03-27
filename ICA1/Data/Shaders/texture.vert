@@ -38,13 +38,10 @@ void main()
 
     v_WorldSpacePosition = worldSpacePos.xyz;
 
-   // vec4 worldLight = u_WorldMat * vec4(u_LightPosition,1);
-   // v_LightPosition = worldLight.xyz;
-
     v_UV = a_UV;
-	v_Color = vec4(a_Normal, 1);
+	//v_Color = vec4(a_Normal, 1);
     v_LightColor = u_LightColor;
     v_LightPosition = u_LightPosition;
-	//v_Color = a_Color;
+	v_Color = a_Color;
 	v_Normal = a_Normal;
 }

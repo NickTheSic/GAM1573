@@ -30,7 +30,7 @@ BaseScene::~BaseScene()
 
 void BaseScene::Init()
 {
-    m_Light = new Light( vec3(1), vec3(0,2,0));
+    m_Light = new Light( vec3(1), vec3(0,1,0));
 }
 
 void BaseScene::OnEvent(fw::Event* pEvent)
@@ -75,7 +75,7 @@ void BaseScene::Update(float deltaTime)
     }
 
     ImGui::Begin("Light");
-    ImGui::DragFloat3("Pos", &m_Light->LightPosition[0]);
+    ImGui::DragFloat3("Pos", &m_Light->LightPosition[0], 0.2f);
     ImGui::ColorEdit3("Color", &m_Light->Color[0]);
     ImGui::End();
 

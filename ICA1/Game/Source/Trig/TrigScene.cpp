@@ -37,7 +37,7 @@ void TrigScene::Init()
     // Create some game objects.
     {
         // Ground
-        AddObjectToScene( new GameObject( this, "Ground", vec3(0,-0.5f,0), vec3(-90,0,0), vec3(15,15,1), pResources->GetMesh( "Box" ), pResources->GetShader( "Texture" ), pResources->GetTexture( "Trig_Ground" ) ) );
+        AddObjectToScene( new GameObject( this, "Ground", vec3(0,-0.5f,0), vec3(-90,0,0), vec3(15,15,15), pResources->GetMesh( "Box" ), pResources->GetShader( "Texture" ), pResources->GetTexture( "Trig_Ground" ) ) );
 
         // Player
         TrigPlayer* pPlayer = new TrigPlayer( this, "Player", vec3(0,0,0), vec3(0,0,0), vec3(1,1,1), pResources->GetMesh( "Box" ), pResources->GetShader( "Texture" ), pResources->GetTexture( "Trig_Player" ) );

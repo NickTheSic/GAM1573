@@ -13,13 +13,23 @@ varying vec3 v_WorldSpacePosition;
 void main()
 {
 	vec4 material = texture2D( u_Texture, v_UV );
+	vec3 normal = normalize(v_Normal);
 
 	vec3 dirToLight = v_LightPosition - v_WorldSpacePosition;
-	dirToLight= normalize(dirToLight);
+	float dist = length(dirToLight);
 
-	float diffusedist = dot(dirToLight, v_Normal);
+	float lightradius = 5.0f; //Uniform
+	vec3 dtlShort = dirToLight / lightradius;
+	float atten = max(0, 1 - dot(dtlShort, dtlShort));
+
+	vec3 dirToLightn = normalize(dirToLight);
+
+	float diffusedist = dot(dirToLightn, normal);
+
+	diffusedist *= atten;
+	//diffusedist /= clamp(0.05*dist*dist, 0 , 1 ); //0.05 is a uniform
 	vec3 diffuseColor = material.rgb * v_LightColor * diffusedist;
 
     gl_FragColor = vec4(diffuseColor, material.a);
-	//gl_FragColor = vec4(v_Normal, 1);
+	gl_FragColor = vec4(v_Normal, 1);
 }
