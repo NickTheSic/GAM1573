@@ -31,5 +31,5 @@ void main()
 	vec3 diffuseColor = material.rgb * v_LightColor * diffusedist;
 
     gl_FragColor = vec4(diffuseColor, material.a);
-	gl_FragColor = vec4(v_Normal, 1);
+	//gl_FragColor = vec4(v_Normal, 1);
 }

@@ -1,6 +1,7 @@
 #include "GamePCH.h"
 
 #include "Base/Mesh.h"
+#include "Base/Light.h"
 #include "Base/VertexFormat.h"
 #include "GameObjects/Camera.h"
 #include "GameObjects/GameObject.h"
@@ -49,7 +50,7 @@ void Mesh::Init(VertexFormat* pVerts, unsigned int numVerts, GLenum primitiveTyp
     Init( pVerts, numVerts, nullptr, 0, primitiveType, GL_STATIC_DRAW );
 }
 
-void Mesh::Draw(Camera* pCamera, GameObject* pDrawObject, Material* pMaterial)
+void Mesh::Draw(Camera* pCamera, GameObject* pDrawObject, Material* pMaterial, Light* light)
 {
     assert( m_PrimitiveType != -1 );
     assert( m_NumVerts != 0 );
@@ -90,6 +91,21 @@ void Mesh::Draw(Camera* pCamera, GameObject* pDrawObject, Material* pMaterial)
     {
         glVertexAttribPointer(locNorm, 3, GL_FLOAT, GL_FALSE, 36, (void*)24);
         glEnableVertexAttribArray(locNorm);
+    }
+
+    if (light != nullptr)
+    {
+        GLint locLightCol = glGetAttribLocation(Program, "u_LightColor");
+        if (locLightCol != -1)
+        {
+            glUniform3fv(locLightCol, 1, &light->Color[0]);
+        }
+
+        GLint locLightPos = glGetAttribLocation(Program, "u_LightPosition");
+        if (locLightPos != -1)
+        {
+            glUniform3fv(locLightPos, 1, &light->LightPosition[0]);
+        }
     }
 
     // Enable shader and setup uniforms.
