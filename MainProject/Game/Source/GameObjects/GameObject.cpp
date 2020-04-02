@@ -1,6 +1,7 @@
 #include "GamePCH.h"
 
 #include "Game.h"
+#include "Base/Light.h"
 #include "Base/Mesh.h"
 #include "Scenes/BaseScene.h"
 #include "Base/Material.h"
@@ -53,11 +54,11 @@ void GameObject::Update(float deltaTime)
     }
 }
 
-void GameObject::Draw(Camera* pCamera)
+void GameObject::Draw(Camera* pCamera, Light* pLight)
 {
     if (m_pMesh != 0)
     {
-        m_pMesh->Draw(pCamera, this, m_pMaterial);
+        m_pMesh->Draw(pCamera, this, m_pMaterial, pLight);
     }
 }
 

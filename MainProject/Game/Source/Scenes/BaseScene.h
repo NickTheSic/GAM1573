@@ -6,6 +6,7 @@ class Game;
 class Camera;
 class fw::Event;
 class ResourceManager;
+struct Light;
 
 class BaseScene
 {
@@ -46,6 +47,8 @@ protected:
     std::vector<GameObject*> m_pGameObjects;
 
 	Camera* ActiveCamera;
+
+    Light* m_Light = nullptr;
 
     IPhysicsWorld* m_pPhysicsWorld = nullptr;
     void PhysicsDebugImGui();

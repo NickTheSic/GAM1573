@@ -1,5 +1,6 @@
 #include "GamePCH.h"
 #include "BaseScene.h"
+#include "Base/Light.h"
 #include "Base/ResourceManager.h"
 #include "..//Game.h"
 #include "GameObjects/GameObject.h"
@@ -25,6 +26,8 @@ BaseScene::~BaseScene()
 
     SafeDelete(m_pPhysicsWorld);
 
+	SafeDelete(m_Light);
+
 	SafeDelete(ActiveCamera);
 }
 
@@ -35,6 +38,7 @@ void BaseScene::Init(Game* game, ResourceManager* pResourceManager,bool active)
     bIsActive ? ActivateScene() : DeactivateScene();
 
     if (ActiveCamera == nullptr) ActiveCamera = new Camera(this, vec3(0, 0, -5));
+	if (m_Light == nullptr) m_Light = new Light();
 }
 
 void BaseScene::Draw()
@@ -44,7 +48,7 @@ void BaseScene::Draw()
 	for (GameObject* go : m_pGameObjects)
 	{
 		if (go->GetActive())
-			go->Draw(ActiveCamera);
+			go->Draw(ActiveCamera, m_Light);
 	}
 	
     if (m_pPhysicsWorld) 
@@ -73,6 +77,15 @@ void BaseScene::Update(float delta)
         m_pPhysicsWorld->Update(delta);
 		PhysicsDebugImGui();
     }
+
+	if (m_Light)
+	{
+		ImGui::Begin("Light");
+		ImGui::DragFloat3("Pos", &m_Light->LightPosition[0], 0.2f);
+		ImGui::ColorEdit3("Color", &m_Light->Color[0]);
+		ImGui::End();
+	}
+
 }
 
 void BaseScene::OnEvent(fw::Event* pEvent)

@@ -8,6 +8,7 @@ class Material;
 
 template <class t> class ObjectPool;
 class GameObjectPool;
+struct Light;
 
 //typedef void (*OnHit)(class GameObject* objectA, class GameObject* objectB);
 
@@ -56,7 +57,7 @@ public:
     IPhysicsBody* GetPhysicsBody() { return m_pPhysicsBody; }
 
     virtual void Update(float deltaTime);
-    virtual void Draw(Camera* pCamera);
+    virtual void Draw(Camera* pCamera, Light* pLight);
 
     virtual void OnEvent(fw::Event* pEvent);
 

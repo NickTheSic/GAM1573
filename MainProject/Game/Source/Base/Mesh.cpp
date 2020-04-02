@@ -95,13 +95,13 @@ void Mesh::Draw(Camera* pCamera, GameObject* pDrawObject, Material* pMaterial, L
 
     if (light != nullptr)
     {
-        GLint locLightCol = glGetAttribLocation(Program, "u_LightColor");
+        GLint locLightCol = glGetUniformLocation(Program, "u_LightColor");
         if (locLightCol != -1)
         {
             glUniform3fv(locLightCol, 1, &light->Color[0]);
         }
 
-        GLint locLightPos = glGetAttribLocation(Program, "u_LightPosition");
+        GLint locLightPos = glGetUniformLocation(Program, "u_LightPosition");
         if (locLightPos != -1)
         {
             glUniform3fv(locLightPos, 1, &light->LightPosition[0]);
