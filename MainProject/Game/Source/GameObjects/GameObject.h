@@ -32,6 +32,8 @@ protected:
 
     //OnHit m_OnHit = 0;
 
+    GameObject* m_Parent;
+
     mat4 m_ObjectMatrix;
 
 	std::string Name;
@@ -88,7 +90,18 @@ public:
 
 	Mesh* GetMesh() { return m_pMesh; }
 
-    mat4* GetMatrix() { return &m_ObjectMatrix; }
+    mat4* GetMatrix() { 
+      //  mat4 matrix = m_ObjectMatrix;
+        //if (m_Parent!= nullptr)
+        {
+            //TODO Verify this works properly
+          //  matrix = matrix * *(m_Parent->GetMatrix());
+        }
+        return &m_ObjectMatrix; 
+    }
+
+    void SetParent(GameObject* parent) { m_Parent = parent; }
+    void UnsetParent() { m_Parent = nullptr; }
 };
 
 #endif //__GameObject_H__
