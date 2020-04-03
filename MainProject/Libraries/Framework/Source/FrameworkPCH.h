@@ -54,6 +54,8 @@
 #include "Audio/SoundPlayerXAudio.h"
 #include "Audio/WaveLoader.h"
 
+#include "FBO/FBODefinition.h"
+
 #include "Framework.h"
 #include "GameCore.h"
 

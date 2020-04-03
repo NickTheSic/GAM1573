@@ -216,7 +216,7 @@ namespace fw
     {
         int channelIndex = 0;
 
-        for (int i = 0; i <MAX_CHANNELS; i++)
+        for (int i = 0; i < MAX_CHANNELS; i++)
         {
             if (m_pChannels[channelIndex]->GetTimePlaybackStarted() < m_pChannels[i]->GetTimePlaybackStarted())
                 channelIndex = i;
