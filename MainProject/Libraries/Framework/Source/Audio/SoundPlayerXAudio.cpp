@@ -197,18 +197,18 @@ namespace fw
     {
         int channelIndex = 0;
 
-        for (; channelIndex < MAX_CHANNELS; )
-        {
-            if (m_pChannels[channelIndex]->GetState() == SoundChannel::SoundChannelState_Free)
-                break;
-
-            channelIndex++;
-            // If all channels are in use, find and use the oldest sound channel
-            if (channelIndex == MAX_CHANNELS)
-            {
-                channelIndex = FindOldestChannel();
-            }
-        }
+        //for (; channelIndex < MAX_CHANNELS; )
+        //{
+        //    if (m_pChannels[channelIndex]->GetState() == SoundChannel::SoundChannelState_Free)
+        //        break;
+        //
+        //    channelIndex++;
+        //    // If all channels are in use, find and use the oldest sound channel
+        //    if (channelIndex == MAX_CHANNELS)
+        //    {
+        //        channelIndex = FindOldestChannel();
+        //    }
+        //}
         return channelIndex;
     }
 

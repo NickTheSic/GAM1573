@@ -143,7 +143,7 @@ void SortingScene::ShootBall()
         
 		m_pGameObjects.push_back(nFO);
 
-        //m_pGame->GetSoundPlayer()->PlaySound(m_SFX);
+        m_pGame->GetSoundPlayer()->PlaySound(m_SFX);
 	}
 }
 
