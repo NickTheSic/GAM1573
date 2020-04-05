@@ -40,10 +40,7 @@ void SortingScene::OnEvent(fw::Event* pEvent)
 
         if (pIE->GetKeyCode() == 'R')
         {
-            for (auto g : m_pGameObjects)
-            {
-                g->Reset();
-            }
+			Reset();
         }
 	}
 }
@@ -128,6 +125,14 @@ void SortingScene::Update(float delta)
 	ImGui::Text("Prismatic and revolute joint\nSensors, Object pooling objects\nCollision Filtering");
 	ImGui::End();
 
+}
+
+void SortingScene::Reset()
+{
+	BaseScene::Reset();
+
+	//CurrentScore = 0;
+	DeadBalls = 0;
 }
 
 void SortingScene::ShootBall()

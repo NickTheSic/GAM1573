@@ -88,6 +88,14 @@ void BaseScene::Update(float delta)
 
 }
 
+void BaseScene::Reset()
+{
+	for (auto g : m_pGameObjects)
+	{
+		g->Reset();
+	}
+}
+
 void BaseScene::OnEvent(fw::Event* pEvent)
 {
 	for (GameObject* go : m_pGameObjects)

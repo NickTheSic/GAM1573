@@ -18,6 +18,7 @@ public:
 
 	void Init(Game* game, ResourceManager* pResourceManager, bool active = true) override;
 	void Update(float delta) override;
+	void Reset() override;
 
 	void ShootBall();
 

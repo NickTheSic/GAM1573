@@ -76,6 +76,21 @@ void GameObject::OnEvent(fw::Event* pEvent)
         if (pcE->GetCollisionType() == fw::CollisionType::End)
             OnCollisionEnd(objA, objB);
     }
+
+    fw::RemoveObjectEvent* roEvent = dynamic_cast<fw::RemoveObjectEvent*>(pEvent);
+    if (roEvent)
+    {
+        if (roEvent->GetRemoveObject() == this)
+        {
+            //Double check this object has an object pool even though it should have one by this point
+            if (m_OwningPool != nullptr)
+            {
+                m_pScene->RemoveGameObject(this);
+                m_OwningPool->ReturnObjectToPool(this);
+            }
+        }
+    }
+
 }
 
 void GameObject::Activate()
@@ -121,8 +136,7 @@ void GameObject::Reset()
 
     if (m_OwningPool != nullptr)
     {
-        m_pScene->RemoveGameObject(this);
-        m_OwningPool->ReturnObjectToPool(this);
+        m_pScene->GetGame()->GetFramework()->GetEventManager()->AddEventToQueue(new fw::RemoveObjectEvent(this));
     }
 }
 

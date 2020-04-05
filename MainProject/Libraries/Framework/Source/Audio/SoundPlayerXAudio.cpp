@@ -197,18 +197,19 @@ namespace fw
     {
         int channelIndex = 0;
 
-        //for (; channelIndex < MAX_CHANNELS; )
-        //{
-        //    if (m_pChannels[channelIndex]->GetState() == SoundChannel::SoundChannelState_Free)
-        //        break;
-        //
-        //    channelIndex++;
-        //    // If all channels are in use, find and use the oldest sound channel
-        //    if (channelIndex == MAX_CHANNELS)
-        //    {
-        //        channelIndex = FindOldestChannel();
-        //    }
-        //}
+        for (; channelIndex < MAX_CHANNELS - 1; ) //Since I am doing the for loop like this I need to check 1 less than MAX
+        {
+
+            if (m_pChannels[channelIndex]->GetState() == SoundChannel::SoundChannelState_Free)
+                break;
+
+            channelIndex++;
+            // If all channels are in use, find and use the oldest sound channel
+            if (channelIndex == MAX_CHANNELS)
+            {
+                channelIndex = FindOldestChannel();
+            }
+        }
         return channelIndex;
     }
 
@@ -216,8 +217,10 @@ namespace fw
     {
         int channelIndex = 0;
 
-        for (int i = 0; i < MAX_CHANNELS; i++)
+        for (int i = 1; i < MAX_CHANNELS; i++)
         {
+            if (m_pChannels[i] != nullptr) continue;
+
             if (m_pChannels[channelIndex]->GetTimePlaybackStarted() < m_pChannels[i]->GetTimePlaybackStarted())
                 channelIndex = i;
         }

@@ -17,6 +17,7 @@ public:
     virtual void Init(Game* game, ResourceManager* pResourceManager, bool active = true);
     virtual void Draw();
     virtual void Update(float delta);
+    virtual void Reset();
 
 	virtual void OnEvent(fw::Event* pEvent);
 
