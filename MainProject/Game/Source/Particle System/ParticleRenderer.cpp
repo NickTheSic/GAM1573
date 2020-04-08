@@ -53,12 +53,25 @@ void ParticleRenderer::AddParticle(Particle* p)
 
 void ParticleRenderer::ClearRenderer()
 {
+    m_Vertices.clear();
 }
 
 void ParticleRenderer::Draw(Camera* pCamera, void* pDrawObject, Material* pMaterial, Light* light)
 {
+    if (m_Vertices.size() == 0) return;
+
     Mesh::Init(&m_Vertices[0], m_Vertices.size(), nullptr, 0, GL_TRIANGLES, GL_STREAM_DRAW);
 
+    m_NumIndices = m_Vertices.size() / 4 * 6;
+
+    //Set up some gl stuff
+    glDepthMask(GL_FALSE);
+    glBlendFunc(GL_ONE, GL_ONE);
+
     Mesh::Draw(pCamera, pDrawObject, pMaterial, light);
+
+    //Reset that GL Stuff
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    glDepthMask(GL_TRUE);
 }
 

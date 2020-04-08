@@ -48,7 +48,7 @@ void DemoScene::Update(float delta)
 	BaseScene::Update(delta);
 	ImGuiDisplay();
 
-	m_ParticleEmmiter->Emit(1);
+	m_ParticleRenderer->ClearRenderer();
 	m_ParticleEmmiter->Update(delta);
 }
 
@@ -66,5 +66,11 @@ void DemoScene::ImGuiDisplay()
 
 	ImGui::Text("For tweening, FBO and other testing stuff");
 
+	if (ImGui::Button("Emit"))
+	{
+		m_ParticleEmmiter->Emit(1);
+	}
+
 	ImGui::End();
+
 }

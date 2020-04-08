@@ -58,7 +58,7 @@ void Mesh::Draw(Camera* pCamera, void* pDrawObject, Material* pMaterial, Light* 
     assert( m_PrimitiveType != -1 );
     assert( m_NumVerts != 0 );
 
-    if (pDrawObject == nullptr) { OutputMessage("Draw object was null"); return; }
+    if (pDrawObject == nullptr) { OutputMessage("Draw object was null\n"); return; }
     GameObject* pObject = static_cast<GameObject*>(pDrawObject);
     
     // Setup attributes.

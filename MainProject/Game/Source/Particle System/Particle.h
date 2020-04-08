@@ -11,7 +11,7 @@ public:
 
 public:
 
-	Particle() { Init(0,0,ColorByte(0,0,0,0),0); }
+	Particle() { Init(0,2,ColorByte(255,255,255,255),0); }
 	virtual ~Particle() {}
 
 	void Init(vec3 pos, float size, ColorByte col, vec3 vel)
