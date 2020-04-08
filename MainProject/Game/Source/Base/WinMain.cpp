@@ -5,7 +5,7 @@
 using namespace fw;
 
 
-void GetDesktopResolution(int& width, int& height)
+static void GetDesktopResolution(int& width, int& height)
 {
     RECT desktop;
 

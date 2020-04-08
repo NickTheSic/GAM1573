@@ -12,6 +12,7 @@ BaseScene::BaseScene()
     bIsActive = false;
     m_pGame = nullptr;
 	ActiveCamera = nullptr;
+
     SceneGLFlags = 6;
     //  m_pPhysicsWorld = new PhysicsWorld2D(m_ResourceManager->GetShader("DebugDraw") );
 }
@@ -29,6 +30,8 @@ BaseScene::~BaseScene()
 	SafeDelete(m_Light);
 
 	SafeDelete(ActiveCamera);
+
+	//delete m_FBO;
 }
 
 void BaseScene::Init(Game* game, ResourceManager* pResourceManager,bool active)
@@ -36,6 +39,11 @@ void BaseScene::Init(Game* game, ResourceManager* pResourceManager,bool active)
     m_pGame = game;
     bIsActive = active;
     bIsActive ? ActivateScene() : DeactivateScene();
+	int width, height;
+	width = m_pGame->GetFramework()->GetWindowWidth();
+	height = m_pGame->GetFramework()->GetWindowHeight();
+
+	//m_FBO = new fw::FBODefinition(width, height, 1,100,true);
 
     if (ActiveCamera == nullptr) ActiveCamera = new Camera(this, vec3(0, 0, -5));
 	if (m_Light == nullptr) m_Light = new Light();
@@ -44,7 +52,7 @@ void BaseScene::Init(Game* game, ResourceManager* pResourceManager,bool active)
 void BaseScene::Draw()
 {
 	assert(ActiveCamera != nullptr);
-
+	//m_FBO->Bind();
 	for (GameObject* go : m_pGameObjects)
 	{
 		if (go->GetActive())
@@ -55,6 +63,7 @@ void BaseScene::Draw()
     {
         m_pPhysicsWorld->DrawDebugData(&ActiveCamera->GetViewMatrix(), &ActiveCamera->GetProjectionMatrix());
     }
+	//m_FBO->Unbind();
 }
 
 void BaseScene::Update(float delta)

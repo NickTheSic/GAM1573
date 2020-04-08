@@ -47,6 +47,8 @@ protected:
     Game* m_pGame;
     std::vector<GameObject*> m_pGameObjects;
 
+    fw::FBODefinition* m_FBO;
+
 	Camera* ActiveCamera;
 
     Light* m_Light = nullptr;

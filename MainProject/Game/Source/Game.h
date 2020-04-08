@@ -18,6 +18,8 @@ class Game : public fw::GameCore
 protected:
     fw::ImGuiManager* m_pImGuiManager;
 
+    fw::FBODefinition* m_FBO;
+
 	class BaseScene* ActiveScene;
     std::map<std::string, BaseScene*> m_Scenes;
 
@@ -62,6 +64,8 @@ public:
 	ResourceManager* GetResourceManager() {return m_ResourceManager;} 
     
     fw::SoundPlayer* GetSoundPlayer() { return m_pSoundPlayer; }
+
+    fw::FBODefinition* GetFBO() { return m_FBO; }
 
 	Mesh* CreateNewBoxMesh(const char* name, const vec2& size, const vec2& offset = vec2(0, 0));
     Mesh* CreateNewCircleMesh(const char* name, float radius, float segments = 6, ColorByte col = ColorByte(255,255,255,255));
