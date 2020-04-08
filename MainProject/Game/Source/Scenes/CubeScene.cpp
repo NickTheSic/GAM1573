@@ -61,6 +61,7 @@ void CubeScene::Update(float delta)
 
     if (m_pCube != nullptr && m_pCube->GetMesh() != nullptr)
     {
-        m_pCube->GetMatrix()->Rotate(Rot, xAngle, yAngle, zAngle);
+        //Rotation stopped working with new Matrix -- TODO Fix this
+        (&m_pCube->GetMatrix())->Rotate(Rot, xAngle, yAngle, zAngle);
     }
 }

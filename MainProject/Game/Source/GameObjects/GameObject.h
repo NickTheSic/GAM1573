@@ -32,7 +32,7 @@ protected:
 
     //OnHit m_OnHit = 0;
 
-    GameObject* m_Parent;
+    GameObject* m_Parent = nullptr;
 
     mat4 m_ObjectMatrix;
 
@@ -90,14 +90,15 @@ public:
 
 	Mesh* GetMesh() { return m_pMesh; }
 
-    mat4* GetMatrix() { 
-      //  mat4 matrix = m_ObjectMatrix;
-        //if (m_Parent!= nullptr)
+    mat4 GetMatrix() { 
+        ///IDK Why I used pointers but I did
+       mat4 matrix = m_ObjectMatrix;
+        if (m_Parent!= nullptr)
         {
             //TODO Verify this works properly
-          //  matrix = matrix * *(m_Parent->GetMatrix());
+          return ((matrix) * (m_Parent->GetMatrix()));
         }
-        return &m_ObjectMatrix; 
+        return m_ObjectMatrix; 
     }
 
     void SetParent(GameObject* parent) { m_Parent = parent; }

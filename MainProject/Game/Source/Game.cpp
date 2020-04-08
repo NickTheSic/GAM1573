@@ -4,6 +4,7 @@
 #include "Base/ResourceManager.h"
 #include "Base/Mesh.h"
 #include "Base/Material.h"
+#include "DemoScenes/DemoScene.h"
 #include "GameObjects/GameObject.h"
 #include "GameObjects/Camera.h"
 #include "GameObjects/Player.h"
@@ -143,6 +144,11 @@ void Game::Init()
 	sortGame->Init(this, m_ResourceManager, false);
 	m_Scenes["Sorting Game"] = sortGame;
 	m_SceneNames.push_back("Sorting Game");
+
+	DemoScene* Demoscene = new DemoScene();
+	Demoscene->Init(this, m_ResourceManager, true);
+	m_Scenes["Demo Scene"] = Demoscene;
+	m_SceneNames.push_back("Demo Scene");
 
     m_nSceneNumber = (int)m_Scenes.size() - 1;
 

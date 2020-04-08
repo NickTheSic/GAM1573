@@ -23,6 +23,8 @@ GameObject::GameObject(BaseScene* pScene, std::string name, vec3 pos, vec3 rot, 
     m_InitialRotation = rot;
     m_InitialScale = scale;
     m_Rotation = rot;
+    m_Scale = scale;
+    m_Position = pos;
 
     m_ObjectMatrix.CreateSRT(scale, rot, pos);
 
@@ -50,8 +52,9 @@ void GameObject::Update(float deltaTime)
         vec3 bodyPos = m_pPhysicsBody->GetPosition();
         m_Position = bodyPos;
         m_Rotation = m_pPhysicsBody->GetRotation();
-        m_ObjectMatrix.CreateSRT(m_InitialScale, m_Rotation, m_Position);
     }
+
+    m_ObjectMatrix.CreateSRT(m_Scale, m_Rotation, m_Position);
 }
 
 void GameObject::Draw(Camera* pCamera, Light* pLight)

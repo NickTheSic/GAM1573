@@ -52,7 +52,6 @@ void BaseScene::Init(Game* game, ResourceManager* pResourceManager,bool active)
 void BaseScene::Draw()
 {
 	assert(ActiveCamera != nullptr);
-	//m_FBO->Bind();
 	for (GameObject* go : m_pGameObjects)
 	{
 		if (go->GetActive())
@@ -63,7 +62,6 @@ void BaseScene::Draw()
     {
         m_pPhysicsWorld->DrawDebugData(&ActiveCamera->GetViewMatrix(), &ActiveCamera->GetProjectionMatrix());
     }
-	//m_FBO->Unbind();
 }
 
 void BaseScene::Update(float delta)

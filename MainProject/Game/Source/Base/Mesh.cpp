@@ -111,7 +111,7 @@ void Mesh::Draw(Camera* pCamera, GameObject* pDrawObject, Material* pMaterial, L
     // Enable shader and setup uniforms.
     glUseProgram( Program );
 
-    SetUniformMatrix(Program, "u_WorldMatrix", *pDrawObject->GetMatrix());
+    SetUniformMatrix(Program, "u_WorldMatrix", pDrawObject->GetMatrix());
 
     SetUniformMatrix(Program, "u_ViewMatrix", pCamera->GetViewMatrix());
 
