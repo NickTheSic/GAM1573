@@ -94,6 +94,15 @@ void GameObject::OnEvent(fw::Event* pEvent)
         }
     }
 
+    //If input event then play tween
+    if (fw::InputEvent* ie = dynamic_cast<fw::InputEvent*>(pEvent))
+    {
+        if (TweenFunc != nullptr)
+        {
+            //TweenFunc();
+        }
+    }
+
 }
 
 void GameObject::Activate()

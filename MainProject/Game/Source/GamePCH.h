@@ -34,3 +34,8 @@ int ScreenSizeHeight;
 #else
 #define TODO(exp) ;
 #endif
+
+
+TODO("Making the Function pointer here I Guess");
+
+typedef float (*TweenFunction)(float start, float range, double elapsedtime, double maxtime);
