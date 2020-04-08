@@ -1,6 +1,9 @@
 #pragma once
 #include "../Scenes/BaseScene.h"
 
+class ParticleRenderer;
+class ParticleEmmiter;
+
 class DemoScene : public BaseScene
 {
 public:
@@ -15,6 +18,7 @@ public:
 	void ImGuiDisplay();
 
 protected:
-	float m_CircPos; //A number so the parent moves
+	ParticleRenderer* m_ParticleRenderer;
+	ParticleEmmiter*  m_ParticleEmmiter;
 };
 

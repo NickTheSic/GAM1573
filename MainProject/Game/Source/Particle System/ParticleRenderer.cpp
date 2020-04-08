@@ -1,0 +1,64 @@
+#include "GamePCH.h"
+
+#include "ParticleRenderer.h"
+#include "Particle.h"
+
+ParticleRenderer::ParticleRenderer(int maxParticles)
+    : Mesh()
+{
+    unsigned int size = maxParticles * 6;
+    unsigned int* indices = new unsigned int[size];
+
+    for (int i = 0; i < maxParticles; i++)
+    {
+        indices[i * 6 + 0] = i * 4 + 0;
+        indices[i * 6 + 1] = i * 4 + 1;
+        indices[i * 6 + 2] = i * 4 + 2;
+        indices[i * 6 + 3] = i * 4 + 0;
+        indices[i * 6 + 4] = i * 4 + 2;
+        indices[i * 6 + 5] = i * 4 + 3;
+    }
+
+    glGenBuffers(1, &m_IBO);
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_IBO);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(GLuint) * size, indices, GL_STREAM_DRAW);
+
+    delete[] indices;
+}
+    
+ParticleRenderer::~ParticleRenderer()
+{
+   
+}
+
+void ParticleRenderer::AddParticle(Particle* p)
+{
+    vec3 pos = p->m_Pos;
+    float size = p->m_Size / 2;
+
+    vec3 bl = pos = vec3(-size, -size, 0);
+    vec3 tl = pos = vec3(-size, size, 0);
+    vec3 tr = pos = vec3(size, size, 0);
+    vec3 br = pos = vec3(size, -size, 0);
+
+    ColorByte color = p->m_Color;
+
+    m_Vertices.push_back(VertexFormat(bl, color, vec2(0, 0), vec3(0, 0, -1)));
+    m_Vertices.push_back(VertexFormat(tl, color, vec2(0, 1), vec3(0, 0, -1)));
+    m_Vertices.push_back(VertexFormat(tr, color, vec2(1, 1), vec3(0, 0, -1)));
+    m_Vertices.push_back(VertexFormat(br, color, vec2(1, 0), vec3(0, 0, -1)));
+
+
+}
+
+void ParticleRenderer::ClearRenderer()
+{
+}
+
+void ParticleRenderer::Draw(Camera* pCamera, void* pDrawObject, Material* pMaterial, Light* light)
+{
+    Mesh::Init(&m_Vertices[0], m_Vertices.size(), nullptr, 0, GL_TRIANGLES, GL_STREAM_DRAW);
+
+    Mesh::Draw(pCamera, pDrawObject, pMaterial, light);
+}
+

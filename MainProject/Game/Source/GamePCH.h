@@ -39,3 +39,6 @@ int ScreenSizeHeight;
 TODO("Making the Function pointer here I Guess");
 
 typedef float (*TweenFunction)(float start, float range, double elapsedtime, double maxtime);
+
+
+constexpr int MaxParticles = 5;

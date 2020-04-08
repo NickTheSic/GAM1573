@@ -12,12 +12,6 @@ varying vec3 v_WorldSpacePosition;
 
 void main()
 {
-    //vec4 color =  texture2D( u_Texture, v_UV );// * clamp(dot(vec3(0.8,-0.8, 1), -v_Normal), 0.0, 1.);
-   // vec4 color =  texture2D( u_Texture, v_UV ) * clamp(dot(vec3(0.8,-0.8, 1), -v_Normal), 0.0, 1.);
-    //if (color.a == 0) discard;
-    //gl_FragColor = vec4(color.xyz, 1) ;
-	///OLD CODE ABOVE
-
     vec4 material = texture2D( u_Texture, v_UV );
 	vec3 normal = normalize(v_Normal);
 
@@ -30,7 +24,7 @@ void main()
 
 	vec3 dirToLightn = normalize(dirToLight);
 
-	float diffusedist = dot(dirToLightn, normal);
+	float diffusedist = max(0.0, dot(dirToLightn, normal));
 
 	diffusedist *= atten;
 	//diffusedist /= clamp(0.05*dist*dist, 0 , 1 ); //0.05 is a uniform

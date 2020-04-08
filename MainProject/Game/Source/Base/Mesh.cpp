@@ -32,6 +32,9 @@ void Mesh::Init(VertexFormat* pVerts, int numVerts, unsigned int* pIndices, int 
     m_PrimitiveType = primitiveType;
 
     // Generate and fill buffer with our vertex attributes.
+    if (m_VBO != 0)
+        glDeleteBuffers(1, &m_VBO);
+
     glGenBuffers( 1, &m_VBO );
     glBindBuffer( GL_ARRAY_BUFFER, m_VBO );
     glBufferData( GL_ARRAY_BUFFER, sizeof(VertexFormat)*numVerts, pVerts, usage );
@@ -50,11 +53,13 @@ void Mesh::Init(VertexFormat* pVerts, unsigned int numVerts, GLenum primitiveTyp
     Init( pVerts, numVerts, nullptr, 0, primitiveType, GL_STATIC_DRAW );
 }
 
-void Mesh::Draw(Camera* pCamera, GameObject* pDrawObject, Material* pMaterial, Light* light)
+void Mesh::Draw(Camera* pCamera, void* pDrawObject, Material* pMaterial, Light* light)
 {
     assert( m_PrimitiveType != -1 );
     assert( m_NumVerts != 0 );
 
+    if (pDrawObject == nullptr) { OutputMessage("Draw object was null"); return; }
+    GameObject* pObject = static_cast<GameObject*>(pDrawObject);
     
     // Setup attributes.
     glBindBuffer( GL_ARRAY_BUFFER, m_VBO );
@@ -111,7 +116,7 @@ void Mesh::Draw(Camera* pCamera, GameObject* pDrawObject, Material* pMaterial, L
     // Enable shader and setup uniforms.
     glUseProgram( Program );
 
-    SetUniformMatrix(Program, "u_WorldMatrix", pDrawObject->GetMatrix());
+    SetUniformMatrix(Program, "u_WorldMatrix", pObject->GetMatrix());
 
     SetUniformMatrix(Program, "u_ViewMatrix", pCamera->GetViewMatrix());
 
@@ -124,7 +129,7 @@ void Mesh::Draw(Camera* pCamera, GameObject* pDrawObject, Material* pMaterial, L
     //    SetUniform1f(Program, "u_RippleSpeed", pWP->GetRippleSpeed());
     //}
 
-    if (WaterPlane* pWP = dynamic_cast<WaterPlane*>(pDrawObject))
+    if (WaterPlane* pWP = dynamic_cast<WaterPlane*>(pObject))
     {
         SetUniform1f(Program, "u_Amplitude", pWP->GetAmplitude());
         SetUniform1f(Program, "u_RippleSpeed", pWP->GetRippleSpeed());

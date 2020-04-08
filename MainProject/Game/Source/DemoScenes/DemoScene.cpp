@@ -4,15 +4,18 @@
 #include "GameObjects/Camera.h"
 #include "Game.h"
 
+#include "Particle System/ParticleEmmiter.h"
+#include "Particle System/ParticleRenderer.h"
+
 DemoScene::DemoScene()
 {
-	m_CircPos = 0;
 	SceneGLFlags = 8;
 }
 
 DemoScene::~DemoScene()
 {
-
+	delete m_ParticleRenderer;
+	delete m_ParticleEmmiter;
 }
 
 void DemoScene::Init(Game* game, ResourceManager* pResourceManager, bool active)
@@ -35,6 +38,9 @@ void DemoScene::Init(Game* game, ResourceManager* pResourceManager, bool active)
 	m_pGameObjects.push_back(Go1);
 	m_pGameObjects.push_back(Go2);
 
+	m_ParticleRenderer = new ParticleRenderer(MaxParticles);
+	m_ParticleEmmiter  = new ParticleEmmiter(m_ParticleRenderer);
+
 }
 
 void DemoScene::Update(float delta)
@@ -42,21 +48,15 @@ void DemoScene::Update(float delta)
 	BaseScene::Update(delta);
 	ImGuiDisplay();
 
-	m_CircPos += delta;
-
-	//for (GameObject* g : m_pGameObjects)
-	{
-		vec3 pos = m_pGameObjects[0]->GetPosition();
-		pos.x *= cosf(m_CircPos);
-		pos.y *= sinf(m_CircPos);
-		m_pGameObjects[0]->SetPosition(pos);
-	}
+	m_ParticleEmmiter->Emit(1);
+	m_ParticleEmmiter->Update(delta);
 }
 
 void DemoScene::Draw()
 {
 	//m_FBO->Bind();
 	BaseScene::Draw();
+	m_ParticleRenderer->Draw(ActiveCamera, nullptr, nullptr, nullptr);
 	//m_FBO->Unbind();
 }
 
