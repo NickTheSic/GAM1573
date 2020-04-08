@@ -91,12 +91,11 @@ public:
 	Mesh* GetMesh() { return m_pMesh; }
 
     mat4 GetMatrix() { 
-        ///IDK Why I used pointers but I did
-       mat4 matrix = m_ObjectMatrix;
+        TODO("Fix");
         if (m_Parent!= nullptr)
         {
             //TODO Verify this works properly
-          return ((matrix) * (m_Parent->GetMatrix()));
+          return (m_ObjectMatrix * (m_Parent->GetMatrix()));
         }
         return m_ObjectMatrix; 
     }
