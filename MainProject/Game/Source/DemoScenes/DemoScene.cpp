@@ -2,10 +2,14 @@
 #include "DemoScene.h"
 #include "Base/ResourceManager.h"
 #include "GameObjects/Camera.h"
+#include "GameObjects/GameObject.h"
 #include "Game.h"
 
 #include "Particle System/ParticleEmmiter.h"
 #include "Particle System/ParticleRenderer.h"
+
+#include "Animation/TweenFuncs.h"
+#include "TweenObject.h"
 
 DemoScene::DemoScene()
 {
@@ -31,6 +35,8 @@ void DemoScene::Init(Game* game, ResourceManager* pResourceManager, bool active)
 	Mesh* mesh = pResourceManager->GetMesh("Box");
 
 	GameObject* Go1 = new GameObject(this, "Parent", vec3(0, 10, 0), vec3(0), vec3(1), mesh, mat);
+	Go1->m_TweenObj = new TweenObject(10.0f,-5.0f,2.0f, &Go1->GetPositionPointer()->y);
+	Go1->m_TweenObj->m_TweenFunc = &TweenFunc_ElasticEaseOut;
 
 	GameObject* Go2 = new GameObject(this, "Child", vec3(2, 5, 0), vec3(0), vec3(1), mesh, mat);
 	Go2->SetParent(Go1);

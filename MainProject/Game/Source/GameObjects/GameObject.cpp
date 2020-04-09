@@ -8,6 +8,7 @@
 #include "Base/ObjectPool.h"
 #include "GameObjects/Camera.h"
 #include "GameObjects/GameObject.h"
+#include "DemoScenes/TweenObject.h"
 
 using namespace fw;
 
@@ -34,6 +35,7 @@ GameObject::GameObject(BaseScene* pScene, std::string name, vec3 pos, vec3 rot, 
 GameObject::~GameObject()
 {
     SafeDelete(m_pPhysicsBody);
+    SafeDelete(m_TweenObj);
 }
 
 void GameObject::SetMaterial(Material* mat)
@@ -55,6 +57,15 @@ void GameObject::Update(float deltaTime)
     }
 
     m_ObjectMatrix.CreateSRT(m_Scale, m_Rotation, m_Position);
+
+    if (m_TweenObj != nullptr)
+    {
+        if (!m_TweenObj->TweenEnded())
+        {
+            m_TweenObj->Update(deltaTime);
+        }
+    }
+
 }
 
 void GameObject::Draw(Camera* pCamera, Light* pLight)
@@ -97,10 +108,6 @@ void GameObject::OnEvent(fw::Event* pEvent)
     //If input event then play tween
     if (fw::InputEvent* ie = dynamic_cast<fw::InputEvent*>(pEvent))
     {
-        if (TweenFunc != nullptr)
-        {
-            //TweenFunc();
-        }
     }
 
 }

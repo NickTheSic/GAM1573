@@ -10,7 +10,7 @@ template <class t> class ObjectPool;
 class GameObjectPool;
 struct Light;
 
-//typedef void (*OnHit)(class GameObject* objectA, class GameObject* objectB);
+class TweenObject;
 
 class GameObject
 {
@@ -20,7 +20,6 @@ protected:
 	Material* m_pMaterial;
     fw::IPhysicsBody* m_pPhysicsBody;
     ObjectPool<GameObject*>* m_OwningPool = nullptr;
-    //GameObjectPool* m_OwningPool = nullptr;
 
     vec3 m_Position;
     vec3 m_Rotation;
@@ -30,8 +29,6 @@ protected:
     vec3 m_InitialRotation;
     vec3 m_InitialScale;
 
-    //OnHit m_OnHit = 0;
-
     GameObject* m_Parent = nullptr;
 
     mat4 m_ObjectMatrix;
@@ -40,13 +37,12 @@ protected:
 
     bool bIsActive;
 
-    TweenFunction TweenFunc = nullptr;
-
 public:
     GameObject(BaseScene* pScene, std::string name, vec3 pos, vec3 rot, vec3 scale, Mesh* pMesh, Material* pMaterial);
     virtual ~GameObject();
 
     vec3 GetPosition() { return m_Position; }
+    vec3* GetPositionPointer() { return &m_Position; }
     vec3 GetRotation() { return m_Rotation; }
     vec3 GetScale() { return m_Scale; }
     //float GetRadius() { return m_Radius; }
@@ -104,6 +100,9 @@ public:
 
     void SetParent(GameObject* parent) { m_Parent = parent; }
     void UnsetParent() { m_Parent = nullptr; }
+
+    TweenObject* m_TweenObj = nullptr; TODO("Making public since lazy");
+
 };
 
 #endif //__GameObject_H__
