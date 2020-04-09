@@ -140,15 +140,15 @@ void Game::Init()
     LoadObjectLoadedScene("Data/3D/sphere.obj", "Loaded Sphere");
     //LoadObjectLoadedScene("Data/3D/Stat.obj", "Loaded Statue");
 
-	BaseScene* sortGame = new SortingScene();
-	sortGame->Init(this, m_ResourceManager, false);
-	m_Scenes["Sorting Game"] = sortGame;
-	m_SceneNames.push_back("Sorting Game");
-
 	DemoScene* Demoscene = new DemoScene();
 	Demoscene->Init(this, m_ResourceManager, true);
 	m_Scenes["Demo Scene"] = Demoscene;
 	m_SceneNames.push_back("Demo Scene");
+
+	BaseScene* sortGame = new SortingScene();
+	sortGame->Init(this, m_ResourceManager, false);
+	m_Scenes["Sorting Game"] = sortGame;
+	m_SceneNames.push_back("Sorting Game");
 
     m_nSceneNumber = (int)m_Scenes.size() - 1;
 

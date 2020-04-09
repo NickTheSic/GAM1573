@@ -10,16 +10,11 @@ SortingPlayer::SortingPlayer(BaseScene* pScene, Mesh* pMesh, Material* pMaterial
 	CreatePhysicsBody(true);
 	m_pPhysicsBody->CreateBox(1, false);
 
-	//WeldedObject = new GameObject(pScene, "WeldedOBJ", vec2(m_Position.x, m_Position.y + 2.0f), vec3(25), 0.4, pMesh, pMaterial);
-	//WeldedObject->CreatePhysicsBody(false);
-	//WeldedObject->GetPhysicsBody()->CreateCircle(1, false);
-	//
-	//pScene->GetPhysicsWorld()->CreateWeldJoint(this->GetPhysicsBody(), WeldedObject->GetPhysicsBody(), WeldedObject->GetPosition() - m_Position);
 }
 
 SortingPlayer::~SortingPlayer()
 {
-	//delete WeldedObject;
+
 }
 
 void SortingPlayer::Update(float delta)

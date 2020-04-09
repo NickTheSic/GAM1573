@@ -13,7 +13,9 @@ varying vec3 v_WorldSpacePosition;
 void main()
 {
     vec4 material = texture2D( u_Texture, v_UV );
+	//vec3 normal = normalize(v_Normal * v_WorldSpacePosition);
 	vec3 normal = normalize(v_Normal);
+	//normal *= normalize(v_WorldSpacePosition);
 
 	vec3 dirToLight = u_LightPosition - v_WorldSpacePosition;
 	float dist = length(dirToLight);

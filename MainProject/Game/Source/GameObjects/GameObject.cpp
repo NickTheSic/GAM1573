@@ -51,9 +51,24 @@ void GameObject::Update(float deltaTime)
 
     if (m_pPhysicsBody != nullptr)
     {
-        vec3 bodyPos = m_pPhysicsBody->GetPosition();
-        m_Position = bodyPos;
-        m_Rotation = m_pPhysicsBody->GetRotation();
+        if (m_TweenObj != nullptr)
+        {
+            if (!m_TweenObj->TweenEnded())
+            {
+            }
+            else
+            {
+                vec3 bodyPos = m_pPhysicsBody->GetPosition();
+                m_Position = bodyPos;
+                m_Rotation = m_pPhysicsBody->GetRotation();
+            }
+        }
+        else
+        {
+            vec3 bodyPos = m_pPhysicsBody->GetPosition();
+            m_Position = bodyPos;
+            m_Rotation = m_pPhysicsBody->GetRotation();
+        }
     }
 
     m_ObjectMatrix.CreateSRT(m_Scale, m_Rotation, m_Position);

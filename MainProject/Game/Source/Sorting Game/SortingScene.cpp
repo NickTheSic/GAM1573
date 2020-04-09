@@ -9,6 +9,8 @@
 #include "SpikeBlocks.h"
 #include "GameObjects/PlayerController.h"
 #include "FallingObject.h"
+#include "DemoScenes/TweenObject.h"
+#include "Animation/TweenFuncs.h"
 
 SortingScene::SortingScene()
 {
@@ -85,6 +87,9 @@ void SortingScene::Init(Game* game, ResourceManager* pResourceManager, bool acti
 	GameObject* playerBarrier = new GameObject(this, "Player Barrier", vec2( 0, 13), vec3(0), 1,
 		m_pGame->GetResourceManager()->GetMesh("Box"), mats[0]);
 	playerBarrier->CreatePhysicsBody(false);
+
+	m_pPlayer->m_TweenObj = new TweenObject(0.0f, 15.0f, 2.0f, &m_pPlayer->GetPositionPointer()->y);
+	m_pPlayer->m_TweenObj->SetTweenFunction( TweenFunc_ElasticEaseOut );
 
 	m_pPhysicsWorld->CreatePrismaticJoint(sPlayer->GetPhysicsBody(), 
 		playerBarrier->GetPhysicsBody(), vec2(0, 13),vec2(1, 0));

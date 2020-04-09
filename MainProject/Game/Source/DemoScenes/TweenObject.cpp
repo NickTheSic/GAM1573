@@ -39,7 +39,7 @@ void TweenObject::Update(float delta)
 	m_ElapsedTime += delta;
 	if (m_ModifiedValue != nullptr && m_TweenFunc != nullptr)
 	{
-		(*m_ModifiedValue) = m_TweenFunc(m_StartValue, m_EndTime, m_ElapsedTime, m_EndTime);
+		(*m_ModifiedValue) = m_TweenFunc(m_StartValue, m_EndValue, m_ElapsedTime, m_EndTime);
 	}
 }
 
