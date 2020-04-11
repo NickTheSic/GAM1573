@@ -18,6 +18,7 @@ public:
 
 	void Init(Game* game, ResourceManager* pResourceManager, bool active = true) override;
 	void Update(float delta) override;
+	void Draw() override;
 	void Reset() override;
 
 	void ShootBall();
@@ -28,6 +29,8 @@ public:
 	void IncreaseDeathCount() { DeadBalls++; };
 
 protected:
+	GameObject* m_HUDBallsRemainingReference;
+
 
 	PlayerController* m_pController;
 

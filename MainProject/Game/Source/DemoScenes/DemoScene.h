@@ -20,5 +20,7 @@ public:
 protected:
 	ParticleRenderer* m_ParticleRenderer;
 	ParticleEmmiter*  m_ParticleEmmiter;
+
+	GameObject* DrawOnHUDTest;
 };
 

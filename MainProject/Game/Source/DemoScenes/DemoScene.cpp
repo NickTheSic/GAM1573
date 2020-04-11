@@ -18,6 +18,8 @@ DemoScene::DemoScene()
 
 DemoScene::~DemoScene()
 {
+	delete DrawOnHUDTest;
+	//delete m_HUDCamera;
 	delete m_ParticleRenderer;
 	delete m_ParticleEmmiter;
 }
@@ -29,10 +31,15 @@ void DemoScene::Init(Game* game, ResourceManager* pResourceManager, bool active)
 	ActiveCamera = new Camera(this, vec3(0, 10, -10), 100, 1.0);
 	ActiveCamera->SetLookAtView(vec3(0, 10, 0));
 
+	m_HUDCamera = new Camera(this, vec3(0, 0, -10));
+	m_HUDCamera->SetOrthographicProjection(-3.0f, 3.0f, -3.0f, 3.0f);
+
 	//m_FBO = new fw::FBODefinition(width, height, 1, 100, true);
 
 	Material* mat = pResourceManager->GetMaterial("RedMat");
 	Mesh* mesh = pResourceManager->GetMesh("Box");
+
+	DrawOnHUDTest = new GameObject(this, "HUD Test", vec3(-1,1,0), vec3(0), vec3(1), mesh, mat);
 
 	GameObject* Go1 = new GameObject(this, "Parent", vec3(0, 10, 0), vec3(0), vec3(1), mesh, mat);
 	Go1->m_TweenObj = new TweenObject(10.0f,-5.0f,2.0f, &Go1->GetPositionPointer()->y);
@@ -62,7 +69,9 @@ void DemoScene::Draw()
 {
 	//m_FBO->Bind();
 	BaseScene::Draw();
-	m_ParticleRenderer->Draw(ActiveCamera, nullptr, nullptr, nullptr);
+	
+	DrawOnHUDTest->Draw(m_HUDCamera, m_Light);
+	m_ParticleRenderer->Draw(m_HUDCamera, nullptr, nullptr, nullptr);
 	//m_FBO->Unbind();
 }
 

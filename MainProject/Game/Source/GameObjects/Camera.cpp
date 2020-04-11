@@ -81,3 +81,8 @@ void Camera::SetFollowObject(GameObject* followObj)
     if (followObj != nullptr)
         m_FollowObject = followObj;
 }
+
+void Camera::SetOrthographicProjection(float left, float right, float bottom, float top, float nearz, float farz)
+{
+    m_ProjectionMatrix.CreateOrtho(left, right, bottom, top, nearz, farz);
+}

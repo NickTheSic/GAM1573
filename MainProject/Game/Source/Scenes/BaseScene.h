@@ -50,6 +50,7 @@ protected:
     fw::FBODefinition* m_FBO;
 
 	Camera* ActiveCamera;
+    Camera* m_HUDCamera = nullptr; //Only active if we want HUD
 
     Light* m_Light = nullptr;
 

@@ -27,6 +27,7 @@ SortingScene::~SortingScene()
 {
 	m_FallingObjects.ClearPool();
 	delete m_pController;
+	delete m_HUDBallsRemainingReference;
 }
 
 void SortingScene::OnEvent(fw::Event* pEvent)
@@ -53,6 +54,9 @@ void SortingScene::Init(Game* game, ResourceManager* pResourceManager, bool acti
 
 	ActiveCamera = new Camera(this, vec3(0, 10, -10), 100, 1.0);
 	ActiveCamera->SetLookAtView(vec3(0, 10, 0));
+
+	m_HUDCamera = new Camera(this, vec3(0, 0, -10));
+	m_HUDCamera->SetOrthographicProjection(-50,50,-50,50);
 
 	m_pPhysicsWorld = new fw::PhysicsWorld2D(pResourceManager->GetShader("DebugDraw"), game->GetFramework());
 
@@ -130,6 +134,18 @@ void SortingScene::Update(float delta)
 	ImGui::Text("Prismatic and revolute joint\nSensors, Object pooling objects\nCollision Filtering");
 	ImGui::End();
 
+}
+
+void SortingScene::Draw()
+{
+	BaseScene::Draw();
+
+	//Display the balls remaining in a hud like camera
+	for (int i = 0; i < m_FallingObjects.PoolSize(); i++)
+	{
+		m_HUDBallsRemainingReference->SetPosition(vec3((i * 2) - 20, 40 + (i % 2), 0));
+		m_HUDBallsRemainingReference->Draw(m_HUDCamera, m_Light);
+	}
 }
 
 void SortingScene::Reset()
@@ -229,6 +245,8 @@ void SortingScene::PopulateFallingPool()
 
 		m_FallingObjects.ReturnObjectToPool(nGO);
 	}
+
+	m_HUDBallsRemainingReference = new GameObject(this, "HUdRef", 0, 0, 1, m_pGame->GetResourceManager()->GetMesh("Data/3D/sphere.obj"), mats[1]);
 }
 
 void SortingScene::CreateMainSensorBlocks()

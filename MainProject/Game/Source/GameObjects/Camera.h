@@ -32,6 +32,8 @@ public:
 
     void SetLookAtView(vec3& view) { m_LookAt = view; }
 
+    void SetOrthographicProjection(float left, float right, float bottom, float top, float nearz = 0.01f, float farz = 100.0f);
+
     inline mat4 GetViewMatrix() { return m_ViewMatrix; }
     inline mat4 GetProjectionMatrix() { return m_ProjectionMatrix; }
 };

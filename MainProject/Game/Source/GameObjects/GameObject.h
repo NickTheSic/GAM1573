@@ -47,7 +47,7 @@ public:
     vec3 GetScale() { return m_Scale; }
     //float GetRadius() { return m_Radius; }
 
-    void SetPosition(vec3 pos) { m_Position = pos; }
+    void SetPosition(vec3 pos) { m_Position = pos; m_ObjectMatrix.CreateTranslation(pos); }
     void SetRotation(vec3 rot) { m_Rotation = rot; }
     void SetScale(vec3 scale) { m_Scale = scale; }
 

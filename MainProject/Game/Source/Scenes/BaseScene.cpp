@@ -29,6 +29,8 @@ BaseScene::~BaseScene()
 
 	SafeDelete(m_Light);
 
+	SafeDelete(m_HUDCamera);
+
 	SafeDelete(ActiveCamera);
 
 	//delete m_FBO;
