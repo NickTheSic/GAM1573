@@ -34,7 +34,7 @@ protected:
 
 	PlayerController* m_pController;
 
-    fw::SoundObject* m_SFX;
+    fw::SoundObject* m_SFX[3];
 
 	Player* m_pPlayer = nullptr;
 	

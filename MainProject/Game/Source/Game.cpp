@@ -75,6 +75,8 @@ void Game::Init()
 
     m_pSoundPlayer = new SoundPlayer();
     m_ResourceManager->AddSound("SFX1", m_pSoundPlayer->LoadSound("Data/Wav/SFX1.wav"));
+	m_ResourceManager->AddSound("SFX2", m_pSoundPlayer->LoadSound("Data/Wav/sfx2.wav"));
+	m_ResourceManager->AddSound("SFX3", m_pSoundPlayer->LoadSound("Data/Wav/sfx3.wav"));
 
 #define RMADDT(Name, Path) m_ResourceManager->AddTexture(Name, new Texture(Path));
     // Load our textures.

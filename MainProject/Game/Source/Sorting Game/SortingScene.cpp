@@ -19,7 +19,7 @@ SortingScene::SortingScene()
 	m_pGame = nullptr;
 	ActiveCamera = nullptr;
 	SceneGLFlags = 0;
-	m_SFX = nullptr;
+	//m_SFX { };// = nullptr;
 	m_pController = nullptr;
 	mats[0] = mats[1] = mats[2] = nullptr;
 }
@@ -61,7 +61,9 @@ void SortingScene::Init(Game* game, ResourceManager* pResourceManager, bool acti
 
 	m_pPhysicsWorld = new fw::PhysicsWorld2D(pResourceManager->GetShader("DebugDraw"), game->GetFramework());
 
-    m_SFX = m_pGame->GetResourceManager()->GetSound("SFX1");
+    m_SFX[0] = m_pGame->GetResourceManager()->GetSound("SFX1");
+	m_SFX[1] = m_pGame->GetResourceManager()->GetSound("SFX2");
+	m_SFX[2] = m_pGame->GetResourceManager()->GetSound("SFX3");
 
 	mats[0] = pResourceManager->GetMaterial("RedMat");
 	mats[1] = pResourceManager->GetMaterial("BlueMat");
@@ -193,7 +195,13 @@ void SortingScene::ShootBall()
         
 		m_pGameObjects.push_back(nFO);
 
-        m_pGame->GetSoundPlayer()->PlaySound(m_SFX);
+		static int previousNum = -1;
+
+		int r = rand() % 3;
+		if (r == previousNum)
+			r = (1 + r) % 3; 
+		previousNum = r;
+        m_pGame->GetSoundPlayer()->PlaySound(m_SFX[r]);
 	}
 }
 
