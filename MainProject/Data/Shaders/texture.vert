@@ -27,5 +27,7 @@ void main()
 	gl_Position = clipPos;
     v_UV = a_UV;
 	v_WorldSpacePosition = worldPosition.xyz;
-	v_Normal = a_Normal;
+	//v_Normal = a_Normal;
+	v_Normal = (u_WorldMatrix * vec4(a_Normal, 0)).xyz;
+
 }
