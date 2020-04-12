@@ -34,7 +34,7 @@ protected:
 
 	PlayerController* m_pController;
 
-	const static int SOUNDS = 3; //IDK It wanted static
+	const static int SOUNDS = 3; //Had to make it static
     fw::SoundObject* m_SFX[SortingScene::SOUNDS];
 
 	Player* m_pPlayer = nullptr;
