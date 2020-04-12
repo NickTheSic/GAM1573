@@ -34,7 +34,8 @@ protected:
 
 	PlayerController* m_pController;
 
-    fw::SoundObject* m_SFX[3];
+	const static int SOUNDS = 3; //IDK It wanted static
+    fw::SoundObject* m_SFX[SortingScene::SOUNDS];
 
 	Player* m_pPlayer = nullptr;
 	

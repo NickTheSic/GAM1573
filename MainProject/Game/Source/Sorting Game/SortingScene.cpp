@@ -197,9 +197,9 @@ void SortingScene::ShootBall()
 
 		static int previousNum = -1;
 
-		int r = rand() % 3;
+		int r = rand() % SOUNDS;
 		if (r == previousNum)
-			r = (1 + r) % 3; 
+			r = (1 + r) % SOUNDS;
 		previousNum = r;
         m_pGame->GetSoundPlayer()->PlaySound(m_SFX[r]);
 	}
