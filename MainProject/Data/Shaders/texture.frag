@@ -45,9 +45,9 @@ void main()
 	float lightFull = light[0] + light[1] + light[2];
 
 	//diffusedist /= clamp(0.05*dist*dist, 0 , 1 ); //0.05 is a uniform
-	vec3 diffuseColor = material.rgb * lightFull;
+	//vec3 diffuseColor = material.rgb * lightFull;
 
-	//vec3 diffuseColor = material.rgb * (light[0] * u_LightColor[0]) * (light[1]* u_LightColor[1]) * (light[2]* u_LightColor[2]);
+	vec3 diffuseColor = material.rgb *( (light[0] * u_LightColor[0]) + (light[1]* u_LightColor[1]) + (light[2]* u_LightColor[2]));
 
     gl_FragColor = vec4(diffuseColor, material.a);
 	//gl_FragColor = vec4(v_Normal, 1);
