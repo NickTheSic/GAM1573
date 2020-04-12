@@ -69,7 +69,10 @@ void ParticleRenderer::Draw(Camera* pCamera, drawtransform* pDrawObject, Materia
     glDepthMask(GL_FALSE);
     glBlendFunc(GL_ONE, GL_ONE);
 
-    Mesh::Draw(pCamera, pDrawObject, pMaterial, light);
+    //Creating and deleting is innefficient but it is easy and I'm lazy
+    drawtransform* dt = new drawtransform;
+    Mesh::Draw(pCamera, dt, pMaterial, light);
+    delete dt;
 
     //Reset that GL Stuff
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
