@@ -131,6 +131,8 @@ void SortingScene::Update(float delta)
 {
 	BaseScene::Update(delta);
 
+	m_Light[2]->LightPosition = m_pPlayer->GetPosition();
+
 	int rayCheck = 0;
 	for (char sb = 0; sb < 3; sb++)
 	{
