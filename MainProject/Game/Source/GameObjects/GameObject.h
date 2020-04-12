@@ -60,7 +60,7 @@ public:
     IPhysicsBody* GetPhysicsBody() { return m_pPhysicsBody; }
 
     virtual void Update(float deltaTime);
-    virtual void Draw(Camera* pCamera, Light* pLight);
+    virtual void Draw(Camera* pCamera, std::vector<Light*> pLight);
 
     virtual void OnEvent(fw::Event* pEvent);
 

@@ -17,7 +17,7 @@ public:
     void AddParticle(Particle* p);
     void ClearRenderer();
 
-    virtual void Draw(Camera* pCamera, drawtransform* pDrawObject, Material* pMaterial, Light* light = nullptr) override;
+    virtual void Draw(Camera* pCamera, drawtransform* pDrawObject, Material* pMaterial, std::vector<Light*> light) override;
 };
 
 

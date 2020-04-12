@@ -52,7 +52,7 @@ protected:
 	Camera* ActiveCamera;
     Camera* m_HUDCamera = nullptr; //Only active if we want HUD
 
-    Light* m_Light = nullptr;
+    std::vector<Light*> m_Light;
 
     IPhysicsWorld* m_pPhysicsWorld = nullptr;
     void PhysicsDebugImGui();

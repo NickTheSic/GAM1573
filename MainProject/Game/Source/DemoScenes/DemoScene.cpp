@@ -72,7 +72,7 @@ void DemoScene::Draw()
 	BaseScene::Draw();
 	
 	DrawOnHUDTest->Draw(m_HUDCamera, m_Light);
-	m_ParticleRenderer->Draw(m_HUDCamera, nullptr, nullptr, nullptr);
+	m_ParticleRenderer->Draw(m_HUDCamera, nullptr, nullptr, m_Light);
 	//m_ParticleEmmiter->Draw(ActiveCamera, m_Light);
 	//m_FBO->Unbind();
 }

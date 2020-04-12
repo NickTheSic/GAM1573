@@ -27,7 +27,11 @@ BaseScene::~BaseScene()
 
     SafeDelete(m_pPhysicsWorld);
 
-	SafeDelete(m_Light);
+	for (Light* l : m_Light)
+	{
+		SafeDelete(l);
+	}
+	m_Light.clear();
 
 	SafeDelete(m_HUDCamera);
 
@@ -48,7 +52,16 @@ void BaseScene::Init(Game* game, ResourceManager* pResourceManager,bool active)
 	//m_FBO = new fw::FBODefinition(width, height, 1,100,true);
 
     if (ActiveCamera == nullptr) ActiveCamera = new Camera(this, vec3(0, 0, -5));
-	if (m_Light == nullptr) m_Light = new Light();
+	
+	if (m_Light.size() < 3)
+	{
+		int s = 3 - m_Light.size();
+		for (int i = 0; i < s; i++)
+		{
+			m_Light.push_back(new Light); //Add up to 3 lights since we will need them
+		}
+	}
+
 }
 
 void BaseScene::Draw()
@@ -87,11 +100,15 @@ void BaseScene::Update(float delta)
 		PhysicsDebugImGui();
     }
 
-	if (m_Light)
+	//if (m_Light.size() != 0)
 	{
 		ImGui::Begin("Light");
-		ImGui::DragFloat3("Pos", &m_Light->LightPosition[0], 0.2f);
-		ImGui::ColorEdit3("Color", &m_Light->Color[0]);
+
+		for (Light* light : m_Light)
+		{
+			ImGui::DragFloat3("Pos", &light->LightPosition[0], 0.2f);
+			//ImGui::ColorEdit3("Color", &light->Color[0]);
+		}
 		ImGui::End();
 	}
 

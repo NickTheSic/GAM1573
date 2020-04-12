@@ -25,7 +25,7 @@ public:
 
     void Init(VertexFormat* pVerts, int numVerts, unsigned int* pIndices, int numIndices, GLenum primitiveType, GLenum usage);
     void Init(VertexFormat* pVerts, unsigned int numVerts, GLenum primitiveType);
-    virtual void Draw(Camera* pCamera, drawtransform* pDrawObject, Material* pMaterial, Light* light = nullptr); //A void pointer since I changed some data.  Wanted to follow along with the teacher
+    virtual void Draw(Camera* pCamera, drawtransform* pDrawObject, Material* pMaterial, std::vector<Light*> light); 
 
     inline void SetUniformMatrix(GLuint program, const char* name, const mat4& matrix);
 

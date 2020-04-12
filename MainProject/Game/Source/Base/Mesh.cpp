@@ -56,7 +56,7 @@ void Mesh::Init(VertexFormat* pVerts, unsigned int numVerts, GLenum primitiveTyp
     Init( pVerts, numVerts, nullptr, 0, primitiveType, GL_STATIC_DRAW );
 }
 
-void Mesh::Draw(Camera* pCamera, drawtransform* pDrawObject, Material* pMaterial, Light* light)
+void Mesh::Draw(Camera* pCamera, drawtransform* pDrawObject, Material* pMaterial, std::vector<Light*> light)
 {
     assert( m_PrimitiveType != -1 );
     assert( m_NumVerts != 0 );
@@ -120,18 +120,42 @@ void Mesh::Draw(Camera* pCamera, drawtransform* pDrawObject, Material* pMaterial
         glEnableVertexAttribArray(locNorm);
     }
 
-    if (light != nullptr)
+    if (light.size() != 0)
     {
-        GLint locLightCol = glGetUniformLocation(Program, "u_LightColor");
-        if (locLightCol != -1)
+        auto MinVal = [](float val1, float val2)
         {
-            glUniform3fv(locLightCol, 1, &light->Color[0]);
-        }
+            float m = 0xffffffff;
+            float check = val1 < val2 ? val1 : val2;
+            m = check < m ? check : m;
+            return m;
+        };
 
-        GLint locLightPos = glGetUniformLocation(Program, "u_LightPosition");
-        if (locLightPos != -1)
+        for (int i = 0; i < min(3, light.size()); i++)
         {
-            glUniform3fv(locLightPos, 1, &light->LightPosition[0]);
+            float min = MinVal(light.size(), 3);
+            std::vector<vec3> positions;
+            std::vector<vec3> lightcols;
+            for (int i = 0; i < min; i++)
+            {
+                positions.push_back(light[i]->LightPosition);
+                //positions.push_back(light[i]->LightPosition.y);
+                //positions.push_back(light[i]->LightPosition.z);
+                //lightcols.push_back(light[i]->Color.x);
+                //lightcols.push_back(light[i]->Color.y);
+                lightcols.push_back(light[i]->Color);
+            }
+
+            GLint locLightCol = glGetUniformLocation(Program, "u_LightColor");
+            if (locLightCol != -1)
+            {
+                glUniform3fv(locLightCol, min, &lightcols[0].x);
+            }
+
+            GLint locLightPos = glGetUniformLocation(Program, "u_LightPosition");
+            if (locLightPos != -1)
+            {
+                glUniform3fv(locLightPos, min, &positions[0].x);
+            }
         }
     }
 

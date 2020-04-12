@@ -57,7 +57,7 @@ void ParticleRenderer::ClearRenderer()
     m_Vertices.clear();
 }
 
-void ParticleRenderer::Draw(Camera* pCamera, drawtransform* pDrawObject, Material* pMaterial, Light* light)
+void ParticleRenderer::Draw(Camera* pCamera, drawtransform* pDrawObject, Material* pMaterial, std::vector<Light*> light)
 {
     if (m_Vertices.size() == 0) return;
 

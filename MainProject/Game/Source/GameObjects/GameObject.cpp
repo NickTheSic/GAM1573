@@ -88,7 +88,7 @@ void GameObject::Update(float deltaTime)
 
 }
 
-void GameObject::Draw(Camera* pCamera, Light* pLight)
+void GameObject::Draw(Camera* pCamera, std::vector<Light*> pLight)
 {
     if (m_pMesh != 0)
     {

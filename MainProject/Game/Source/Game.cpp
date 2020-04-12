@@ -107,43 +107,43 @@ void Game::Init()
 	m_ResourceManager->AddMaterial("Concrete", new Material(textShader, m_ResourceManager->GetTexture("Concrete")));
 	m_ResourceManager->AddMaterial("Spikes", new Material(textShader, m_ResourceManager->GetTexture("Spikes")));
 
-	PhysicsScene* m_pPhysicsScene = new PhysicsScene;
-	m_pPhysicsScene->Init(this, m_ResourceManager, false);
-	CubeScene* m_pCubeScene = new CubeScene;
-	m_pCubeScene->Init(this, m_ResourceManager, false);
-	WaterScene* m_WaterScene = new WaterScene;
-	m_WaterScene->Init(this, m_ResourceManager, false);
-
-	m_Scenes["PhysicsScene"] = m_pPhysicsScene;
-	m_SceneNames.push_back("PhysicsScene");
-
-	m_Scenes["CubeScene"] = m_pCubeScene;
-	m_SceneNames.push_back("CubeScene");
-
-	m_Scenes["WaterScene"] = m_WaterScene;
-	m_SceneNames.push_back("WaterScene");
+	//PhysicsScene* m_pPhysicsScene = new PhysicsScene;
+	//m_pPhysicsScene->Init(this, m_ResourceManager, false);
+	//CubeScene* m_pCubeScene = new CubeScene;
+	//m_pCubeScene->Init(this, m_ResourceManager, false);
+	//WaterScene* m_WaterScene = new WaterScene;
+	//m_WaterScene->Init(this, m_ResourceManager, false);
+	//
+	//m_Scenes["PhysicsScene"] = m_pPhysicsScene;
+	//m_SceneNames.push_back("PhysicsScene");
+	//
+	//m_Scenes["CubeScene"] = m_pCubeScene;
+	//m_SceneNames.push_back("CubeScene");
+	//
+	//m_Scenes["WaterScene"] = m_WaterScene;
+	//m_SceneNames.push_back("WaterScene");
 	
-    BaseScene* pStackScene = new BoxStacking();
-    pStackScene->Init(this, m_ResourceManager, false);
-    m_Scenes["StackingScene"] = pStackScene;
-    m_SceneNames.push_back("StackingScene");
+    //BaseScene* pStackScene = new BoxStacking();
+    //pStackScene->Init(this, m_ResourceManager, false);
+    //m_Scenes["StackingScene"] = pStackScene;
+    //m_SceneNames.push_back("StackingScene");
 
 #if ASYNC
     m_Futures.push_back(std::async(std::launch::async, &Game::LoadJsonLoadedScene, this, "Data/JSON/SimpleB2D.json", "Loaded Simple Scene", 4));
     m_Futures.push_back(std::async(std::launch::async, &Game::LoadJsonLoadedScene, this, "Data/JSON/SlopesB2D.json", "Loaded Slope Scene", 0));
 
 #else
-	LoadJsonLoadedScene("Data/JSON/SimpleB2D.json", "Loaded SimpleB2D Scene", 2);
-	LoadJsonLoadedScene("Data/JSON/SlopesB2D.json", "Loaded SlopesB2D Scene", 2);
+	//LoadJsonLoadedScene("Data/JSON/SimpleB2D.json", "Loaded SimpleB2D Scene", 2);
+	//LoadJsonLoadedScene("Data/JSON/SlopesB2D.json", "Loaded SlopesB2D Scene", 2);
 #endif
     LoadObjectLoadedScene("Data/3D/cube.obj", "Loaded Cube");
     LoadObjectLoadedScene("Data/3D/sphere.obj", "Loaded Sphere");
     //LoadObjectLoadedScene("Data/3D/Stat.obj", "Loaded Statue");
 
-	DemoScene* Demoscene = new DemoScene();
-	Demoscene->Init(this, m_ResourceManager, true);
-	m_Scenes["Demo Scene"] = Demoscene;
-	m_SceneNames.push_back("Demo Scene");
+	//DemoScene* Demoscene = new DemoScene();
+	//Demoscene->Init(this, m_ResourceManager, true);
+	//m_Scenes["Demo Scene"] = Demoscene;
+	//m_SceneNames.push_back("Demo Scene");
 
 	BaseScene* sortGame = new SortingScene();
 	sortGame->Init(this, m_ResourceManager, false);

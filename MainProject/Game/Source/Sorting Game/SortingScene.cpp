@@ -11,6 +11,7 @@
 #include "FallingObject.h"
 #include "DemoScenes/TweenObject.h"
 #include "Animation/TweenFuncs.h"
+#include "Base/Light.h"
 
 SortingScene::SortingScene()
 {
@@ -102,7 +103,22 @@ void SortingScene::Init(Game* game, ResourceManager* pResourceManager, bool acti
 
 	CreateMainSensorBlocks();
 	SetSceneGLFlags(2);
+
+	Light* light1 = new Light;
+	light1->Color = vec3(1, 0, 0);
+	light1->LightPosition = vec3(-2, 4, -2);
+
+	Light* light2 = new Light;
+	light2->Color = vec3(0, 1, 0);
+	light2->LightPosition = vec3(2, -4, -2);
+
+	m_Light.push_back(light1);
+	m_Light.push_back(light2);
+
 	BaseScene::Init(game, pResourceManager, active);
+
+	fw::PhysicsWorld2D* pWorld = static_cast<fw::PhysicsWorld2D*>(m_pPhysicsWorld);
+	pWorld->SetDoesDebug(false);
 }
 
 void SortingScene::Update(float delta)
