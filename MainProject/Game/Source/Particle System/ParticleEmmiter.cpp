@@ -57,6 +57,10 @@ void ParticleEmmiter::Update(float delta)
     }
 }
 
-void ParticleEmmiter::Draw()
+void ParticleEmmiter::Draw(Camera* pCamera, Light* light)
 {
+   // for (int i = 0; i < m_ActiveParticles.size(); i++)
+   //     m_pRenderer->Draw(pCamera, m_ActiveParticles[i], nullptr, light);
+
+    //m_pRenderer->Draw(pCamera, &m_ActiveParticles, material, light);
 }

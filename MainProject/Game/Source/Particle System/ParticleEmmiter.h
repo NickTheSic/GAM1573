@@ -3,6 +3,11 @@
 class Particle;
 class ParticleRenderer;
 
+class Camera;
+struct Light;
+
+class Material;
+
 class ParticleEmmiter
 {
 protected:
@@ -19,7 +24,9 @@ public:
     void Emit(int num);
     void Update(float delta);
 
-    void Draw();
+    void Draw(Camera* pCamera, Light* light = nullptr);
+
+    Material* material;
 
 };
 

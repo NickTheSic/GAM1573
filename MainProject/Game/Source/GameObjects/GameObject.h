@@ -1,5 +1,6 @@
 #ifndef __GameObject_H__
 #define __GameObject_H__
+#include "Base/drawtransform.h"
 
 class Mesh;
 class BaseScene;
@@ -12,7 +13,7 @@ struct Light;
 
 class TweenObject;
 
-class GameObject
+class GameObject : public drawtransform
 {
 protected:
     BaseScene* m_pScene;
@@ -45,6 +46,8 @@ public:
     vec3* GetPositionPointer() { return &m_Position; }
     vec3 GetRotation() { return m_Rotation; }
     vec3 GetScale() { return m_Scale; }
+
+    virtual mat4 GetMartix();
     //float GetRadius() { return m_Radius; }
 
     void SetPosition(vec3 pos) { m_Position = pos; m_ObjectMatrix.CreateTranslation(pos); }
@@ -102,6 +105,12 @@ public:
     void UnsetParent() { m_Parent = nullptr; }
 
     TweenObject* m_TweenObj = nullptr; TODO("Making public since lazy");
+
+    static GameObject* StaticClass()
+    {
+        //I feel like I used this in unreal and I want to do something with this for some reason
+        return &GameObject(nullptr, "", 0, 0, 0, nullptr, nullptr);
+    }
 
 };
 

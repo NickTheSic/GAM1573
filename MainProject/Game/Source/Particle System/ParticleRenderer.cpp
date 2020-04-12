@@ -2,6 +2,7 @@
 
 #include "ParticleRenderer.h"
 #include "Particle.h"
+#include "Base/drawtransform.h"
 
 ParticleRenderer::ParticleRenderer(int maxParticles)
     : Mesh()
@@ -56,7 +57,7 @@ void ParticleRenderer::ClearRenderer()
     m_Vertices.clear();
 }
 
-void ParticleRenderer::Draw(Camera* pCamera, void* pDrawObject, Material* pMaterial, Light* light)
+void ParticleRenderer::Draw(Camera* pCamera, drawtransform* pDrawObject, Material* pMaterial, Light* light)
 {
     if (m_Vertices.size() == 0) return;
 

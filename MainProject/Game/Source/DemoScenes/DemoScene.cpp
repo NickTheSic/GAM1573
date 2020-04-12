@@ -53,6 +53,7 @@ void DemoScene::Init(Game* game, ResourceManager* pResourceManager, bool active)
 
 	m_ParticleRenderer = new ParticleRenderer(MaxParticles);
 	m_ParticleEmmiter  = new ParticleEmmiter(m_ParticleRenderer);
+	m_ParticleEmmiter->material = mat;
 
 }
 
@@ -72,6 +73,7 @@ void DemoScene::Draw()
 	
 	DrawOnHUDTest->Draw(m_HUDCamera, m_Light);
 	m_ParticleRenderer->Draw(m_HUDCamera, nullptr, nullptr, nullptr);
+	//m_ParticleEmmiter->Draw(ActiveCamera, m_Light);
 	//m_FBO->Unbind();
 }
 

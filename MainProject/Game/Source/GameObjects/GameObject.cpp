@@ -38,6 +38,11 @@ GameObject::~GameObject()
     SafeDelete(m_TweenObj);
 }
 
+mat4 GameObject::GetMartix()
+{
+	return m_ObjectMatrix;
+}
+
 void GameObject::SetMaterial(Material* mat)
 {
     m_pMaterial = mat;

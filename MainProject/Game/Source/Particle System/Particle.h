@@ -1,6 +1,7 @@
 #pragma once
+#include "Base/drawtransform.h"
 
-class Particle
+class Particle : public drawtransform
 {
 public:
 
@@ -21,6 +22,11 @@ public:
 		m_Color = col;
 		m_Velocity = vel;
 	}
+
+	virtual mat4 GetMartix();
+	std::string GetName() { return "Particle"; }
+
+	static Particle* StaticClass() { return &Particle(); }
 
 };
 

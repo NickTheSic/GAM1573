@@ -7,6 +7,9 @@
 #include "GameObjects/GameObject.h"
 #include "GameObjects/WaterPlane.h"
 #include "Base/Material.h"
+#include "Particle System/Particle.h"
+#include "drawtransform.h"
+#include <typeinfo>
 
 using namespace fw;
 
@@ -53,13 +56,32 @@ void Mesh::Init(VertexFormat* pVerts, unsigned int numVerts, GLenum primitiveTyp
     Init( pVerts, numVerts, nullptr, 0, primitiveType, GL_STATIC_DRAW );
 }
 
-void Mesh::Draw(Camera* pCamera, void* pDrawObject, Material* pMaterial, Light* light)
+void Mesh::Draw(Camera* pCamera, drawtransform* pDrawObject, Material* pMaterial, Light* light)
 {
     assert( m_PrimitiveType != -1 );
     assert( m_NumVerts != 0 );
 
     if (pDrawObject == nullptr) { OutputMessage("Draw object was null\n"); return; }
-    GameObject* pObject = static_cast<GameObject*>(pDrawObject);
+
+    mat4 objMatrix;
+    objMatrix = pDrawObject->GetMartix();
+
+    //GameObject* pObject = nullptr;
+    //
+    //if (typeid(pDrawObject) == typeid(GameObject::StaticClass()))
+    //{
+    //    pObject = static_cast<GameObject*>(pDrawObject);
+    //    objMatrix = pObject->GetMatrix();
+    //}
+    //
+    //Particle* pParticle = nullptr;
+    //
+    //if (typeid(pDrawObject) == typeid(Particle::StaticClass()))
+    //{
+    //    pParticle = static_cast<Particle*>(pDrawObject);
+    //
+    //    objMatrix.CreateSRT(pParticle->m_Size, 0, pParticle->m_Pos);
+    //}
     
     // Setup attributes.
     glBindBuffer( GL_ARRAY_BUFFER, m_VBO );
@@ -116,24 +138,24 @@ void Mesh::Draw(Camera* pCamera, void* pDrawObject, Material* pMaterial, Light* 
     // Enable shader and setup uniforms.
     glUseProgram( Program );
 
-    SetUniformMatrix(Program, "u_WorldMatrix", pObject->GetMatrix());
+    SetUniformMatrix(Program, "u_WorldMatrix", objMatrix/*pObject->GetMatrix()*/);
 
     SetUniformMatrix(Program, "u_ViewMatrix", pCamera->GetViewMatrix());
 
     SetUniformMatrix(Program, "u_ProjectionMatrix", pCamera->GetProjectionMatrix());
     
-    //if (pDrawObject->GetName() == "WaterPlane")
-    //{
-    //    WaterPlane* pWP = static_cast<WaterPlane*>(pDrawObject);
-    //    SetUniform1f(Program, "u_Amplitude", pWP->GetAmplitude()); 
-    //    SetUniform1f(Program, "u_RippleSpeed", pWP->GetRippleSpeed());
-    //}
-
-    if (WaterPlane* pWP = dynamic_cast<WaterPlane*>(pObject))
+    if (pDrawObject->GetName() == "WaterPlane")
     {
-        SetUniform1f(Program, "u_Amplitude", pWP->GetAmplitude());
+        WaterPlane* pWP = static_cast<WaterPlane*>(pDrawObject);
+        SetUniform1f(Program, "u_Amplitude", pWP->GetAmplitude()); 
         SetUniform1f(Program, "u_RippleSpeed", pWP->GetRippleSpeed());
     }
+
+    //if (WaterPlane* pWP = dynamic_cast<WaterPlane*>(pObject))
+    //{
+    //    SetUniform1f(Program, "u_Amplitude", pWP->GetAmplitude());
+    //    SetUniform1f(Program, "u_RippleSpeed", pWP->GetRippleSpeed());
+    //}
 
     SetUniform1f(Program, "u_Time", (float)fw::GetSystemTimeSinceGameStart());
 
