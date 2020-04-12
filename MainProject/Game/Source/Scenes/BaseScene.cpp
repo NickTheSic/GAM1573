@@ -100,18 +100,13 @@ void BaseScene::Update(float delta)
 		PhysicsDebugImGui();
     }
 
-	//if (m_Light.size() != 0)
-	{
 		ImGui::Begin("Light");
-
-		for (Light* light : m_Light)
+		for (int i = 0; i < m_Light.size(); i++)
 		{
-			ImGui::DragFloat3("Pos", &light->LightPosition[0], 0.2f);
-			//ImGui::ColorEdit3("Color", &light->Color[0]);
+			ImGui::DragFloat3("Pos" + i, &m_Light[i]->LightPosition[0], 0.2f);
+			ImGui::ColorEdit3("Color"+i, &m_Light[i]->Color[0]);
 		}
 		ImGui::End();
-	}
-
 }
 
 void BaseScene::Reset()

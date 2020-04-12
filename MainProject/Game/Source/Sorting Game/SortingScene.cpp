@@ -110,10 +110,16 @@ void SortingScene::Init(Game* game, ResourceManager* pResourceManager, bool acti
 
 	Light* light2 = new Light;
 	light2->Color = vec3(0, 1, 0);
-	light2->LightPosition = vec3(2, -4, -2);
+	light2->LightPosition = vec3(8, -16, -5);
+
+
+	Light* light3 = new Light;
+	light3->Color = vec3(0.3, 0.5, 0);
+	light3->LightPosition = vec3(-8, 16, 5);
 
 	m_Light.push_back(light1);
 	m_Light.push_back(light2);
+	m_Light.push_back(light3);
 
 	BaseScene::Init(game, pResourceManager, active);
 
