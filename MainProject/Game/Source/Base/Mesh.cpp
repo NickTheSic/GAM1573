@@ -138,13 +138,22 @@ void Mesh::Draw(Camera* pCamera, drawtransform* pDrawObject, Material* pMaterial
             float rads[3] = {};
             for (int i = 0; i < min; i++)
             {
-                positions.push_back(light[i]->LightPosition);
-                //positions.push_back(light[i]->LightPosition.y);
-                //positions.push_back(light[i]->LightPosition.z);
-                //lightcols.push_back(light[i]->Color.x);
-                //lightcols.push_back(light[i]->Color.y);
-                lightcols.push_back(light[i]->Color);
-                rads[i] = light[i]->Radius;
+                if (light[i]->bIsActive)
+                {
+                    positions.push_back(light[i]->LightPosition);
+                    //positions.push_back(light[i]->LightPosition.y);
+                    //positions.push_back(light[i]->LightPosition.z);
+                    //lightcols.push_back(light[i]->Color.x);
+                    //lightcols.push_back(light[i]->Color.y);
+                    lightcols.push_back(light[i]->Color);
+                    rads[i] = light[i]->Radius;
+                }
+                else
+                {
+                    positions.push_back(-1000);
+                    lightcols.push_back(0);
+                    rads[i] = 0;
+                }
             }
 
             GLint locLightCol = glGetUniformLocation(Program, "u_LightColor");

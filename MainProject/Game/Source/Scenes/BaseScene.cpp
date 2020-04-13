@@ -106,6 +106,10 @@ void BaseScene::Update(float delta)
 			ImGui::DragFloat3("Pos" + i, &m_Light[i]->LightPosition[0], 0.2f);
 			ImGui::ColorEdit3("Color"+i, &m_Light[i]->Color[0]);
 			ImGui::DragFloat("Radius" + i, &m_Light[i]->Radius);
+			if (ImGui::Button("Active" + i))
+			{
+				m_Light[i]->bIsActive = !m_Light[i]->bIsActive;
+			}
 		}
 		ImGui::End();
 }
