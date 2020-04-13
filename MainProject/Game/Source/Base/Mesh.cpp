@@ -135,6 +135,7 @@ void Mesh::Draw(Camera* pCamera, drawtransform* pDrawObject, Material* pMaterial
             float min = MinVal(light.size(), 3);
             std::vector<vec3> positions;
             std::vector<vec3> lightcols;
+            float rads[3] = {};
             for (int i = 0; i < min; i++)
             {
                 positions.push_back(light[i]->LightPosition);
@@ -143,6 +144,7 @@ void Mesh::Draw(Camera* pCamera, drawtransform* pDrawObject, Material* pMaterial
                 //lightcols.push_back(light[i]->Color.x);
                 //lightcols.push_back(light[i]->Color.y);
                 lightcols.push_back(light[i]->Color);
+                rads[i] = light[i]->Radius;
             }
 
             GLint locLightCol = glGetUniformLocation(Program, "u_LightColor");
@@ -155,6 +157,12 @@ void Mesh::Draw(Camera* pCamera, drawtransform* pDrawObject, Material* pMaterial
             if (locLightPos != -1)
             {
                 glUniform3fv(locLightPos, min, &positions[0].x);
+            }
+
+            GLint u_LightRadius = glGetUniformLocation(Program, "u_LightRadius");
+            if (u_LightRadius != -1)
+            {
+                glUniform1fv(u_LightRadius, min, &rads[0]);
             }
         }
     }

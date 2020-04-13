@@ -69,6 +69,12 @@ void SortingScene::Init(Game* game, ResourceManager* pResourceManager, bool acti
 	mats[1] = pResourceManager->GetMaterial("BlueMat");
 	mats[2] = pResourceManager->GetMaterial("GreenMat");
 
+	GameObject* BGOBJECT = new GameObject(this, "BG OBJ", vec2(0, 5), 0, 25,
+		pResourceManager->GetMesh("Data/3D/InverseSphere.obj"),
+		pResourceManager->GetMaterial("Concrete"));
+
+	m_pGameObjects.push_back(BGOBJECT);
+
 	m_pGame->CreateNewBoxMesh("SensorBox", SENSOR_SIZE);
 
 	SpikeBlocks* SpikeLeft = new SpikeBlocks(this, "Spike Left", vec2(-5.5, 0.8), 0, vec2(6,2),
@@ -116,7 +122,7 @@ void SortingScene::Init(Game* game, ResourceManager* pResourceManager, bool acti
 
 
 	Light* light3 = new Light;
-	light3->Color = vec3(0.3, 0.5, 0);
+	light3->Color = vec3(0.3, 0.0, 1);
 	light3->LightPosition = vec3(-8, 16, 5);
 
 	m_Light.push_back(light1);

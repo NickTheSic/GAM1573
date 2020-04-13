@@ -140,6 +140,7 @@ void Game::Init()
 #endif
     LoadObjectLoadedScene("Data/3D/cube.obj", "Loaded Cube");
     LoadObjectLoadedScene("Data/3D/sphere.obj", "Loaded Sphere");
+	LoadObjectLoadedScene("Data/3D/InverseSphere.obj", "InverseSphere");
     //LoadObjectLoadedScene("Data/3D/Stat.obj", "Loaded Statue");
 
 	DemoScene* Demoscene = new DemoScene();
