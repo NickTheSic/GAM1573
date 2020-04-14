@@ -202,7 +202,7 @@ void Game::Update(float deltaTime)
 	int currentSceneNumber = m_nSceneNumber;
     m_pImGuiManager->StartFrame( (float)m_pFramework->GetWindowWidth(), (float)m_pFramework->GetWindowHeight(), deltaTime );
 
-	ImGuiDisplayInformation(); // My imgui function. This is where my data will be displayed to not clutter up Update
+	//ImGuiDisplayInformation(); // My imgui function. This is where my data will be displayed to not clutter up Update
 
     // Enable/disable V-Sync.
     if( m_pFramework->IsKeyDown( VK_F1 ) )

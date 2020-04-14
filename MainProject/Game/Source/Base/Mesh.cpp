@@ -65,23 +65,6 @@ void Mesh::Draw(Camera* pCamera, drawtransform* pDrawObject, Material* pMaterial
 
     mat4 objMatrix;
     objMatrix = pDrawObject->GetMartix();
-
-    //GameObject* pObject = nullptr;
-    //
-    //if (typeid(pDrawObject) == typeid(GameObject::StaticClass()))
-    //{
-    //    pObject = static_cast<GameObject*>(pDrawObject);
-    //    objMatrix = pObject->GetMatrix();
-    //}
-    //
-    //Particle* pParticle = nullptr;
-    //
-    //if (typeid(pDrawObject) == typeid(Particle::StaticClass()))
-    //{
-    //    pParticle = static_cast<Particle*>(pDrawObject);
-    //
-    //    objMatrix.CreateSRT(pParticle->m_Size, 0, pParticle->m_Pos);
-    //}
     
     // Setup attributes.
     glBindBuffer( GL_ARRAY_BUFFER, m_VBO );
@@ -141,10 +124,6 @@ void Mesh::Draw(Camera* pCamera, drawtransform* pDrawObject, Material* pMaterial
                 if (light[i]->bIsActive)
                 {
                     positions.push_back(light[i]->LightPosition);
-                    //positions.push_back(light[i]->LightPosition.y);
-                    //positions.push_back(light[i]->LightPosition.z);
-                    //lightcols.push_back(light[i]->Color.x);
-                    //lightcols.push_back(light[i]->Color.y);
                     lightcols.push_back(light[i]->Color);
                     rads[i] = light[i]->Radius;
                 }
