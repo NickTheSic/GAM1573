@@ -5,6 +5,7 @@
 
 class BaseScene;
 class fw::Event;
+class CameraController;
 
 class Camera : public GameObject
 {
@@ -16,6 +17,8 @@ protected:
     float m_DisctanceFrom;
 
     vec3 m_LookAt;
+
+    CameraController* m_pCamControl;
 
 public:
     Camera(BaseScene* pScene, vec3 position);

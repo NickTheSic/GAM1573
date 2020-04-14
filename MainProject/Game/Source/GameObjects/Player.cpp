@@ -44,6 +44,8 @@ void Player::Update(float deltaTime)
         {
             Reset();
         }
+
+        m_pController->SetOldFlags();
 	}
     //m_Position += dir * speed * deltaTime;
     ApplyForce(dir, speed, GetPosition());
