@@ -37,7 +37,7 @@ BaseScene::~BaseScene()
 
 	SafeDelete(ActiveCamera);
 
-	//delete m_FBO;
+	SafeDelete(m_FBO);
 }
 
 void BaseScene::Init(Game* game, ResourceManager* pResourceManager,bool active)

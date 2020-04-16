@@ -22,6 +22,12 @@ SortingScene::SortingScene()
 	//m_SFX { };// = nullptr;
 	m_pController = nullptr;
 	mats[0] = mats[1] = mats[2] = nullptr;
+
+	HUDLight = ( std::make_unique<Light>() );
+	HUDLight->Color = vec3(2);
+	HUDLight->LightPosition = vec3(0);
+	HUDLight->Radius = INT_MAX;
+	m_HUDLights.push_back(HUDLight.get());
 }
 
 SortingScene::~SortingScene()
@@ -58,6 +64,8 @@ void SortingScene::Init(Game* game, ResourceManager* pResourceManager, bool acti
 
 	m_HUDCamera = new Camera(this, vec3(0, 0, -10));
 	m_HUDCamera->SetOrthographicProjection(-50,50,-50,50);
+
+	m_FBO = new fw::FBODefinition(600, 600, 1, 100, true);
 
 	m_pPhysicsWorld = new fw::PhysicsWorld2D(pResourceManager->GetShader("DebugDraw"), game->GetFramework());
 
@@ -152,12 +160,6 @@ void SortingScene::Update(float delta)
 		m_pPhysicsWorld->RaycastLineAll(0, vec3(0, 10, 0));
 		//This is when we cast a ray and return some of the balls to the pool
 	}
-
-	//ImGui::Begin("Score Stuff");
-	//ImGui::Text("Score: %i", CurrentScore);
-	//ImGui::Text("Deaths: %i", DeadBalls);
-	//ImGui::Text("Ray Check: %i", rayCheck);
-	//ImGui::End();
 	
 	//ImGui::Begin("Rules");
 	//ImGui::Text("The spikes kill");
@@ -169,13 +171,23 @@ void SortingScene::Update(float delta)
 
 void SortingScene::Draw()
 {
+	//m_FBO->Bind();
 	BaseScene::Draw();
+	//m_FBO->Unbind();
+
 
 	//Display the balls remaining in a hud like camera
 	for (int i = 0; i < m_FallingObjects.PoolSize(); i++)
 	{
 		m_HUDBallsRemainingReference->SetPosition(vec3((i * 2) - 20, 40 + (i % 2), 0));
-		m_HUDBallsRemainingReference->Draw(m_HUDCamera, m_Light);
+		m_HUDBallsRemainingReference->Draw(m_HUDCamera, m_HUDLights);
+	}
+
+	//IDK hud stuff for displaying score I guess?
+	for (int i = 0; i < CurrentScore; i++)
+	{
+		m_HUDBallsRemainingReference->SetPosition(vec3(12 + (i % 2), (i * 2) , 0));
+		m_HUDBallsRemainingReference->Draw(m_HUDCamera, m_HUDLights);
 	}
 }
 
@@ -183,7 +195,6 @@ void SortingScene::Reset()
 {
 	BaseScene::Reset();
 
-	//CurrentScore = 0;
 	DeadBalls = 0;
 }
 
@@ -299,6 +310,5 @@ void SortingScene::CreateMainSensorBlocks()
 			mats[s], s);
 
 		m_pGameObjects.push_back(m_SensorBlocks[s]);
-
 	}
 }

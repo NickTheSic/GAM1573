@@ -182,17 +182,8 @@ void Game::OnEvent(Event* pEvent)
             ActiveScene = m_Scenes[m_SceneNames[m_nSceneNumber]];
 			ActiveScene->ActivateScene();
 		}
-        //if (iEvent->GetKeyCode() == 'L' && iEvent->GetState() == InputState::Pressed)
-        //{
-		//	ChangeGLPolygonMode();
-        //}
-		//if (iEvent->GetKeyCode() == 'K' && iEvent->GetState() == InputState::Pressed)
-		//{
-		//	ChangeGLCullMode();
-		//}
+
 	}
-    //m_pController->OnEvent( pEvent );
-	//m_pPhysicsScene->OnEvent(pEvent);
 	m_pImGuiManager->OnEvent(pEvent);
 	ActiveScene->OnEvent(pEvent);
 }

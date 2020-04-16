@@ -40,6 +40,7 @@ namespace fw
 
 		Setup( width, height, minFilter, magFilter, depthReadable );
 		Create();
+		
 	}
 
 	FBODefinition::~FBODefinition()

@@ -2,6 +2,8 @@
 #include "../Scenes/BaseScene.h"
 #include "Base/ObjectPool.h"
 
+#include <memory>
+
 class SensorBlock;
 class fw::SoundObject;
 class PlayerController;
@@ -31,6 +33,8 @@ public:
 protected:
 	GameObject* m_HUDBallsRemainingReference;
 
+	std::unique_ptr<Light> HUDLight;
+	std::vector<Light*> m_HUDLights;
 
 	PlayerController* m_pController;
 

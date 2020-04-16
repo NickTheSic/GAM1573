@@ -47,7 +47,7 @@ protected:
     Game* m_pGame;
     std::vector<GameObject*> m_pGameObjects;
 
-    fw::FBODefinition* m_FBO;
+    fw::FBODefinition* m_FBO = nullptr;
 
 	Camera* ActiveCamera;
     Camera* m_HUDCamera = nullptr; //Only active if we want HUD
